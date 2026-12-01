@@ -1,21 +1,24 @@
 # Status
 
-- **Phase:** 0 (Concept)
+- **Phase:** 1 (Requirements), in progress
 - **Updated:** 2026-12-01
 
 ## Done
 
 - Agent team created: 20 agents (see `README.md` and `CLAUDE.md`).
 - Project brief drafted with reference devices, early risks and open questions.
-- Static and load checks passed on Claude Code 2.1.333: all 20 agents load, tool lists and permission rules apply. Live delegation test still pending (`docs/SMOKE_TEST.md`).
+- Static and load checks passed on Claude Code 2.1.333: all 20 agents load, tool lists and permission rules apply.
+- Requirements interview completed: `docs/requirements-interview.md`.
 
 ## In progress
 
-- Nothing.
+- Codename: Matthew is choosing from 10 options.
 
 ## Waiting on Matthew
 
-- Answers to the Phase 1 open questions in `docs/PROJECT_BRIEF.md`, starting with the codename and the v1 must-haves.
+- Codename choice.
+- An empty public GitHub repo `Matt28296/Hardware-Agent-Network`, so the team can be pushed.
+- Live smoke test (`docs/SMOKE_TEST.md`): run it locally, or connect the computer through the Claude desktop app.
 
 ## Blockers
 
@@ -23,4 +26,6 @@
 
 ## Next
 
-- chief-architect runs the requirements interview, then drafts `docs/requirements.md` for baseline approval.
+1. chief-architect drafts `docs/requirements.md` from the interview, including the price-point model tiers and cost ranges per tier and phase.
+2. design-review-board reviews the draft; Matthew baselines it.
+3. program-manager prepares a starter tool purchase request (Matthew has no gear yet).

@@ -2,7 +2,7 @@
 
 > Matthew: "I want this to be a fusion of a Flipper Zero, Flipper One and a Mega Man Battle Network world PET for a Net Navi."
 
-Codename: TBD. Phase: 0 (Concept). Nothing below is a requirement until Matthew baselines `docs/requirements.md`.
+Codename: TBD. Phase: 1 (Requirements). Nothing below is a requirement until Matthew baselines `docs/requirements.md`.
 
 ## Reference devices (checked 2026-12-01)
 
@@ -47,6 +47,8 @@ A handheld "PErsonal Terminal" that houses a NetNavi: an AI partner its owner ta
 6. Certification cost if the device is ever sold.
 
 ## Open questions for Matthew (Phase 1 requirements interview)
+
+Answered on 2026-12-01 (codename still pending): see `docs/requirements-interview.md`.
 
 1. The device's codename.
 2. v1 must-haves versus later: which Flipper Zero tools, which Flipper One features, and what the Navi must do.
