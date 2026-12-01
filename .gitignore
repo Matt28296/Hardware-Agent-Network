@@ -1,0 +1,21 @@
+# KiCad
+*-backups/
+*.kicad_prl
+fp-info-cache
+_autosave-*
+*.lck
+
+# Builds and check logs
+build/
+.pio/
+
+# Python
+__pycache__/
+.venv/
+
+# Claude Code local-only files
+.claude/settings.local.json
+.claude/agent-memory-local/
+
+# OS
+.DS_Store
