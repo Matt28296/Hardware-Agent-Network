@@ -1,0 +1,310 @@
+{
+ "params": {
+  "T": 23.15,
+  "Z_PCB_BOT": 10.8,
+  "Z_PCB_TOP": 12.4,
+  "Z_S": 12.4,
+  "Z_PCB_BOT_BAT": 10.8,
+  "Z_PCB_BOT_COIL": 10.8,
+  "BOARD": [
+   45.0,
+   105.0
+  ],
+  "Z_FW_IN": 21.55
+ },
+ "parts": {
+  "front_shell": {
+   "material": "PETG",
+   "volume_mm3": 9967.3,
+   "mesh_volume_mm3": 9967.2,
+   "mass_g": 12.66,
+   "valid_solid": true,
+   "solids": 1,
+   "watertight": true,
+   "winding_ok": true,
+   "bbox_assembled_mm": [
+    49.2,
+    109.2,
+    10.75
+   ],
+   "bbox_print_mm": [
+    49.2,
+    109.2,
+    10.75
+   ]
+  },
+  "back_shell": {
+   "material": "PETG",
+   "volume_mm3": 14779.7,
+   "mesh_volume_mm3": 14779.6,
+   "mass_g": 18.77,
+   "valid_solid": true,
+   "solids": 1,
+   "watertight": true,
+   "winding_ok": true,
+   "bbox_assembled_mm": [
+    49.2,
+    109.2,
+    13.7
+   ],
+   "bbox_print_mm": [
+    49.2,
+    109.2,
+    13.7
+   ]
+  },
+  "coil_carrier": {
+   "material": "PETG",
+   "volume_mm3": 1783.1,
+   "mesh_volume_mm3": 1783.1,
+   "mass_g": 2.26,
+   "valid_solid": true,
+   "solids": 1,
+   "watertight": true,
+   "winding_ok": true,
+   "bbox_assembled_mm": [
+    40.6,
+    34.4,
+    7.3
+   ],
+   "bbox_print_mm": [
+    40.6,
+    34.4,
+    7.3
+   ]
+  },
+  "bumper_band": {
+   "material": "TPU",
+   "volume_mm3": 631.1,
+   "mesh_volume_mm3": 631.1,
+   "mass_g": 0.76,
+   "valid_solid": true,
+   "solids": 1,
+   "watertight": true,
+   "winding_ok": true,
+   "bbox_assembled_mm": [
+    50.0,
+    110.0,
+    5.0
+   ],
+   "bbox_print_mm": [
+    50.0,
+    110.0,
+    5.0
+   ]
+  },
+  "dpad_petal_N": {
+   "material": "PETG",
+   "volume_mm3": 168.2,
+   "mesh_volume_mm3": 168.2,
+   "mass_g": 0.21,
+   "valid_solid": true,
+   "solids": 1,
+   "watertight": true,
+   "winding_ok": true,
+   "bbox_assembled_mm": [
+    13.07,
+    6.59,
+    8.85
+   ],
+   "bbox_print_mm": [
+    13.07,
+    6.59,
+    8.85
+   ]
+  },
+  "dpad_petal_E": {
+   "material": "PETG",
+   "volume_mm3": 168.2,
+   "mesh_volume_mm3": 168.2,
+   "mass_g": 0.21,
+   "valid_solid": true,
+   "solids": 1,
+   "watertight": true,
+   "winding_ok": true,
+   "bbox_assembled_mm": [
+    6.59,
+    13.07,
+    8.85
+   ],
+   "bbox_print_mm": [
+    6.59,
+    13.07,
+    8.85
+   ]
+  },
+  "dpad_petal_S": {
+   "material": "PETG",
+   "volume_mm3": 168.2,
+   "mesh_volume_mm3": 168.2,
+   "mass_g": 0.21,
+   "valid_solid": true,
+   "solids": 1,
+   "watertight": true,
+   "winding_ok": true,
+   "bbox_assembled_mm": [
+    13.07,
+    6.59,
+    8.85
+   ],
+   "bbox_print_mm": [
+    13.07,
+    6.59,
+    8.85
+   ]
+  },
+  "dpad_petal_W": {
+   "material": "PETG",
+   "volume_mm3": 168.2,
+   "mesh_volume_mm3": 168.2,
+   "mass_g": 0.21,
+   "valid_solid": true,
+   "solids": 1,
+   "watertight": true,
+   "winding_ok": true,
+   "bbox_assembled_mm": [
+    6.59,
+    13.07,
+    8.85
+   ],
+   "bbox_print_mm": [
+    6.59,
+    13.07,
+    8.85
+   ]
+  },
+  "dpad_centre": {
+   "material": "PETG",
+   "volume_mm3": 162.3,
+   "mesh_volume_mm3": 162.2,
+   "mass_g": 0.21,
+   "valid_solid": true,
+   "solids": 1,
+   "watertight": true,
+   "winding_ok": true,
+   "bbox_assembled_mm": [
+    8.2,
+    8.2,
+    8.85
+   ],
+   "bbox_print_mm": [
+    8.2,
+    8.2,
+    8.85
+   ]
+  },
+  "btn_back": {
+   "material": "PETG",
+   "volume_mm3": 154.5,
+   "mesh_volume_mm3": 154.5,
+   "mass_g": 0.2,
+   "valid_solid": true,
+   "solids": 1,
+   "watertight": true,
+   "winding_ok": true,
+   "bbox_assembled_mm": [
+    8.0,
+    8.0,
+    8.85
+   ],
+   "bbox_print_mm": [
+    8.0,
+    8.0,
+    8.85
+   ]
+  },
+  "btn_confirm": {
+   "material": "PETG",
+   "volume_mm3": 101.1,
+   "mesh_volume_mm3": 101.0,
+   "mass_g": 0.13,
+   "valid_solid": true,
+   "solids": 1,
+   "watertight": true,
+   "winding_ok": true,
+   "bbox_assembled_mm": [
+    7.6,
+    7.6,
+    7.65
+   ],
+   "bbox_print_mm": [
+    7.6,
+    7.6,
+    7.65
+   ]
+  },
+  "confirm_guard": {
+   "material": "TPU",
+   "volume_mm3": 167.4,
+   "mesh_volume_mm3": 167.4,
+   "mass_g": 0.2,
+   "valid_solid": true,
+   "solids": 1,
+   "watertight": true,
+   "winding_ok": true,
+   "bbox_assembled_mm": [
+    16.6,
+    16.6,
+    3.2
+   ],
+   "bbox_print_mm": [
+    16.6,
+    16.6,
+    3.2
+   ]
+  },
+  "btn_power": {
+   "material": "PETG",
+   "volume_mm3": 79.1,
+   "mesh_volume_mm3": 79.1,
+   "mass_g": 0.1,
+   "valid_solid": true,
+   "solids": 1,
+   "watertight": true,
+   "winding_ok": true,
+   "bbox_assembled_mm": [
+    1.6,
+    11.2,
+    5.2
+   ],
+   "bbox_print_mm": [
+    5.2,
+    11.2,
+    1.6
+   ]
+  }
+ },
+ "interference": [
+  [
+   "ref_microsd",
+   "ref_switch4",
+   25.84
+  ]
+ ],
+ "mass_g": {
+  "printed_parts_solid_upper_bound": 36.1,
+  "display (datasheet 9 g)": 9.0,
+  "cell (CPC page 20 g; datasheet sheet 25 g)": 22.5,
+  "PCB FR4 + parts ASSUMPTION": 22.0,
+  "lens 1.0 acrylic": 2.6,
+  "IR window": 0.3,
+  "ferrite, NFC flex, 125 kHz coil ASSUMPTION": 5.0,
+  "foam pad and gaskets ASSUMPTION": 0.8,
+  "inserts, screws": 2.0,
+  "GPIO socket, USB-C, microSD ASSUMPTION": 3.5,
+  "switches, speaker, vibration motor ASSUMPTION": 3.5,
+  "wiring and tape ASSUMPTION": 1.5,
+  "total": 108.8
+ },
+ "overall_mm": [
+  50.0,
+  110.0,
+  24.15
+ ],
+ "overall_mm_with_power_cap_and_guard": [
+  50.0,
+  110.0,
+  24.15
+ ],
+ "interference_check_s": 1.8
+}
