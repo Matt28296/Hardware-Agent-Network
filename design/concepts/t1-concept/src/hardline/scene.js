@@ -211,7 +211,7 @@ const views = {
     const sx0 = Math.min(...ex.map((p) => p.x)), sx1 = Math.max(...ex.map((p) => p.x));
     const keys = ['guard', 'lens', 'dpad', 'confirm', 'backBtn', 'frontShell', 'irWindow', 'power', 'inserts', 'display', 'pcb', 'ports', 'battery', 'foam', 'ferrite', 'flex', 'band', 'backShell', 'screws'];
     const items = keys.map((k) => { const p = partByKey(D, k); return { pt: proj(worldOf(D, p, p.explode)), title: p.label, sub: p.sub }; });
-    items.push({ pt: proj(D.group.localToWorld(chipPose(T1, 0).add(chipOff).add(new THREE.Vector3(8, 0, 1.3)))), title: 'Battle chip', sub: 'NFC tag in a printed shell' });
+    items.push({ pt: proj(D.group.localToWorld(chipPose(T1, 0).add(chipOff).add(new THREE.Vector3(8, 0, 1.3)))), title: 'Chip', sub: 'NFC tag in a printed shell' });
     const mid = (sx0 + sx1) / 2;
     columnLabels(items.filter((i) => i.pt.x < mid), 'L', sx0 - 90, 70, H - 60, 62);
     columnLabels(items.filter((i) => i.pt.x >= mid), 'R', sx1 + 90, 70, H - 60, 62);
@@ -357,7 +357,7 @@ const views = {
       [6, 'front', [0, -44, 12], [0.6, 1], 'Speaker'],
       [7, 'top', [19, 48, 6.5], [1, -0.6], 'IR window on the corner'],
       [8, 'right', [25.7, 30, 6.5], [1, 0], 'Power button'],
-      [9, 'right', [25.4, -26, -8.7], [1, 0], 'Battle-chip slot'],
+      [9, 'right', [25.4, -26, -8.7], [1, 0], 'Chip slot'],
       [10, 'left', [-25, -14, 5.85], [-1, 0], 'GPIO header, 18 pins'],
       [11, 'bottom', [0, -54, 3.8], [0, 1], 'USB-C: charge, data, BadUSB'],
       [12, 'bottom', [-11, -54, 2.3], [-0.8, 1], 'microSD'],
@@ -403,7 +403,7 @@ const STEPS = {
   3: { show: [...BASE, 'display', 'dpad', 'backBtn', 'confirm'], move: { pcb: [0, 0, -20], ports: [0, 0, -20] }, cap: ['Lay the main PCB on the bosses', 'and plug in the display ribbon'] },
   4: { show: [...BASE, 'display', 'dpad', 'backBtn', 'confirm', 'pcb', 'ports'], move: { battery: [0, 0, -20] }, cap: ['Plug in the battery', 'and seat it in its bay'] },
   5: { show: [...BASE, 'display', 'dpad', 'backBtn', 'confirm', 'pcb', 'ports', 'battery'], move: { band: [0, 0, -12], backShell: [0, 0, -30], flex: [0, 0, -30], ferrite: [0, 0, -30], foam: [0, 0, -30] }, cap: ['Fit the bumper band, then close the', 'back shell with flex, ferrite and foam pad'] },
-  6: { show: [...BASE, 'display', 'dpad', 'backBtn', 'confirm', 'pcb', 'ports', 'battery', 'band', 'backShell', 'flex', 'ferrite', 'foam'], move: { screws: [0, 0, -22] }, chip: true, cap: ['Drive four M2 screws, then', 'slide a battle chip into the slot'] },
+  6: { show: [...BASE, 'display', 'dpad', 'backBtn', 'confirm', 'pcb', 'ports', 'battery', 'band', 'backShell', 'flex', 'ferrite', 'foam'], move: { screws: [0, 0, -22] }, chip: true, cap: ['Drive four M2 screws, then', 'slide a chip into the slot'] },
 };
 function stepView(n) {
   const st = STEPS[n];

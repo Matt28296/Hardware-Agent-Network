@@ -243,7 +243,7 @@ export function batteryTexture(w, h) {
   return finish(c);
 }
 
-// ---------------------------------------------------------------- battle chip faces
+// ---------------------------------------------------------------- chip faces
 export const CHIP_KINDS = {
   tool: { color: '#a6dc2a', label: 'TV REMOTE', kind: 'TOOL' },
   profile: { color: '#39c5d8', label: 'HOME LAB', kind: 'PROFILE' },

@@ -6,7 +6,7 @@
 
 | File | Shows |
 |---|---|
-| `renders/t1-hero.jpg` | Finished T1, front and back, with battle chips |
+| `renders/t1-hero.jpg` | Finished T1, front and back, with chips |
 | `renders/t1-six-views.jpg` | Six views, numbered features, overall dimensions |
 | `renders/t1-parts.jpg` | Every part of one T1 on a 10 mm grid |
 | `renders/t1-exploded.jpg` | Exploded stack with every part labelled |
@@ -56,7 +56,7 @@ About 106 g against the 150 g limit in REQ-351. Volumes come from the closed mes
 
 - ASSUMPTION: 2.0 in IPS display, module about 36 × 50 × 2.5 mm (screen size is open question Q5).
 - ASSUMPTION: Li-ion pouch about 34 × 46 × 8 mm, with 2 mm left for swelling (REQ-354 asks for at least 10 % of the cell's thickness).
-- ASSUMPTION: battle chip 24 × 30 × 2.6 mm, keyed by one 6 mm corner chamfer.
+- ASSUMPTION: chip 24 × 30 × 2.6 mm, keyed by one 6 mm corner chamfer.
 - ASSUMPTION: M2 heat-set inserts (3.2 mm outside diameter, 4 mm long) and M2 × 20 screws.
 - ASSUMPTION: ferrite sheet 20 × 30 × 0.3 mm and foam pad 30 × 40 × 1.6 mm; the real ferrite grade and size come from rf-engineer's antenna design.
 - Component positions on the PCB are illustrative, not a layout.

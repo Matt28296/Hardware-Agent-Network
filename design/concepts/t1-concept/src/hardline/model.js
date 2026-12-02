@@ -461,7 +461,7 @@ export function buildDevice(S, M, opts = {}) {
   return { group, parts, spec: S, outline };
 }
 
-// ------------------------------------------------------------------ battle chip (local frame: insertion along -X, label on +Z)
+// ------------------------------------------------------------------ chip (local frame: insertion along -X, label on +Z)
 export function buildChip(M, kind = 'tool') {
   const g = new THREE.Group();
   const tex = TX.chipTexture(kind);
