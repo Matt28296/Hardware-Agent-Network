@@ -35,6 +35,8 @@
 
 ## In progress
 
+- Phase 2 wave 1 (started 2026-12-02): WP-019 T1 block diagram, part selection and bus map (electrical-lead); WP-005 T1 power architecture and budget (power-engineer); WP-008 T1 RF plan, architecture only (rf-engineer); WP-020 MCU firmware architecture, chip format v1 and a host-tested chip-format library (firmware-engineer); WP-004 plan, risk register, budget and PR-002 Proto-A dev kits (program-manager); WP-007 Linux platform survey and the tethered Navi dev kit (embedded-linux-engineer); WP-023 requirements v1.0.1 with REV-002's actions (chief-architect).
+- Wave 2 next: WP-009 industrial design, WP-010 mechanical, WP-011 security, WP-012 test, WP-021 names and licence screen, WP-022 Navi behaviour spec; then WP-018 architecture document and the architecture-gate review.
 - Live smoke test (`docs/SMOKE_TEST.md`): the specialist tier is verified; the full architect → specialist → worker chain still needs a run in Matthew's Claude Code.
 
 ## Waiting on Matthew
