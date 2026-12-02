@@ -25,18 +25,28 @@
 
 - **Baseline decisions, 2026-12-02.** Matthew accepted every recommended option for Q1 to Q8 ("Please proceed"): three tiers on one core platform; T1 core board first, with the Navi on a tethered dev kit; a Proto-A envelope of CAD 2,500 (REV-001 F13 puts Proto-A at about 2,400–4,300 with PR-001's tools, so the program-manager reconciles and any overrun comes back to him; every purchase still needs his approval); Canada only for prototypes; colour display with an animated, scripted Navi on T1; chip slot plus tap; T3 with 1080p60 video as Must and 4K60, touchpad and headset jack as Should; NFC-only chips first, with contacts reserved in the slot. He also asked for the agents to carry the design through hardware and firmware, and gave his Phase 1 sign-off in advance, conditional on REV-002 passing.
 
+- Requirements v1.0-rc1 (WP-016, chief-architect): 229 requirements (191 kept, 38 new); Matthew's Q1–Q8 answers folded in and recorded in `docs/decisions/ADR-0002-baseline-decisions.md`; all 35 REV-001 findings closed or assigned to a work package; WP-014's legal changes adopted (REQ-404 rewrite; REQ-417: no over-the-air transmission from uncertified radios, chip reading included, until a legal basis is recorded; REQ-418 receive features; REQ-420 conducted-only lab test mode). Work packages renumbered: WP-017 REV-002, WP-018 architecture, WP-019 T1 block diagram and parts, WP-020 MCU firmware architecture, WP-021 name and licence screen, WP-022 Navi behaviour spec. Proto-A through T1 DVT is now estimated at CAD 6,300–12,400.
+
 - Chips expanded at Matthew's request (requirements §8.5): five kinds (tool, profile, ability, key, Navi link); routines of up to 16 steps; small signed data on the chip itself; key chips as a physical extra factor that can only add a requirement; a Navi link chip to move the Navi between devices; phone-readable labels; low-power detection; contacts reserved in the slot for active chips (Q8). Safety limits REQ-205 and REQ-210 unchanged. For REV-002.
 
 - Concept fix pass against requirements draft v0.1: T1 now meets all 21 Musts that a model can show (added a ferrite sheet for the NFC coil, REQ-353; battery ribs and foam pad, REQ-354; bus test points, REQ-551). T2 and T3 outline models gained push-to-talk (REQ-252), mic indicator (REQ-257), mic mute (REQ-453), and on T3 the nano-SIM tray (REQ-110), M.2 service cover (REQ-355), headset jack (REQ-260) and heatsink. T3 touchpad (REQ-261) not modelled, pending Q7. T1 mass estimate about 106 g against 150 g.
 
 ## In progress
 
+- WP-017 REV-002 (design-review-board): delta review of v1.0-rc1.
 - Live smoke test (`docs/SMOKE_TEST.md`): the specialist tier is verified; the full architect → specialist → worker chain still needs a run in Matthew's Claude Code.
 
 ## Waiting on Matthew
 
-- Accept WP-014's "F01 cleared with conditions" for the Phase 1 gate. RF parts can then be bought under conditions C1 to C6, with check V1b logged on the day a purchase is approved; over-the-air transmission from uncertified radios stays on hold. Matthew also decides whether to send ISED the written enquiry (V6) and whether to get a Canadian lawyer's opinion (memo §10).
-- Nothing right now. Q1 to Q8 were answered on 2026-12-02 (see Done). Phase 1 sign-off is given in advance, conditional on REV-002 passing.
+- Q1 to Q8 were answered on 2026-12-02 (see Done). Phase 1 sign-off is given in advance, conditional on REV-002 passing.
+- Seven open decisions with safe defaults (requirements §10.2); none blocks v1.0:
+  - O-1 accept "F01 cleared with conditions" (default: every RF purchase stays on hold);
+  - O-2 accept the 37 team-derived Musts (default: they stay);
+  - O-3 extra T3 parity Shoulds (default: Should);
+  - O-4 product-facing names, at the brand step;
+  - O-5 send ISED the written enquiry now, which decides whether uncertified Proto-A radio boards may be used over the air, and when to get a lawyer's opinion;
+  - O-6 reuse Flipper Zero firmware under GPL-3.0 or write original firmware (default: no Flipper code copied);
+  - O-7 keep RF firmware and RF schematics out of the public repo until a lawyer's review (default: nothing RF is pushed).
 
 ## Blockers
 
