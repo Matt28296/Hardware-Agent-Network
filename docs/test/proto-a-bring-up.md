@@ -208,7 +208,7 @@ Conducted or bus-level only until compliance-engineer records the legal basis. A
 | Check | Pass | Stop | Equipment |
 |---|---|---|---|
 | Mount the radio board in the shielded enclosure; terminate the antenna port in a load | Fixture assembled; every unused port terminated | Open port | COND |
-| Leakage with a receiver at a stated distance, recorded | Value, distance, instrument, date logged (no pass level exists yet: REV-002 F43) | Any signal seen outside the enclosure with the load fitted: stop and report | TSA, SDR |
+| Leakage with a receiver at a stated distance, recorded | Value, distance, instrument, noise floor, date logged. Pass level (REQ-417, 1.0.2, [A] until WP-014 part 2 confirms): Sub-GHz at most -70 dBm EIRP at 1 m in 1 kHz bandwidth; 13.56 MHz and 125 kHz no carrier detectable at 30 cm with the loop probe | Any signal seen outside the enclosure with the load fitted: stop and report | TSA, SDR, PROBE |
 | Sub-GHz receive: generator into the receiver, each band the region allows | Peak at the generated frequency; recording saved; decoded protocols match the WP-011 list | None | TSA, COND |
 | Sub-GHz transmit of a synthetic fixed-code vector after the gate, into the attenuator | Power at or below the TX-table maximum; one log entry | Power above the maximum | TSA, COND |
 | View-only vector (rolling, hopping, encrypted, unclassified) | Refused; no emission | Any emission | TSA, COND |

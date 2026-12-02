@@ -265,3 +265,22 @@ Updated 2026-12-01 after checks V1 to V3 were folded in (evidence opened by the 
 **Still open after this update:** V1b (residual Gazette and ISED check); V4 (RSP-100, RSS-Gen R&D exemption and developmental licence); V5 (Licence-exempt standards list, RSS-210, RSS-Gen limits, needed for the TX limits table); V6 (written question to ISED). Nothing here releases over-the-air transmission from uncertified radios, publication of RF firmware, or any transfer or sale.
 
 Findings in this file are drawn from statute text read in Justice Canada's consolidation, government pages opened by the main session on 2026-12-01 (reported to me, not opened by me), and unopened web-search pointers. They are not legal advice and do not authorise any purchase or transmission. Nothing is bought without Matthew's approval.
+
+## 12. Check log (V1b)
+
+Entries are dated and added at the foot; earlier sections are not edited. V1b is defined in section 6 (row V1) and conditions C1 and C6 in section 0.
+
+### 2026-12-02: V1b run at the G2 gate (architecture gate)
+
+- **Run by:** the lead session (main session), 2026-12-02, for the G2 gate. **Logged by:** compliance-engineer. I did not open these pages myself for this entry; the evidence is as recorded in `docs/STATUS.md` ("Check V1b at the G2 gate"), and I cite it as reported.
+- **Result:** no order under Radiocommunication Act s.5.01 found.
+- **Evidence:**
+  1. Canada Gazette Part II consolidated index to 2026-06-30 lists only Radiocommunication Act exemption orders and the section 12 commencement order (https://gazette.gc.ca/rp-pr/p2/2026/2026-06-30-c2/pdf/g2-160c2-eng.pdf, a search extract rather than the whole file).
+  2. The indexes of the five Part II issues after 2026-09-21 (2026-09-23, 2026-10-07, 2026-10-21, 2026-11-04 and 2026-11-18, listed at https://gazette.gc.ca/rp-pr/p2/2026/index-eng.html) contain no instrument under the Radiocommunication Act.
+- **Stated gaps (not checked):**
+  1. ISED's own list of orders.
+  2. A device list incorporated by reference (s.5.02), which would not appear in the Gazette index.
+  3. The 2026-12-02 Gazette issue, if one was published that day.
+  4. My own observations, not in the lead's list: the 2026-06-30 index is a search extract; Gazette Part I (proposed instruments) is not mentioned; no Part II issue is named between 2026-06-30 and 2026-09-21 apart from the consolidated index; and the 2026-12-02 evidence names no source later than the 2026-11-18 issue.
+- **Effect on conditions:** the gaps in 1 to 3 are the same residual gaps section 2 already records (ISED site orders list; s.5.02). C1 asks for the ISED orders list as well as the Gazette, so this run is a **partial** V1b: it narrows the ten-week gap after 2026-09-21 to the Gazette side only. F01 stays cleared with conditions; it does not re-open. A complete V1b, including the ISED orders list, is still to be logged on the day any RF purchase is approved (PR-002 Part B, which also waits for O-1 and O-5).
+- **Not legal advice.** Absence of an order in these indexes is not proof that none exists; ISED's written answer to question 4 of `docs/compliance/ISED-enquiry-draft.md` would give a direct answer.

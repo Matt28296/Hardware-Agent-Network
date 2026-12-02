@@ -2,7 +2,7 @@
 
 - Owner: program-manager
 - Currency: CAD, sales tax excluded everywhere (AS-04); US$ at 1.4265 where converted
-- Last updated: 2026-12-02 (WP-004)
+- Last updated: 2026-12-02 (WP-004; T1 BOM change after WP-018, FU-07)
 - Matthew has set one envelope: **Proto-A CAD 2,500** (D-03). Any purchase that would take Proto-A above it returns to him as a purchase decision. No other phase has a budget; figures for later phases are decision support only.
 
 ## Summary
@@ -14,6 +14,7 @@
 | Committed (ordered, not yet paid or delivered) | 0.00 |
 | Pending approval, VERIFIED lines only: PR-001 (906.67) + PR-002 (275.26) | 1,181.93 |
 | Proto-A envelope (D-03) | 2,500.00 |
+| T1 unit BOM, 5-unit build (`bom/t1-should-cost.md`, 44 lines; decision support, not a commitment) | 218.19 per unit; 487.32 one-off |
 
 Pending counts only lines with a price read from a page. The rest are ESTIMATE ranges below, not quotes. Prices in PR-002 expire 2027-01-01; PR-001's were read 2026-12-01 (expire 2026-12-31).
 
@@ -48,22 +49,27 @@ Recommendation: Plan B, approved in steps (Part A now, Part B after V1b, O-1 and
 
 Verified share of Plan B goods: 377.00 of 1,041 to 1,657 (23 to 36%). Treat the forecast as a range, not a quote.
 
-## T1 BOM roll-up (WP-015, 2026-12-01; candidate parts, not final)
+## T1 BOM roll-up (WP-015 as updated by WP-019, 2026-12-02; candidate parts, not final)
+
+Source: `bom/t1-should-cost.md` and `bom/t1-should-cost.csv` (44 lines; CSV sums checked by the architect in architecture §12.3).
 
 | Group | One-off build (1 unit; full minimum runs charged) | Per unit, 5-unit build |
 |---|---|---|
-| Core (MCU, crystals, SD, debug, test points, GPIO, iButton) | 19.45 | 19.05 |
-| RF (Sub-GHz, NFC, 125 kHz, IR, antenna flex, ferrite) | 72.58 | 32.18 |
-| Power (charger, gauge, regulators, USB-C, cell) | 43.74 | 43.14 |
-| UI (display, buttons, LEDs, motor, speaker, passives) | 36.14 | 35.74 |
+| Core (MCU, crystals, SD, debug, test points, GPIO, iButton, ESD arrays) | 29.20 | 26.80 |
+| RF (Sub-GHz, NFC, 125 kHz, IR, antenna flex, ferrite) | 75.33 | 34.93 |
+| Power (charger, gauge, regulators, eFuse, boost, USB-C, cell) | 51.24 | 49.59 |
+| UI (display, buttons, LEDs, motor, speaker, passives allowance) | 42.30 | 41.90 |
 | Mechanical (filament, acrylic, inserts, screws, foam, 3 chip tags) | 11.38 | 9.40 |
 | PCB and PCBA (JLCPCB) | 277.87 | 55.57 |
-| **Total** | **461.15** | **195.07** |
+| **Total** | **487.32** | **218.19** |
 
-- Inside the T1 unit BOM range of 160 to 220 [A] (requirements section 9.1) but near the top. With 15 to 25% shipping and duties on parts the 5-unit figure is about CAD 216 to 230. REQ-010 ADR trigger: CAD 264.
-- 5-unit EVT build: 5 x 195.07 = CAD 975 (requirements section 9.2 range 800 to 1,100).
-- Only 42.9% of value is verified (target 80%); PCB, PCBA, flex, passives, crystals, switches and mechanical (CAD 111 per unit, 57%) are ESTIMATE. WP-025 closes the gap.
-- Cost risks: STM32WB55RGV6 and ST25R3916B-AQWT have zero stock at Digi-Key (R-01, R-02); the cell and the display are single source with unresolved fit (R-03, R-04).
+Change from the first roll-up (WP-015: 461.15 one-off, 195.07 per unit): **+26.17 one-off, +23.12 per unit.** Drivers: MCU STM32WB55 to STM32U585 +3.95, display to the Orient panel +6.16, ESD arrays +4.40, load switches +1.80, eFuse +1.90, boost +1.40, NFC +0.75, 125 kHz EM4095 +1.10, reverse FET +0.45, gating switches +0.90, crystal -0.60 (per the BOM file).
+
+- Inside the T1 unit BOM range of 160 to 220 [A] (requirements section 9.1) but **CAD 1.81 below the top**. REQ-010's ADR trigger is CAD 264 (unit BOM excludes shipping). Shipping and duties on parts at the 15 to 25% basis: the BOM file states about CAD 245 to 265; my arithmetic on parts only (162.62 per unit) gives about 243 to 259. Either way the figures with shipping are not the REQ-010 test, but they are what a unit costs Matthew.
+- Not yet costed: additions from the architecture (transmit-enable OR gate and interlock sense lines, hardware charge-window comparator, VBUS ESD clamp, 3-pin battery connector, slot contacts). Any net addition above CAD 1.81 takes the nominal figure over 220 (R-32).
+- 5-unit EVT build, parts and boards: 5 x 218.19 = **CAD 1,091** (was 975), against requirements section 9.2's 800 to 1,100 line: CAD 9 under the top. Shipping and duties on the 5 x 162.62 = 813 of parts: about 122 to 203 (was 105 to 175).
+- Verified share of value fell to **28.5%** (WP-015: 42.9%; target 80%). The MCU (16.00) moved from a verified EUR price to an ESTIMATE and about CAD 11.7 of new power lines have no price. ESTIMATE and ASSUMPTION lines are CAD 155.98 of 218.19. Sensitivity: CAD 171 to 296 if those lines land 30% lower or 50% higher; the top figure crosses CAD 264. WP-025 closes the gap.
+- Cost risks: STM32U585 stock is thin (R-26); the cell and the display are single source (R-04, R-03); the NFC IC is no longer a cost risk (AQET Active, CAD 10.04 verified, R-02 closed). Register: R-32.
 
 ## Phase totals, requirements section 9.2 restated on one shipping basis (F45)
 
@@ -93,8 +99,10 @@ Program-manager's bottom-up forecast with Plan B (Proto-A from PR-001 and PR-002
 |---|---|---|---|---|---|
 | Tools (PR-001) | n/a | n/a | 15 to 25% | Essential 397 to 607 goods; Recommended 1,631 to 2,501; Advanced 2,065 to 2,195 | see phases |
 | Proto-A (dev kits, PR-002) | 379 to 510 goods for A and B; Navi kit 250 to 500 placeholder | n/a | 94 to 253 | Plan B tools 412 to 647 goods | **1,197 to 2,072** |
-| EVT (T1, 5 units) | 139.50 per unit parts x 5 = 698 | 55.57 per unit x 5 = 278 | 105 to 175 for boards (WP-015) | EVT tools 1,432 to 2,452 goods plus deferred 643 to 673; shipping 15 to 25% | 3,637 to 6,256 with enclosure and respin reserve (300 to 800) |
+| EVT (T1, 5 units) | 162.62 per unit parts x 5 = 813 (was 698) | 55.57 per unit x 5 = 278 | about 122 to 203 for boards (15 to 25% of parts) | EVT tools 1,432 to 2,452 goods plus deferred 643 to 673; shipping 15 to 25% | 3,637 to 6,256 with enclosure and respin reserve (300 to 800); the top-down range is unchanged because the BOM rise is CAD 116 and 1,091 stays inside section 9.2 |
 | DVT (T1, 5 to 10 units) | 5 x 160 to 10 x 220 | included in unit BOM | 100 to 300 | pre-compliance kit 200 to 600 | 1,210 to 3,450 |
 
 Cell A5 rule (REV-001 F34): dev-kit cells are bought only with a datasheet and a UN 38.3 summary [A].
 Chip-tag price (REQ-208, target at most CAD 2 at 10 or more [A]): ESTIMATE CAD 1 to 2.10 each from PR-002 line A8; unverified. WP-024.
+
+PR-002 line A1 is to change from the Nucleo-WB55 to a U5 kit (architecture section 11, FU-07). PR-002 is not edited in this update, so the PR-002 figures above are unchanged until it is; re-total Part A and Plan B when it is.
