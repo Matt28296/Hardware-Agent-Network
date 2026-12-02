@@ -6,6 +6,7 @@
 - Next free work-package number: **WP-044**. WP-027 (ui-engineer, screen list) is in use; WP-028 (REV-003) is closed; FU-01 to FU-13 hold WP-029 to WP-041; WP-042 is REV-003a and WP-043 is REV-003b (section 2). This register is the only place numbers are issued (requirements §11.1 handed over to it).
 - Updated 2026-12-02 (FU-07) after WP-018 (architecture, commit 10e1983). Statuses below follow `docs/STATUS.md` and architecture §12.1.
 - **Updated 2026-12-02 (REV-003 fix round, R3-F05 and R3-F10):** FU-03 (WP-031) is sequenced behind the FU-08 (WP-036) rulings in three parts; Tier 0 is the measurement route that can start now; the route is restored in Proto-A before the EVT schematic freeze (the freeze date does not move); PR-002 line A1 is a U5 kit. See section 3a. T1 BOM figure used: CAD 244.65 per unit at 5 (`bom/t1-should-cost.md`, re-read at the end of this round).
+- **Updated 2026-12-02 (BOM follow-up, commit afbc586):** T1 BOM is 53 lines, CAD 267.58 per unit at 5 (supersedes CAD 244.65 wherever it appears above in dated history), CAD 568.35 one-off, 47.3% verified; 5-unit build CAD 1,338, CAD 238 over section 9.2's 1,100 line; budget EVT 3,911 to 6,553, through T1 DVT about 7,000 to 13,500. R3a-F01 is fixed in design pending REV-003b.
 - **Updated 2026-12-02 (REV-003a fix round, R3a-F05 and R3a-F08):** the G2 table, the critical path and the decision list follow architecture §9 and §12.1; WP-028 is closed (REV-003: FAIL, commit b5bb6f3); REV-003a is WP-042 (FAIL, 1 Major, commit 048e657) and REV-003b is WP-043 (next); interlock names follow X-44 (`IL_SHIELD`, `shielded-ok`). PR-002 line A1 is the NUCLEO-U575ZI-Q at CAD 39.56 (architect's decision): Plan B-T0 is now CAD 1,882 to 3,485 landed (was 1,991 to 3,603); see `budget.md`.
 
 ## 1. Phases and gates
@@ -31,7 +32,7 @@ T2 and T3 follow T1: T2 EVT runs alongside T1 DVT (requirements §7.5); not sche
 |---|---|
 | ADRs for AA-1 to AA-5 and the module regulatory domain; compute-interface form chosen | Met: ADR-0012, 0015, 0016, 0017 (Proposed until Matthew signs) |
 | T1 block diagram and parts with a second source or a recorded reason (R-01 to R-04) | Met with residuals: display at one distributor (R-03); cell data settled from four sources but not confirmed by Varta in writing (R-04); MCU stock thin (R-26); EM4095 now evidenced (R3-F20, R-29 re-rated) |
-| T1 BOM verified-value coverage 80% or more | **Not met: 35.9%** (CAD 87.74 of 244.65; WP-025). Unit BOM is CAD 244.65 at 5, CAD 24.65 over the CAD 220 range top. Recommended as a condition before the EVT purchase request (architecture §9 item 2) |
+| T1 BOM verified-value coverage 80% or more | **Not met: 47.3%** (CAD 126.53 of 267.58; was 35.9%; WP-025; commit afbc586, 53 lines). Unit BOM is CAD 267.58 at 5, CAD 47.58 over the CAD 220 range top and CAD 3.58 over REQ-010's CAD 264 trigger (ADR-0019, Proposed, decided with O-13). Recommended as a condition before the EVT purchase request (architecture §9 item 2) |
 | REV-002 actions F36 to F46 applied | Met except F46 (REV-003 found it only partly applied): STATUS.md and Matthew's O-2 and D-09 answers, at sign-off (R3-F15) |
 | STATUS.md updated | Lead session |
 | Check V1b logged again (C6) | **Done for G2, with named residuals** (WP-014 section 12, second entry, commit 9c82f85): no s.5.01 order found; ISED keeps no orders list that could be found; the 2026-12-02 Gazette issue was not yet listed. Matthew accepts the residuals (§9 item 9); a full re-run on every RF purchase day |
@@ -47,7 +48,7 @@ T2 and T3 follow T1: T2 EVT runs alongside T1 DVT (requirements §7.5); not sche
   - Item 9: accept check V1b's residuals.
   - Item 14: accept residual risks RU-1 to RU-10.
   - Answer O-2 (38 Musts with REQ-321) and confirm D-09.
-- **Not part of G2, before EVT schematic freeze (defaults until then):** O-9a, O-9b (on the costs restated after R3a-F01), O-12, O-13 (on a corrected cell price, R3a-F09), X-06 (item 16).
+- **Not part of G2, before EVT schematic freeze (defaults until then):** O-9a, O-9b (on the costs restated after R3a-F01), O-12, O-13 (BOM CAD 267.58, CAD 3.58 over the CAD 264 trigger; ADR-0019 recommends keeping the range and trigger and deciding again at 80% verified), X-06 (item 16).
 - **Time-critical, not part of G2:** approve PR-002 Parts A and D by about 2026-12-16 (last workable date for Part D 2027-01-08); send the ISED letter (O-5); O-14 before Part E; O-7 and O-8 before the first schematic commit (item 15). O-1 comes before the first RF purchase (PR-002 Part B) and O-6 (item 11) before MCU firmware work.
 
 **G3 Proto-A exit**
@@ -85,7 +86,7 @@ Status as of 2026-12-02. "Gate" is the gate the work must be done for.
 | WP-012 | test-engineer | Verification matrix skeleton, Table 8.4a test cases | Delivered 2026-12-02 from a 1.0.1 draft; regeneration from 1.0.2 is FU-06 (WP-034) | G4 (skeleton at G2) |
 | WP-013 | design-review-board | REV-001 | Done 2026-12-01 | none |
 | WP-014 | compliance-engineer | Part 1 done. Part 2: TX limits (V5), V1b at each RF purchase and gate, V4 and V6, standards, leakage criterion (F43) | Part 1 done; part 2 open | V1b: each RF purchase and gate; rest G2 |
-| WP-015 | electrical-lead | T1 should-cost BOM | Delivered; updated by WP-019 to CAD 218.19 and again in the REV-003 electrical round to **CAD 244.65 per unit at 5, CAD 539.89 one-off** (52 lines); definition of done not met (35.9% verified, target 80%); follow-up is WP-025 | G2 |
+| WP-015 | electrical-lead | T1 should-cost BOM | Delivered; updated by WP-019 to CAD 218.19 and again in the REV-003 electrical round to CAD 244.65 and again in the REV-003a round (afbc586) to **CAD 267.58 per unit at 5, CAD 568.35 one-off** (53 lines; cell priced at CAD 38.79); definition of done not met (47.3% verified, target 80%); follow-up is WP-025 | G2 |
 | WP-016 | chief-architect | Requirements v1.0 and ADR-0002 | Done 2026-12-02 | Phase 1 gate |
 | WP-017 | design-review-board | REV-002 | Done 2026-12-02: PASS WITH ACTIONS (0 Blocker, 0 Major, 11 Minor, 6 Note) | Phase 1 gate |
 | WP-018 | chief-architect | `docs/architecture.md`, ADRs AA-1 to AA-5 | **Delivered 2026-12-02**, commit 10e1983: architecture, ADR-0003 to ADR-0018, requirements 1.0.2. ADRs stay Proposed until Matthew signs. Follow-ups FU-01 to FU-13 (WP-029 to WP-041) | G2 |
@@ -201,8 +202,8 @@ flowchart LR
 
 G2 review is about 2026-12-23, 21 days away. R-24 (holiday delays) starts 2026-12-18, so the sign-off pack should be ready about 2026-12-16 to leave Matthew a decision window. Architecture work is done (WP-018); what is left is evidence and approvals. Unmet entry criteria, in order of risk to the date:
 
-1. **R3a-F01 (new, Major): the isolation-switch supply breaks P1 standby** (11.6 days typical, 6.0 days maximum, against REQ-305's 14). electrical-lead and power-engineer pick a fix route (switch the supply off in standby, or a low-current part) and re-run P1 and P2; chief-architect restates O-9b, ADR-0006, X-46, §3.2 and §3.3; REV-003b (WP-043) checks those files. G2 cannot pass, and ADR-0006 and O-9b cannot go to Matthew, until then. Schedule effect: about one working round (ESTIMATE); the pack date of about 2026-12-16 holds if the fix lands by about 2026-12-09.
-2. **BOM verified coverage 35.9%, target 80% (WP-025, FU-02).** Longest item. Recommended as a condition before the EVT purchase request (§9 item 2), so it need not hold G2 if Matthew agrees. The cell line is a placeholder below a price on record (R3a-F09), so the true unit BOM is higher.
+1. **R3a-F01 (new, Major): the isolation-switch supply breaks P1 standby** (11.6 days typical, 6.0 days maximum, against REQ-305's 14). **Fixed in design (afbc586): route 1, a gated 3V3_ISO rail, P1 141.5 days;** pending REV-003b. electrical-lead and power-engineer have re-run P1 and P2; chief-architect restates O-9b, ADR-0006, X-46, §3.2 and §3.3 if not yet done; REV-003b (WP-043) checks those files. G2 cannot pass, and ADR-0006 and O-9b cannot go to Matthew, until then. Schedule effect: about one working round (ESTIMATE); the pack date of about 2026-12-16 holds if the fix lands by about 2026-12-09.
+2. **BOM verified coverage 47.3% (was 35.9%), target 80% (WP-025, FU-02).** Longest item. Recommended as a condition before the EVT purchase request (§9 item 2), so it need not hold G2 if Matthew agrees. The cell is now priced (CAD 38.79, Farnell), which puts the unit BOM at CAD 267.58, CAD 3.58 over REQ-010's trigger; ADR-0019 records it and O-13 decides it. A CPC cell would give about CAD 250.66 to 251.88 [A]: sourcing-scout checks the CPC route to Canada.
 3. **WP-014 part 2 (FU-08).** V1b is done for G2 with residuals (Matthew accepts, item 9). The rest (A0, ruling B, TX table, V4, V6, leakage level) is a condition, once the architect rewords its trigger (R3a-F02) so that Parts D and E keep their own gates.
 4. **Matthew's G2 list** (item 1 above), then REV-003b. The verification matrix is regenerated from 1.0.2 (5002d8e); its 1.0.3 update is due before the first Proto-A power bring-up (R3a-F07), not at G2.
 5. **Defaults apply to the other §9 items.**
