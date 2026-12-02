@@ -15,10 +15,12 @@
 - First live agent run: compliance-engineer completed WP-001 by the charter (one owned file, cited sources, hand-off block).
 - Requirements draft v0.1 (WP-002): `docs/requirements.md`. Three tiers on one core platform (T1 Tools, T2 Partner, T3 Full), 184 requirements with per-tier priority and verification method, cost ranges in CAD per tier and per phase, and 7 baseline questions. Recommended first build: T1, built as the core board. Not baselined.
 
+- Concept renders of the T1 (finished device, six views, parts, exploded view, assembly steps) and a T1/T2/T3 lineup: `design/concepts/t1-concept/`. A concept for discussion, not a design baseline.
+
 ## In progress
 
 - Live smoke test (`docs/SMOKE_TEST.md`): the specialist tier is verified; the full architect → specialist → worker chain still needs a run in Matthew's Claude Code.
-- design-review-board review of the requirements draft (REV-001, WP-013): not started. Agents could not be spawned in the WP-002 session, so the main session runs it.
+- design-review-board review of the requirements draft (REV-001, WP-013): running. The first run was lost when the cloud environment restarted; it was restarted on 2026-12-01.
 
 ## Waiting on Matthew
 

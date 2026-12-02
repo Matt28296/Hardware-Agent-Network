@@ -1,0 +1,11 @@
+{
+  "name": "hardline-t1-concept",
+  "private": true,
+  "description": "Concept renders of the Hardline T1 (three.js + CSG, rendered in headless Chrome)",
+  "type": "module",
+  "dependencies": {
+    "three": "0.170.0",
+    "three-bvh-csg": "0.0.17",
+    "three-mesh-bvh": "0.8.3"
+  }
+}
