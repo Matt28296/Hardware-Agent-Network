@@ -1,6 +1,7 @@
 # T1 should-cost BOM (WP-015): candidate parts, for costing and sourcing only
 
 - Owner: electrical-lead. Date: 2026-12-01. Status: **candidate, not final part selection.** Phase 2 may change every line.
+- Second pricing pass (2026-12-01) done by sourcing-scout; findings in `bom/sourcing/2026-12-01-t1-second-pass.md`. No costed price changed.
 - Data: `bom/t1-should-cost.csv` (39 lines). Currency CAD, tax excluded. US$ converted at 1.4265 (AS-04). **EUR to CAD at 1.60 is my ASSUMPTION** (AS-04 gives no euro rate); it touches the MCU and the battery only.
 - Costing rule: for each line I used the cheapest price that came with an explicit quantity-break table on a page I opened. Where a page showed only a "from" price with no tiers (LCSC for BQ25896, TPS63802, ST25R3916), I did not use it, because the tier is unknown.
 - 5-unit build: lines use the qty-10 price when 5 x qty per unit is 10 or more, otherwise the qty-1 price.
@@ -34,8 +35,8 @@ Computed by `/tmp/t1calc/build.py` and re-checked by a second Python pass over t
 
 | Measure | Result | Target |
 |---|---|---|
-| Value (5-unit build) with a VERIFIED price from a page I opened | 42.9% | 80% |
-| Value with two sources | 14.0% | 80% |
+| Value (5-unit build) with a VERIFIED price from a page I opened | 42.9% (second pass: not recalculated, no costed price changed) | 80% |
+| Value with two sources | 14.0% (second pass: not recalculated) | 80% |
 
 The target was missed for these reasons:
 - LCSC pages I built from memory (C401505, C7519, C318884, C91145, C165948) were blocked and not retried, so those lines are ESTIMATE.
@@ -112,4 +113,5 @@ Seven lines carry "HOLD (WP-014)": CC1101, Sub-GHz antenna, ST25R3916, 27.12 and
 - https://www.sparkfun.com/products/27501
 - https://www.digikey.at/en/products/detail/jauch-quartz/LP523450JU-PCM-2-WIRES-70MM/13540156
 - https://docs.flipper.net/zero/development/hardware/schematic
-- Blocked, not retried: LCSC C401505, C7519, C318884, C91145, C165948 (permission unanswered). A bulk curl price check was denied by the permission classifier and not retried.
+- Second pass, 2026-12-01 (sourcing-scout): https://www.lcsc.com/product-detail/C29953.html?s_z=t_TI ; https://www.lcsc.com/product-detail/C29953.html ; https://www.lcsc.com/product-detail/C401505.html ; https://www.lcsc.com/product-detail/C5267436.html ; https://www.lcsc.com/product-detail/Battery-Management-ICs_Analog-Devices-Inc-Maxim-Integrated-MAX17048G-T10_C2682616.html ; https://www.lcsc.com/pcba/price ; https://www.mouser.com/ProductDetail/Texas-Instruments/CC1101RGPR/?qs=OHhYoCux73lreNWI41kZ9Q%3D%3D ; https://www.mouser.ca/ProductDetail/STMicroelectronics/ST25R3916B-AQWT?qs=Znm5pLBrcAK6gbJpvnT4Gw%3D%3D ; https://jlcpcb.com/help/article/pcb-assembly-price ; https://jlcpcb.com/news/discount-on-quality-4-layer-pcbs ; https://www.farnell.com/datasheets/2026384.pdf ; https://www.batteryspace.com/custom-polymer-li-ion-battery-3-7v-800mah-2-96wh-with-ntc.aspx ; https://www.waveshare.com/2inch-LCD-Module.htm ; https://wiki.dfrobot.com/dfr0664/
+- Blocked, not retried: LCSC C7519, C318884, C91145, C165948 (permission unanswered). C401505 was read in the second pass (from-price only). A bulk curl price check was denied by the permission classifier and not retried.
