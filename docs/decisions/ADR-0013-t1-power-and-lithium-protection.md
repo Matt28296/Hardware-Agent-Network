@@ -1,7 +1,7 @@
 # ADR-0013: T1 power and lithium-protection architecture
 
-- Status: Proposed, for the architecture gate (revision 2 after REV-003; delta review pending)
-- Date: 2026-12-02 (revision 2 the same day)
+- Status: Proposed, for the architecture gate (revision 3 after REV-003a; REV-003b pending)
+- Date: 2026-12-02 (revisions 2 and 3 the same day)
 - Decider: Matthew at the architecture gate (G2), on chief-architect's recommendation (the battery is a core architecture choice). Prepared from power-engineer's WP-005 and its REV-003 round (WP-029), with firmware-engineer's charger and thermal guards (firmware architecture revision 2); the hardware charge window and the discharge cut-off are chief-architect's rulings (WP-018)
 - Reversible: no, once the EVT board is laid out: the cell bay, connector, charger and TS network fix the board and the enclosure. Register values and firmware rules can change at any time
 
@@ -31,10 +31,10 @@ The charter's lithium rules and REQ-300 to 321 need protection that works withou
 
 ## Decision
 
-- **Cell and bay:** Varta 56457 201 016, designed to the conservative reading (1,000 mAh typical, 950 mAh minimum [A], 1,000 mA maximum charge) until Varta confirms in writing. Keyed 3-pin connector (cell, NTC, cell negative; part not chosen, at most 1.2 mm tall under the board) and a reverse-battery P-FET. Bay 36.5 x 54 x 9.1 mm with 1.6 mm foam and a 0.6 mm swelling reserve (REQ-354).
-- **Charger:** BQ25896 with R_ILIM 750 ohm, 1%; TS network RT1 9.53 k, 0.1%, RT2 omitted; safety timer; OTG pin tied to GND. REQ-314 holds at power-on defaults through the ILIM ceiling alone (worst case 0.873 A with ICHG at its 2,048 mA default).
+- **Cell and bay:** Varta 56457 201 016, designed to the conservative reading (1,000 mAh typical, 950 mAh minimum [A], 1,000 mA maximum charge) until Varta confirms in writing. Keyed 3-pin connector (cell, NTC, cell negative; part not chosen, at most 1.2 mm tall under the board; no part found yet, BOM line 24) and a reverse-battery P-FET. If no connector fits, the fallback is soldered leads plus the reverse-battery P-FET (REQ-318's second clause) with a reversed-cell test (FU-01, FU-10; REV-003a R3a-F13). Bay 36.5 x 54 x 9.1 mm with 1.6 mm foam and a 0.6 mm swelling reserve (REQ-354).
+- **Charger:** BQ25896 with R_ILIM 750 ohm, 1%; TS network RT1 9.53 k, 0.1%, RT2 omitted; safety timer; OTG pin tied to GND. REQ-314 holds at power-on defaults through the ILIM ceiling alone: worst case 0.898 A with VBUS up to the eFuse's OVLO (6.3 V with tolerance [A]) and the power-on SYS_MIN of 3.5 V, with ICHG at its 2,048 mA default (power-budget §12, REV-003a R3a-F10). With firmware running and SYS_MIN at 3.0 V the ILIM ceiling alone would allow 1.048 A, so the 960 mA ICHG cap is the bound there; it holds only if ICHG accuracy is within about +4.2%, which has not been read (FU-01). An OVLO of about 5.7 V would close that case in hardware (power-engineer's option).
 - **Charger invariants (R3-F07).** Firmware's `charger_guard` is the only writer of the charger; a host test and a bench read-back check it. EN_ILIM is never written 0, and is re-written to 1 and logged if found clear; ICHG at most 960 mA (code 15, never above the confirmed cell maximum), and the first write after boot at most 512 mA until the cell reports a temperature inside the charge window; IINLIM at most 500 mA (the ILIM pin already holds 0.42 to 0.53 A, and the register must not hide an ILIM fault); VREG 4.20 V; ITERM 64 mA; CHG_TIMER 5 h, never longer than 8 h; OTG_CONFIG never set; SYS_MIN 3.0 V; the charger watchdog never off. The values are power-engineer's (power-architecture §4a, §6). Where firmware architecture §12.2 differs (IINLIM 1.0 A, first-write value, timer), power-engineer's values govern and firmware-engineer aligns (architecture X-41, FU-05). While firmware runs, REQ-314 relies on these invariants keeping the ILIM ceiling in force.
-- **Hardware charge window:** a window comparator on the cell thermistor disables charging (the charger's charge-enable input, or equivalent) outside a window that lies inside 0 to 45 C at worst-case tolerances, with the MCU absent, hung or in reset. Firmware may also disable charging but cannot enable it against the comparator. power-engineer designs it so it does not shift the charger's own TS thresholds, using the real R-T table of the cell's NTC; BOM line 47 (CAD 1.50, ESTIMATE). Its status output (CHG_WIN_OK) is a polled MCU input.
+- **Hardware charge window:** a window comparator on the cell thermistor disables charging (the charger's charge-enable input, or equivalent) outside a window that lies inside 0 to 45 C at worst-case tolerances, with the MCU absent, hung or in reset. Firmware may also disable charging but cannot enable it against the comparator. power-engineer designs it so it does not shift the charger's own TS thresholds, using the real R-T table of the cell's NTC; BOM line 47 (CAD 1.50, ESTIMATE). It is powered from the charger's REGN, so it costs about 0.2 uA on average in standby and nothing in ship mode (REQ-308; power-budget §11, REV-003a R3a-F15). Its status output (CHG_WIN_OK) is a polled MCU input, read only while REGN is up.
 - **Discharge over-temperature (REQ-315), rules T1 to T7** (power-architecture §4a; firmware architecture §12.3 to §12.5):
   - T1: the secure image, the boot stage and the recovery image set SYS_MIN to its lowest value, 3.0 V, at every boot and after any charger reset, and read it back. The charger's ADC then reads the thermistor from 4.2 V down to 3.0 V, below the 3.2 V ship-mode stop.
   - T2: if the write or the read-back fails, ship mode when VBAT falls to 3.7 V.
@@ -52,10 +52,11 @@ The charter's lithium rules and REQ-300 to 321 need protection that works withou
 ## Consequences
 
 - **Battery life (REQ-305), `tools/power_budget.py` re-run 2026-12-02 on the 1,000 mAh cell:**
-  - Committed budget: P1 standby 156 days worst case (196 typical), including the thermistor sampling; P2 10.1 h worst case (13.3 h typical).
+  - **Committed budget after REV-003a** (`tools/power_budget.py` re-run 2026-12-02; it now models the STM32U585 and the 256 mW backlight, and counts every always-on item found, base standby 151.1 uA): P1 standby **141.5 days worst case** (722 mAh worst cell; 178 days on a fresh cell), with the isolation switches on the gated 3V3_ISO rail (ADR-0006 revision 3); P2 **9.19 h worst case** (12.1 h typical) with the header idle, 8.60 h if the isolation rail is on throughout, 7.4 h with the backlight at 100% (power-budget §10).
+  - Superseded figures, kept for the record: P1 156 days and P2 10.1 h (WB55 model), and the re-base below.
   - Charge: 2.43 h typical, and 3.07 h in the worst corner (minimum cell, minimum input, P2 running) against REQ-304's 3 h Should.
   - Ship mode keeps 65% after 6 months at 3%/month self-discharge [A] (53% at 5%).
-  - The script still models the STM32WB55 and a 150 mW backlight (REV-003 R3-F10; power-engineer, FU-01).
+  - The WB55 model was replaced in the REV-003a round: the script now models the STM32U585 and the 256 mW backlight and reproduces the re-base below (power-budget §10). Its U585 figures come from the firmware architecture and part-selection, not from a re-opened DS13086 (FU-01).
   - Architect's re-base with the STM32U585 (19.5 uA/MHz at 160 MHz; Stop 2 9.05 uA for the LDO part) and the Orient backlight at rated current (256 mW): P1 152 days worst case; P2 9.2 h worst case (12.1 h typical), 1.15 times the 8 h target. With the backlight at 100% it falls to 7.4 h, and with the NFC duty doubled to 8.0 h. The P2 target holds at the defined profile, but it now depends on the measured backlight and NFC duty (Proto-A and EVT).
 - **Peak current (REQ-321),** worst-case trips, loaded 3.0 V, 20% margin, against the 2,000 mA trip:
   - With IR in the arbiter, the worst corner is the NFC field at its 350 mA ceiling: 1,879 mA in the committed budget, and 1,924 mA re-based (3.8% under the trip).
@@ -94,3 +95,7 @@ The charter's lithium rules and REQ-300 to 321 need protection that works withou
   - Discharge-temperature rules T1 to T7 and the X-06 conditions added.
   - Load rules aligned with REQ-321 1.0.3, with IR in the arbiter.
   - Life and peak figures replaced. They had been 1,320 mAh, 1.59 A, 1.74 A, 14.3 h and 13.0 h.
+- 2026-12-02, revision 3 (REV-003a R3a-F01, F10, F13, F15):
+  - Committed P1 and P2 restated from the re-run budget, with the isolation switches on the gated 3V3_ISO rail (ADR-0006 revision 3): P1 141.5 days, P2 9.19 h worst case.
+  - Worst-case charge current restated to 0.898 A with VBUS at the eFuse's OVLO; the 960 mA ICHG cap's accuracy noted as unread.
+  - Charge-window comparator powered from REGN; connector fallback recorded.

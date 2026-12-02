@@ -77,7 +77,7 @@
 
 - An uncertified Proto-A or EVT reader cannot read chips over the air until the table says so; that is REQ-417's intended effect (REV-002 F47). Proto-A chip work uses a certified reader inside its grant (route R2; its FCC ID and IC number are still to be confirmed), or the enclosure once ruling B exists.
 - Pins and parts:
-  - The `IL_SHIELD` fixture sense adds one MCU input to the pin budget (9 spare before it; electrical-lead, FU-02).
+  - The `IL_SHIELD` fixture sense adds one MCU input to the pin budget (8 spare before it after REV-003a; electrical-lead, FU-02).
   - rf-plan §10.1 still shows IR allowed with the NFC and 125 kHz fields; rf-engineer aligns it with decision 2 (FU-03).
 - Tests:
   - Every initiator tries every pair of the four emitters (16 pairs), and each combination that REQ-321 (b) and (c) forbid, with both header outputs at their limits; the second request is refused and the measured peak stays in budget.

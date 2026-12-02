@@ -1,7 +1,7 @@
 # ADR-0006: T1 GPIO header and chip-slot protection: ESD arrays, series resistors and isolation switches
 
-- Status: Proposed, for the architecture gate (revision 2 after REV-003; delta review pending). **Depends on Matthew's answers to O-9a and O-9b** (requirements §10.2), because the recommended option amends a Must (O-9a) and adds parts against a requirements-change alternative (O-9b).
-- Date: 2026-12-02 (revision 2 the same day)
+- Status: Proposed, for the architecture gate (revision 3 after REV-003a; REV-003b pending). **Depends on Matthew's answers to O-9a and O-9b** (requirements §10.2), because the recommended option amends a Must (O-9a) and adds parts against a requirements-change alternative (O-9b).
+- Date: 2026-12-02 (revisions 2 and 3 the same day)
 - Decider: Matthew (O-9a, O-9b), on chief-architect's recommendation. Prepared by electrical-lead as ADR-T1-04 and its REV-003 addendum (part-selection §8.3 to §8.6); conflict first raised by power-engineer (WP-005)
 - Reversible: until EVT schematic freeze, cheaply (footprints take 330 ohm or 0 ohm; the switches can be dropped). After the EVT layout, removing or adding the switches needs a respin
 
@@ -23,8 +23,10 @@
 | Option | Pros | Cons | Cost and risk |
 |---|---|---|---|
 | A. 330 ohm in series plus one TPD4E05U06 ESD array per four pins | Meets REQ-085 and REQ-608 with the MCU powered; loads use the current-limited 3.3 V and 5 V header outputs (REQ-072); fine for SPI and I2C to about 10 MHz | Fails REQ-071's 20 mA (about 2.5 mA of logic drive); **fails REQ-085 and REQ-071's 5 V tolerance with the device off** | About CAD 4.40 of arrays plus resistor arrays (ESTIMATE) |
-| **A + isolation (recommended).** Option A, plus two 8-channel 5 V-tolerant FET bus switches (SN74CB3Q3245RGYR) between the 13 header and 3 slot signals and the MCU, VCC from 3V3_MAIN, output enable pulled up so the switches stay open until firmware closes them after boot | Meets REQ-085 and REQ-071's 5 V tolerance in every state, if the datasheet's Ioff holds (1 uA maximum at VCC = 0 with up to 5.5 V on the pin, §4.5); rail-to-rail to 5 V with VCC at 3.3 V; ron 4 ohm, 9 pF | One MCU pin (HDR_BUS_OE); about 60 mm2 [A] on the tightest board; 16 of 16 channels used, so a 14th header pin needs a third part; JLCPCB stock not confirmed | +CAD 3.58 a unit (2 x CAD 1.349 at qty 10, plus one extended part type); Digi-Key.ca 2,456 in stock, Active |
-| Requirements change for the off state (O-9b (ii)) | No parts, no pin, no area (CAD 241.07 a unit instead of 244.65) | Gives up the guarantee: a 5 V accessory left connected while the device is off, flat or powering up silently damages the only MCU; a printed warning is the only mitigation | Free; likely failure in bench use |
+| **A + isolation on a gated rail (recommended, route 1).** Option A, plus two 8-channel 5 V-tolerant FET bus switches (SN74CB3Q3245RGYR) between the 13 header signals and the slot's SDA and SCL and the MCU. VCC comes from 3V3_ISO, a load switch fed from 3V3_MAIN that is off in standby and ship mode; output enable is pulled up to 3V3_ISO so the switches stay open until firmware closes them | Meets REQ-085 and REQ-071's 5 V tolerance in every state, if the datasheet's Ioff holds (1 uA maximum at VCC = 0 with up to 5.5 V on the pin, §4.5); rail-to-rail to 5 V with VCC at 3.3 V; ron 4 ohm, 9 pF; zero standby cost (+1 uA of load-switch leakage): P1 141.5 days worst case | Two MCU pins (HDR_BUS_OE, HDR_ISO_EN); about 72 mm2 on the tightest board; a power-up sequence in firmware; slot DETECT must bypass the switches (P-FET sense); 15 of 16 channels used; JLCPCB stock not confirmed | +CAD 3.98 a unit (2 x CAD 1.349 at qty 10, the load switch, one extended part type); Digi-Key.ca 2,456 in stock, Active |
+| A + isolation on 3V3_MAIN (revision 2) | No gating pin; slot DETECT through a switch channel | The CB3Q's charge pump draws 1 mA typical and 2 mA maximum per part with the switch on or off: P1 falls to 11.5 days typical and 6.0 maximum against REQ-305's 14 (REV-003a R3a-F01) | Rejected |
+| A + low-current switch on 3V3_MAIN (route 2): SN74CB3T3245PWR | No new pin or rail; level-shifts 5 V down to about VCC; slot DETECT can stay on a channel | ICC 40 uA maximum per part (no typical given): P1 97.9 days worst case; Ioff 10 uA (CB3Q: 1 uA), to be measured; no VQFN package (TSSOP 6.5 x 6.4 mm; the PW tube is obsolete, PWR active); bandwidth not specified | +CAD 5.60 a unit; 50 to 83 mm2 of body alone. Fallback if the placement study (FU-04) finds no room for the load switch |
+| Requirements change for the off state (O-9b (ii)) | No parts, no pin, no area (CAD 263.60 a unit instead of 267.58) | Gives up the guarantee: a 5 V accessory left connected while the device is off, flat or powering up silently damages the only MCU; a printed warning is the only mitigation | Free; likely failure in bench use |
 | B. Active per-pin current limiting or buffered pins | Meets REQ-071's 20 mA and REQ-085 | About 13 extra devices, part not chosen, price and area unknown | No longer needed for the off state; only relevant if Matthew keeps 20 mA (O-9a (b)) |
 | Directional buffers, per-pin FET shifters, clamps (part-selection §8.4 rows 3 to 5) | — | Header pins are bidirectional (direction control would need 13 more pins); FET shifters slow SPI and UART edges above about 0.5 MHz; no clamp knee fits the 0.4 V window between 3.6 V and 4.0 V | Rejected |
 | C. Bare pins | Meets REQ-071 | Fails REQ-085: a slipped probe can destroy the MCU | Rejected |
@@ -33,26 +35,32 @@
 
 Proposed: **option A plus isolation**, with REQ-071 amended (O-9a (a)) to a logic-level drive of at least 2 mA per pin [A] and loads powered from the current-limited header outputs.
 
-- **Signal chain** for each header pin and each slot signal: connector or contact, TPD4E05U06 array, 330 ohm, one SN74CB3Q3245 channel, MCU pin. The ESD array and the resistor sit on the connector side because the switch is rated only 2 kV HBM.
-- **Switch supply and enable.** VCC is 3V3_MAIN, the MCU's own rail, so isolation tracks the condition in DS13086 Table 30 exactly. OE is pulled up to 3V3_MAIN, so the switches are open through reset, brown-out, power-up and ship mode. Firmware drives HDR_BUS_OE low only after boot.
-  - electrical-lead's reason for 3V3_MAIN rather than 3V3_HDR is accepted: the logic monitor (REQ-073) and bench I/O need no confirm gate, while turning 3V3_HDR on is gated (Table 8.4a A12).
+- **Signal chain** for each header pin and for the slot's SDA and SCL: connector or contact, TPD4E05U06 array, 330 ohm, one SN74CB3Q3245 channel, MCU pin. The ESD array and the resistor sit on the connector side because the switch is rated only 2 kV HBM.
+- **Switch supply and enable (route 1, revision 3).** VCC is 3V3_ISO, a gated rail from a load switch fed by 3V3_MAIN (BOM line 53). Its enable, HDR_ISO_EN, has a pull-down, so 3V3_ISO is off through reset, brown-out, power-up, Stop 2 and ship mode (rule T7). OE is pulled up to 3V3_ISO through 100 kohm and the MCU drives HDR_BUS_OE open-drain, so it never drives a pin into an unpowered switch. Sequence: 3V3_ISO on, wait 2 ms [A], OE low; off in reverse. With VCC at 0 every channel is open (Ioff), so isolation holds whenever the MCU is unpowered (3V3_MAIN at 0 takes 3V3_ISO with it) and in standby. Firmware turns 3V3_ISO on only while a header or slot tool runs.
+  - 3V3_ISO powers no header pin, so turning it on is not a confirm-gated action: the logic monitor (REQ-073) and bench I/O still need no confirm, while turning 3V3_HDR on stays gated (Table 8.4a A12).
+  - Revision 2 put VCC on 3V3_MAIN. REV-003a R3a-F01 found that the charge pump draws 1 mA typical and 2 mA maximum per part with the switch on or off, which broke REQ-305's P1 (power-budget §10).
+- **Slot DETECT** bypasses the switches through a P-FET sense (part-selection §8.4a): 0 uA with no chip, about 3 uA with a chip seated. A chip insertion still wakes the device from Stop 2; it does not leave ship mode, which only the power button (QON) ends. power-engineer confirms this sense against the divider or slot-switch options in power-budget §10.
 - **Footprints** take 330 ohm or 0 ohm, so Matthew's O-9a answer does not block Phase 4. Until he answers, EVT boards are fitted with 330 ohm and the switches: REQ-085 is met in every state, and REQ-071's 20 mA is a recorded non-compliance.
-- **Fallbacks.** If Matthew chooses O-9b (ii), the switches are removed and REQ-085 and REQ-071 are amended for the off state. If the placement study (FU-04) finds no room for them, that fallback comes back to Matthew; it is not taken silently. If he chooses O-9a (b), electrical-lead sizes active limiting before schematic freeze and this ADR is superseded.
+- **Fallbacks.** If Matthew chooses O-9b (ii), the switches are removed and REQ-085 and REQ-071 are amended for the off state. If the placement study (FU-04) finds no room for the load switch, route 2 (SN74CB3T3245PWR on 3V3_MAIN) is used after its 10 uA Ioff is measured; if it finds no room for any switch, removing them comes back to Matthew as O-9b (ii); it is not taken silently. If he chooses O-9a (b), electrical-lead sizes active limiting before schematic freeze and this ADR is superseded.
 
 ## Consequences
 
 - **Firmware:**
   - Keep the MCU's internal pull-ups and pull-downs off on header and slot pins (FT pins need them disabled above 4 V, Table 30 footnote 5).
-  - Close the switches only after boot.
+  - Close the switches only after boot, and only through the 3V3_ISO sequence; open them and switch 3V3_ISO off before Stop 2.
+  - Park the MCU-side header and slot pins (analog mode) whenever 3V3_ISO is off. Ioff is specified only with the far side at 0 V; the case with both sides above 0 V and VCC at 0 has no datasheet row (part-selection §8.6 test 6).
   - Count header pins driven high in REQ-321's rail sums at 10 mA each [A].
+- **Battery (power-budget §10, `tools/power_budget.py` section 15):** P1 141.5 days worst case (178 days on a fresh cell; 110 days with rf-plan's proposed 50 uA chip-detect); P2 9.07 to 9.13 h worst case with 3V3_ISO on 20% of the time, 8.60 to 8.86 h if it is on throughout. The no-switch reference is 142.3 days and 9.19 h.
 - **Tests (REQ-085, TP-05, test-engineer FU-06), every pin in every state:**
   1. Ship mode, each header pin and slot signal tied to 5 V for 10 minutes: header-side current at most 1 uA per pin plus array leakage, MCU-side pin at most 0.3 V; the device then boots and the header works.
   2. Cell disconnected: the same.
   3. 3V3_MAIN ramped from 0 to 3.3 V over 1 ms with 5 V on every pin: MCU-side pins stay at or below VDD until HDR_BUS_OE goes low.
   4. MCU on, switches closed, each pin driven low and shorted to 5 V: pin current at most 15 mA, and no change in I2C1 traffic or charge current.
   5. Slot contacts as 1 to 4, with SLOT_EN low and high.
+  6. MCU on, 3V3_ISO off, MCU pins parked, 5 V on every header pin: MCU-side pins at most 0.3 V and no current into 3V3_MAIN beyond the Ioff budget (part-selection §8.6).
+  7. Standby current with the header and slot idle and with a chip seated, against power-budget §10 (REQ-305 P1).
 - **The GPIO tool's on-screen pinout** states the per-pin drive and points loads at the power pins.
-- **Costs** are in the BOM: line 45 (switches), line 39 (assembly).
+- **Costs** are in the BOM: line 45 (switches), line 53 (3V3_ISO load switch), line 39 (assembly).
 - I2C3's pull-ups stay on 3V3_HDR on the connector side of the switch.
 
 ## Sources
@@ -62,7 +70,8 @@ Proposed: **option A plus isolation**, with REQ-071 amended (O-9a (a)) to a logi
   - the TPD4E05U06 datasheet (https://www.ti.com/lit/gpn/tpd4e05u06, §5.2 and §5.4);
   - the SN74CB3Q3245 datasheet (https://ti.com/lit/gpn/sn74cb3q3245, §1, §2, §4.1, §4.3, §4.5, §4.6);
   - the Digi-Key.ca listing, opened 2026-12-02.
-- `docs/interfaces/t1-buses.md` §5 to §7; `docs/hardware/power-architecture.md` §1 item 6 and §13; `bom/t1-should-cost.md`; REV-003 R3-F03.
+- `docs/interfaces/t1-buses.md` §5 to §7; `docs/hardware/power-architecture.md` §1 item 6 and §13; `docs/hardware/power-budget.md` §10; `bom/t1-should-cost.md`; REV-003 R3-F03; REV-003a R3a-F01.
+- part-selection §8.4a cites the SN74CB3T3245 datasheet SCDS136E (https://www.ti.com/lit/gpn/sn74cb3t3245, §5.5) for route 2.
 - None of these sources was re-opened for this ADR.
 
 ## Revisions
@@ -71,3 +80,7 @@ Proposed: **option A plus isolation**, with REQ-071 amended (O-9a (a)) to a logi
   - The device-off case added to the context and to the tests.
   - Isolation switches added to the decision, with costs.
   - O-9 restated as O-9a and O-9b; the claim that option A alone meets REQ-085 withdrawn.
+- 2026-12-02, revision 3 (REV-003a R3a-F01):
+  - The switches move from always-on 3V3_MAIN to the gated 3V3_ISO rail (route 1), with the HDR_ISO_EN pin and the power-up sequence.
+  - Slot DETECT bypasses the switches through a P-FET sense.
+  - Route 2 (SN74CB3T3245PWR) recorded as the fallback; costs, area and battery figures restated (+CAD 3.98 a unit, two pins, about 72 mm2, P1 141.5 days).

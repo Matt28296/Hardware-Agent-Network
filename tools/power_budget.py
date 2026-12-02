@@ -25,6 +25,10 @@ H33_MAX, H5_MAX = 217.0, 268.0             # mA, REQ-072 worst-case limiter trip
 IR_PK_MA = 150.0                           # mA, IR emitter peak on 3V3 (budget table value; ADR-0015 says 100 mA bursts)
 SELF_DISCH_PM = 0.03                       # ASSUMPTION 3 %/month (cell datasheet gives none)
 MARGIN = 1.20                              # charter: at least 20 % current margin
+# STM32U585 (ADR-0003, REV-003a re-base, REV-003 R3-F10): 19.5 uA/MHz at 160 MHz run (firmware architecture section 2; DS13086 via part-selection 2.2, not re-opened here: tagged A);
+# Stop 2 with 8 KB SRAM2 retained, 25 C, 3.0 V, LDO part (ZIT6): 9.05 uA (DS13086 Tables 53 and 55 pp175-176 via part-selection 2.2). The part has no radio, so the BLE rows are gone.
+MCU_RUN_MA = 19.5e-3*160
+STOP2_UA = 9.05
 
 def hdr(t): print("\n## " + t)
 
@@ -60,7 +64,7 @@ def charge_time(cap, icc_a, iterm_a=0.064, cc_frac=0.75):
     tau = q_cv/(icc_a-iterm_a)
     t_cv = tau*math.log(icc_a/iterm_a)
     return t_cc, t_cv
-P2_LOAD_A = 0.075      # battery-side P2 average with margin (checked against section 4 below)
+P2_LOAD_A = 0.080      # battery-side P2 average with margin (U585 re-base: 78.5 mA; checked against section 4 and section 14)
 for label, cap, icc in (("typ cell 1000 mAh, no load, typical input",   CAP_TYP, ib_cc_typ),
                         ("min cell 950 mAh, no load, minimum input",     CAP_MIN, ib_cc_min),
                         ("typ cell, P2 running, typical input",         CAP_TYP, ib_cc_typ-P2_LOAD_A),
@@ -134,9 +138,7 @@ print(f"  worst-case hot overshoot vs 45 C: {h1-45:.2f} C ; worst-case cold unde
 V33 = 3.3
 # (name, current mA at 3V3 when on, duty in P2, source tag)
 P2 = [
- ("MCU STM32WB55 run 64 MHz (107 uA/MHz x 64)", 107e-3*64, 1.00, "DS Table 8 (derived)"),
- ("MCU BLE RX 4.5 mA, 5 % duty",                4.5,        0.05, "DS features list"),
- ("MCU BLE TX 0 dBm 5.2 mA, 1 % duty",          5.2,        0.01, "DS features list"),
+ ("MCU STM32U585 run 160 MHz (19.5 uA/MHz x 160)", MCU_RUN_MA, 1.00, "A: firmware arch. 2 / DS13086"),
  ("Display panel + logic (on)",                 5.0,        0.50, "ASSUMPTION"),
  ("Display panel in sleep (off half)",          0.02,       0.50, "ASSUMPTION"),
  ("CC1101 RX 915 MHz 15.7 mA, 25 % duty",       15.7,       0.25, "DS Table 4 / 4.1"),
@@ -154,7 +156,7 @@ P2 = [
 ]
 ETA_33 = 0.88    # ASSUMPTION: TPS63802 efficiency curves are figures only (not read)
 ETA_BL = 0.85    # ASSUMPTION backlight boost
-BL_FULL_MW, BL_FRAC, BL_DUTY = 150.0, 0.60, 0.50      # ASSUMPTION
+BL_FULL_MW, BL_FRAC, BL_DUTY = 256.0, 0.60, 0.50      # Orient panel rated 256 mW (ui-architecture 2, via architect re-base X-09); 60 % setting and 50 % duty are ASSUMPTION
 # battery-side quiescent (uA): BQ25896 60 max, TPS63802 11, MAX17048 40 max (active), misc 20 (ASSUMPTION)
 I_ADC_RUN_UA = 1000        # ASSUMPTION (R3-F02): charger battery monitor and REGN stay on while the MCU runs, so TS and VBAT can be read every second
 Q_P2_UA = 60+11+40+20+I_ADC_RUN_UA
@@ -194,18 +196,18 @@ for lab,blf,nfc in (("backlight 100 %, NFC 100 mA",1.0,100.0),("backlight 60 %, 
 
 hdr("5. Other modes (battery side)")
 # idle: display on 100 %, UI at 64 MHz, no RF
-idle33 = 107e-3*64 + 5.0 + 0.3 + 1.7*0.0 + 0.3
+idle33 = MCU_RUN_MA + 5.0 + 0.3 + 1.7*0.0 + 0.3
 idle_bat = idle33*V33/(ETA_33*V_NOM) + BL_FULL_MW*BL_FRAC/ETA_BL/V_NOM + Q_P2_UA/1000.0
-print(f"  idle (screen on 100 %, MCU 64 MHz, no RF, SD idle): {idle_bat:.1f} mA; with margin {idle_bat*MARGIN:.1f} mA")
+print(f"  idle (screen on 100 %, MCU 160 MHz, no RF, SD idle): {idle_bat:.1f} mA; with margin {idle_bat*MARGIN:.1f} mA")
 # sleep / P1 standby (uA)
-SB = [("STM32WB55 Stop2 + RTC (1.85/2.1 uA at 1.8 V; x2 for 3.3 V ASSUMPTION)", 4.2, "DS Table 8 + ASSUMPTION"),
+SB = [("STM32U585ZIT6 Stop 2 + RTC, LDO part (25 C, 3.0 V, 8 KB SRAM2)", STOP2_UA, "DS13086 Tables 53/55 via part-selection 2.2"),
       ("CC1101 SLEEP (max 1 uA)", 1.0, "DS Table 4"),
       ("ST25R3916 power-down (0.6 uA at 5 V)", 1.0, "DS (rounded up)"),
       ("MAX17048 hibernate (max 5 uA)", 5.0, "DS p.2"),
       ("BQ25896 battery-only High-Z, BATFET on (max)", 60.0, "DS 8.5"),
       ("TPS63802 Iq (typ 11 uA, x2 margin)", 22.0, "DS 8.5 x2"),
       ("TPS61023 shutdown (max 0.2 uA)", 0.2, "DS 6.5"),
-      ("TPS2553 x2 off (max 1 uA each)", 2.0, "DS 6.5"),
+      ("TPS2553 x5 (BOM line 21: 3V3 header, 5V header, slot, microSD+IR, 5V_LF) + 2 gating switches (line 44) off, max 1 uA each (DS 6.5; line 44 part not chosen: A)", 7.0, "DS 6.5 + A"),
       ("Display module, sleep (logic leakage)", 10.0, "ASSUMPTION"),
       ("microSD switched off, IR RX gated", 1.0, "ASSUMPTION"),
       ("Pull-ups, divider leakage, misc", 10.0, "ASSUMPTION"),
@@ -214,29 +216,36 @@ SB = [("STM32WB55 Stop2 + RTC (1.85/2.1 uA at 1.8 V; x2 for 3.3 V ASSUMPTION)", 
 T_TS_S      = 60.0     # s, sampling period in Stop 2 (cell thermal time constant is minutes; nothing in standby can heat the cell quickly)
 T_AWAKE_S   = 0.020    # s MCU awake per sample: wake, CONV_START write, later 3 register reads (ASSUMPTION); it sleeps in Stop 2 while converting
 T_CONV_S    = 1.0      # s: one-shot conversion "ready after tCONV (maximum 1 second)" (BQ25896 DS 9.2.8); REGN stays on for the whole time
-I_MCU_RUN   = 107e-3*64      # mA at 3V3, run 64 MHz (DS Table 8 derived)
+I_MCU_RUN   = MCU_RUN_MA      # mA at 3V3, run 160 MHz (U585)
 I_CHG_EXTRA = 1.0      # mA: REGN LDO + ADC + TS bias while the battery monitor runs (ASSUMPTION; datasheet gives no figure: "can increase quiescent current")
 ts_ua = ((I_MCU_RUN*3.3/(0.88*3.7))*T_AWAKE_S + I_CHG_EXTRA*T_CONV_S)/T_TS_S*1000.0
 SB[-1] = (SB[-1][0], ts_ua, SB[-1][2])
+# ---- always-on pull-ups and leakage identified in REV-003a R3a-F01 (nothing here depends on the isolation-switch route) ----
+T_CMP_REGN_UA = 6.0/470e3*1e6 + 1.0     # uA while REGN (about 6 V, A) is up: 470 kohm window ladder + 1 uA comparator (A); powered from REGN, section 16
+SB += [("Charge-window comparator + ladder from REGN: %.1f uA only while REGN is on (1 s in 60 s); 0 in ship mode (R3a-F15)" % T_CMP_REGN_UA, T_CMP_REGN_UA*T_CONV_S/T_TS_S, "A"),
+       ("ESD arrays, about 20 channels x 10 nA (TPD1E05U06 10 nA max at 2.5 V, DS Sec 5.4 p7; TPD4E05U06 per channel A)", 0.2, "DS + A"),
+       ("iButton P-FET Q2 off leakage; sense divider has no current with the pad at 0 V", 0.1, "A"),
+       ("microSD card-detect pull-up 1 Mohm, card inserted (3.3 V / 1 Mohm); 33 uA if it were 100 kohm", 3.3, "A"),
+       ("Chip-slot detect switch pull-up 1 Mohm, chip inserted (rf-plan 7 layer 1)", 3.3, "A"),
+       ("Interlock senses (INTLK_SUBG/NFC/LF): pull-up driven by a GPIO only while polled (rule); static 100 kohm would be 33 uA each with a fixture fitted", 0.0, "rule"),
+       ("I2C power-bus pull-ups (bus idle), load-switch EN pull-downs (EN low), OW_PU_N and OW_DRV gate resistors (P-FET off, N-FET off)", 0.0, "idle states"),
+       ("HDR_BUS_OE pull-up 10 kohm: 0 with OE held HIGH in Stop 2 (rule); 330 uA if firmware leaves OE low", 0.0, "rule")]
 sb_ua = sum(x for _,x,_ in SB)
 for n,x,s in SB: print(f"  {n:<70s} {x:6.1f} uA [{s}]")
-print(f"  P1 standby total (3V3 loads taken at battery side, conservative) {sb_ua:.1f} uA; with 20 % margin {sb_ua*MARGIN:.1f} uA")
+print(f"  P1 standby total BEFORE the isolation switches (3V3 loads taken at battery side, conservative) {sb_ua:.1f} uA; with 20 % margin {sb_ua*MARGIN:.1f} uA; the switches are added per route in section 15")
 for lab,cap in (("fresh typ",CAP_TYP*CAP_CUTOFF),("worst",CAP_MIN*CAP_AGED*CAP_CUTOFF)):
     sd_ua = SELF_DISCH_PM*cap/(30*24)*1000          # self-discharge as an equivalent current
     tot = sb_ua*MARGIN + sd_ua
     days = cap/(tot/1000)/24
     print(f"  P1 days, {lab}: cell {cap:.0f} mAh, self-discharge equiv {sd_ua:.0f} uA, total {tot:.0f} uA -> {days:.0f} days (REQ-305 >= 14 d)")
-# BLE advertising variant
-for lab,cap in (("worst",CAP_MIN*CAP_AGED*CAP_CUTOFF),):
-    tot = (sb_ua+25.0)*MARGIN + SELF_DISCH_PM*cap/(30*24)*1000
-    print(f"  P1 with BLE advertising (+25 uA avg, ASSUMPTION): {cap/(tot/1000)/24:.0f} days ({lab})")
-
 hdr("6. Ship mode / hard off and 6-month retention (REQ-308)")
 SHIP = [("BQ25896 battery-only, High-Z, BATFET disabled (max)", 23.0, "DS 8.5"),
         ("MAX17048 hibernate (max); sleep 2 uA max if MCU sleeps it first", 5.0, "DS p.2"),
         ("Cell PCM quiescent", 6.0, "ASSUMPTION (not in Varta extract)"),
         ("RTC backup LDO + STM32 VBAT/LSE (REQ-311 option)", 1.5, "ASSUMPTION"),
-        ("Reverse-battery P-FET and divider leakage", 1.0, "ASSUMPTION")]
+        ("Reverse-battery P-FET and divider leakage", 1.0, "ASSUMPTION"),
+        ("Charge-window comparator: powered from REGN, which is off with the BATFET disabled (R3a-F15)", 0.0, "design rule"),
+        ("Isolation switches: 3V3_MAIN (or the switched 3V3_ISO) is off in ship mode", 0.0, "design rule")]
 sh = sum(x for _,x,_ in SHIP)
 for n,x,s in SHIP: print(f"  {n:<70s} {x:5.1f} uA [{s}]")
 print(f"  ship-mode drain {sh:.1f} uA")
@@ -251,7 +260,7 @@ for sd in (0.03,0.05):
 
 hdr("7. Peak load and header limits (REQ-070 to 072, 309)")
 def peak(h33, h5, nfc=350.0):
-    loads33 = [107e-3*64, 5.0, 31.0, nfc, IR_PK_MA, 100.0, 10.0, 80.0, 40.0, h33]  # mcu, disp, cc1101 tx, nfc ceiling, IR (R3-F04), sd, led, vib, spk, header
+    loads33 = [MCU_RUN_MA, 5.0, 31.0, nfc, IR_PK_MA, 100.0, 10.0, 80.0, 40.0, h33]  # mcu, disp, cc1101 tx, nfc ceiling, IR (R3-F04), sd, led, vib, spk, header
     p = sum(loads33)/1000.0*V33/ETA_33 + (h5+LF_CEIL_MA)/1000.0*5.0/ETA_5V + BL_FULL_MW/1000.0/ETA_BL   # watts at the battery (LF at its ceiling on 5V0)
     return sum(loads33), p
 for h33,h5 in ((300,300),(250,250),(200,250),(H33_MAX,H5_MAX),(200,200)):
@@ -260,7 +269,7 @@ for h33,h5 in ((300,300),(250,250),(200,250),(H33_MAX,H5_MAX),(200,200)):
         ibp = p/vb
         print(f"  header limits 3V3 {h33} mA / 5V {h5} mA: 3V3 rail peak {i33_pk:.0f} mA, battery power {p:.2f} W -> {ibp:.2f} A at {vb} V; x1.2 = {ibp*1.2:.2f} A vs PCM OC min {PCM_OC_MIN/1000:.1f} A")
 H33, H5 = 200, 250
-print(f"  chosen: 3V3 header {H33} mA, 5V header {H5} mA, all-GPIO-pin total <= 100 mA (ASSUMPTION; STM32WB55 Table 21 not opened)")
+print(f"  chosen: 3V3 header {H33} mA, 5V header {H5} mA, all-GPIO-pin total <= 100 mA (A; the U585 allows 20 mA per pin and 120 mA in total, DS13086 Table 31 via ADR-0006, which leaves 17 % under the total; the multi-pin fault case is REV-003a R3a-F03, electrical-lead)")
 # TPS2553 ILIM resistor, fit I = 25.9 A*kohm / R to the three DS table points
 pts=[(20.0,1295.0),(49.9,520.0),(210.0,130.0)]
 for r,i in pts: print(f"    TPS2553 DS point R={r} k -> {i} mA; fit 25.9/R = {25900/r:.0f} mA")
@@ -277,9 +286,9 @@ p_chg = (1-ETA_CHG)*VBUS_MAX*iin_max
 for th in (40.0, 60.0, 80.0):
     print(f"  BQ25896 charging at input-limit max: loss {p_chg:.2f} W, theta_JA {th:.0f} C/W (ASSUMPTION, DS value not read) -> Tj {tj(p_chg,th):.0f} C")
 # Sustained-load combinations that the firmware rules R1-R3 allow (section 14), at the hardware limiter ceilings (REQ-072 worst trips)
-I33_NFC_COMBO = 107e-3*64 + 5.0 + 10.0 + 350.0 + H33_MAX            # MCU, display, LEDs, NFC at DS ceiling, header at worst trip; SD, vib, spk refused (R3)
-I33_NORF_COMBO = 107e-3*64 + 5.0 + 100.0 + 10.0 + 80.0 + 40.0 + H33_MAX + 31.0   # no NFC/IR: SD, vib, spk allowed, CC1101 TX on
-I33_ALLON = 107e-3*64 + 5.0 + 350.0 + IR_PK_MA + 100.0 + 10.0 + 80.0 + 40.0 + H33_MAX   # what the rules forbid: NFC + IR + SD + vib + spk
+I33_NFC_COMBO = MCU_RUN_MA + 5.0 + 10.0 + 350.0 + H33_MAX            # MCU, display, LEDs, NFC at DS ceiling, header at worst trip; SD, vib, spk refused (R3)
+I33_NORF_COMBO = MCU_RUN_MA + 5.0 + 100.0 + 10.0 + 80.0 + 40.0 + H33_MAX + 31.0   # no NFC/IR: SD, vib, spk allowed, CC1101 TX on
+I33_ALLON = MCU_RUN_MA + 5.0 + 350.0 + IR_PK_MA + 100.0 + 10.0 + 80.0 + 40.0 + H33_MAX   # what the rules forbid: NFC + IR + SD + vib + spk
 for lab,i33c in (("NFC at ceiling + header at worst trip, SD/vib/spk refused (R3)", I33_NFC_COMBO),
                  ("no NFC/IR, SD + vib + spk + header at worst trip + CC1101 TX", I33_NORF_COMBO),
                  ("FORBIDDEN by R1/R3: NFC + IR + SD + vib + spk + header", I33_ALLON)):
@@ -295,10 +304,10 @@ for lab,i5 in (("5V header at worst trip alone (R2: LF off while 5V header on)",
 print(f"  eFuse TPS259470 at {iin_max:.2f} A (ILIM ceiling), 45 mohm max: {0.045*iin_max**2*1000:.0f} mW; TPS2553 at {H33_MAX:.0f} mA, 135 mohm max: {0.135*(H33_MAX/1000)**2*1000:.0f} mW")
 
 hdr("9. Mode summary used in the budget doc (battery side, 3.7 V)")
-tx33 = 107e-3*64 + 5.0 + 30.7 + 10.0                       # MCU, display, CC1101 TX +10 dBm, LEDs
+tx33 = MCU_RUN_MA + 5.0 + 30.7 + 10.0                       # MCU, display, CC1101 TX +10 dBm, LEDs
 tx_w = tx33/1000*V33/ETA_33 + BL_FULL_MW*BL_FRAC/1000/ETA_BL
 print(f"  TX peak (Sub-GHz +10 dBm, screen on, no NFC): 3V3 {tx33:.1f} mA -> {tx_w/V_NOM*1000:.0f} mA battery; with margin {tx_w/V_NOM*1000*MARGIN:.0f} mA")
-nfc33 = 107e-3*64 + 5.0 + 350.0 + 10.0
+nfc33 = MCU_RUN_MA + 5.0 + 350.0 + 10.0
 nfc_w = nfc33/1000*V33/ETA_33 + BL_FULL_MW*BL_FRAC/1000/ETA_BL
 print(f"  NFC field-on at DS ceiling 350 mA rms: 3V3 {nfc33:.0f} mA -> {nfc_w/V_NOM*1000:.0f} mA battery; with margin {nfc_w/V_NOM*1000*MARGIN:.0f} mA")
 i33_pk,p_pk = peak(H33,H5)
@@ -311,7 +320,7 @@ print(f"  worst-case simultaneous peak {p_pk:.2f} W exceeds the input ceiling {p
 hdr("10. Peak battery current with the RF arbiter, IR included (REQ-321, R3-F04): worst-case header trips, loaded cut-off voltage")
 def corner(h33,h5,rf,eta33=ETA_33,eta5=ETA_5V,etabl=ETA_BL):
     """Watts at the battery. Base: MCU, display, SD write, LEDs, vibration, speaker, 3V3 header, 5V header, backlight 100 %."""
-    base = [107e-3*64, 5.0, 100.0, 10.0, 80.0, 40.0, h33]
+    base = [MCU_RUN_MA, 5.0, 100.0, 10.0, 80.0, 40.0, h33]
     w = sum(base)/1000*V33/eta33 + h5/1000*5.0/eta5 + BL_FULL_MW/1000/etabl
     if rf=="nfc": w += 350.0/1000*V33/eta33
     if rf=="lf":  w += LF_CEIL_MA/1000*5.0/eta5
@@ -339,13 +348,13 @@ for e33,e5,ebl in ((0.88,0.90,0.85),(0.85,0.85,0.85),(0.80,0.80,0.80)):
     print(f"     eta 3V3/5V/backlight {e33}/{e5}/{ebl}: {w/V_LOADED*1200:.0f} mA with margin {'OK' if w/V_LOADED*1200<PCM_OC_MIN else 'OVER'}")
 # with rule R3 (SD writes, vibration and speaker refused while the NFC field or IR TX is on) the same corners are smaller
 def corner_r3(h33,h5,rf):
-    base = [107e-3*64, 5.0, 10.0, h33]
+    base = [MCU_RUN_MA, 5.0, 10.0, h33]
     w = sum(base)/1000*V33/ETA_33 + h5/1000*5.0/ETA_5V + BL_FULL_MW/1000/ETA_BL
     w += (350.0 if rf=="nfc" else IR_PK_MA)/1000*V33/ETA_33
     return w
 for rf in ("nfc","ir"):
     w=corner_r3(H33_MAX,H5_MAX,rf)
-    print(f"  with R3 enforced, RF = {rf}: {w/3.2*1200:.0f} mA at 3.2 V, {w/V_LOADED*1200:.0f} mA at {V_LOADED} V with margin = {100*(1-w/V_LOADED*1200/PCM_OC_MIN):.1f} % headroom; at eta 0.80 all three: {corner_r3(H33_MAX,H5_MAX,rf)*0+ ((107e-3*64+5.0+10.0+H33_MAX+(350.0 if rf=='nfc' else IR_PK_MA))/1000*V33/0.80 + H5_MAX/1000*5.0/0.80 + BL_FULL_MW/1000/0.80)/V_LOADED*1200:.0f} mA")
+    print(f"  with R3 enforced, RF = {rf}: {w/3.2*1200:.0f} mA at 3.2 V, {w/V_LOADED*1200:.0f} mA at {V_LOADED} V with margin = {100*(1-w/V_LOADED*1200/PCM_OC_MIN):.1f} % headroom; at eta 0.80 all three: {corner_r3(H33_MAX,H5_MAX,rf)*0+ ((MCU_RUN_MA+5.0+10.0+H33_MAX+(350.0 if rf=='nfc' else IR_PK_MA))/1000*V33/0.80 + H5_MAX/1000*5.0/0.80 + BL_FULL_MW/1000/0.80)/V_LOADED*1200:.0f} mA")
 w_lf = LF_CEIL_MA/1000*5.0/ETA_5V
 print(f"  LF field alone at its ceiling ({LF_CEIL_MA:.0f} mA at 5 V): battery {w_lf/3.2*1000:.0f} mA at 3.2 V")
 print("  PCM trip has an 8-16 ms delay (DS): a transient shorter than 8 ms does not trip it, but the budget does not rely on that.")
@@ -408,3 +417,81 @@ print("  R3: while the NFC field or IR TX is on, microSD writes, vibration and t
 print(f"  3V3 rail under R1-R3: NFC combo {I33_NFC_COMBO:.0f} mA, no-RF combo {I33_NORF_COMBO:.0f} mA (limit 600 mA); the combination R1/R3 forbid would be {I33_ALLON:.0f} mA")
 print(f"  5V0 rail under R2: header {H5_MAX:.0f} mA or EM4095 {LF_CEIL_MA:.0f} mA, not both (limit 300 mA); the combination R2 forbids would be {H5_MAX+LF_CEIL_MA:.0f} mA")
 print(f"  P2 check: battery-side P2 average with margin {p2_m/1000:.3f} A against the {P2_LOAD_A} A used in section 2: {'consistent' if p2_m/1000<=P2_LOAD_A else 'RAISE P2_LOAD_A'}")
+
+# =====================================================================================================
+# REV-003a fix round (WP-029 round 2, 2026-12-02): R3a-F01, R3a-F15, R3a-F10
+# =====================================================================================================
+hdr("15. Isolation switches on the always-on rail (R3a-F01): P1 and P2 by route (U585 base, Orient backlight)")
+CONV33 = V33/(ETA_33*V_NOM)               # mA at 3V3 -> mA at the battery
+SW_N = 2
+CB3Q_ICC = (1000.0, 2000.0)   # uA per part, typ and max: SN74CB3Q3245 Sec 4.5 p5, ICC at VCC = 3.6 V, II/O = 0, switch ON or OFF (DS, opened 2026-12-02)
+CB3T_ICC = (40.0, 40.0)       # uA per part: SN74CB3T3245 SCDS136E Sec 5.5 p5, ICC max 40 uA at VCC = 3.6 V, II/O = 0, switch ON or OFF, VI = VCC/GND or 5.5 V; NO typical value is given, so max is used for both
+I_OE_UA = V33/10e3*1e6        # OE pull-up 10 kohm (part-selection 8.4, A): current while firmware holds OE low
+LS_OFF_UA, LS_ON_UA = 1.0, 100.0   # route 1 load switch (TPS2553 class): off max 1 uA (DS 6.5, as section 5); on-state supply current not read: 100 uA is an ASSUMPTION
+ISO_DUTY = 0.20               # route 1: 3V3_ISO and OE low only while the header or slot is used = the P2 header-accessory duty (A); OE low also costs the pull-up in route 0 and 2
+CD_UA = 50.0                  # rf-plan M14 / section 7 proposed chip-detect average allowance [A]; not in the base case (layer 1, a mechanical switch, is the 3.3 uA row above)
+capt, capw = CAP_TYP*CAP_CUTOFF, CAP_MIN*CAP_AGED*CAP_CUTOFF
+def p1_days(extra_ua, cap, cd=0.0):
+    sd = SELF_DISCH_PM*cap/(30*24)*1000
+    tot = (sb_ua+extra_ua+cd)*MARGIN + sd
+    return cap/(tot/1000)/24, tot
+ROUTES = [
+  ("0  as designed (REV-003a): 2 x CB3Q3245 on 3V3_MAIN, OE high in Stop 2", (SW_N*CB3Q_ICC[0], SW_N*CB3Q_ICC[1])),
+  ("0b same, firmware leaves OE low (10 kohm pull-up conducts)",           (SW_N*CB3Q_ICC[0]+I_OE_UA, SW_N*CB3Q_ICC[1]+I_OE_UA)),
+  ("1  2 x CB3Q3245 on a switched 3V3_ISO (load switch off in Stop 2)",    (LS_OFF_UA, LS_OFF_UA)),
+  ("2  2 x CB3T3245 on 3V3_MAIN, OE high in Stop 2",                       (SW_N*CB3T_ICC[0], SW_N*CB3T_ICC[1])),
+  ("2b 2 x CB3T3245 on 3V3_MAIN, OE low with a 100 kohm pull-up (header and DETECT live)", (SW_N*CB3T_ICC[0]+V33/100e3*1e6, SW_N*CB3T_ICC[1]+V33/100e3*1e6)),
+  ("-  no isolation switches (O-9b option ii, for reference)",              (0.0, 0.0)),
+]
+print(f"  base standby before the switches: {sb_ua:.1f} uA (U585 Stop 2 {STOP2_UA} uA; includes TS sampling and the always-on items listed in section 5); x{MARGIN} margin on everything including the switches (same method as REV-003a)")
+print(f"  {'route':<92s} {'add uA typ/max':>16s} | P1 days: fresh 950 mAh typ / max | worst 722 mAh typ / max | worst, +50 uA chip-detect typ / max")
+for lab,(t,m) in ROUTES:
+    f_t,_=p1_days(t,capt); f_m,_=p1_days(m,capt); w_t,_=p1_days(t,capw); w_m,_=p1_days(m,capw); c_t,_=p1_days(t,capw,CD_UA); c_m,_=p1_days(m,capw,CD_UA)
+    print(f"  {lab:<92s} {t:7.0f}/{m:<8.0f} | {f_t:6.1f} / {f_m:6.1f} | {w_t:6.1f} / {w_m:6.1f} | {c_t:6.1f} / {c_m:6.1f}")
+print("  REQ-305 P1 >= 14 days. 'typ' uses the part's typical ICC where the datasheet gives one (CB3Q: 1 mA); the CB3T and the load switch have no typical value, so typ = max there.")
+# ---- P2 ----
+def p2_add_ma(route, k):          # battery-side mA, before margin; k = 0 typ, 1 max
+    if route=="0":  return (SW_N*CB3Q_ICC[k]/1000 + I_OE_UA/1000*ISO_DUTY)*CONV33
+    if route=="1":  return ((SW_N*CB3Q_ICC[k]+I_OE_UA+LS_ON_UA)/1000*ISO_DUTY)*CONV33
+    if route=="1f": return ((SW_N*CB3Q_ICC[k]+I_OE_UA+LS_ON_UA)/1000*1.0)*CONV33
+    if route=="2":  return (SW_N*CB3T_ICC[1]/1000 + I_OE_UA/1000*ISO_DUTY)*CONV33
+    return 0.0
+p2_bl_full = p2_bat - ibbl + BL_FULL_MW*1.0*BL_DUTY/ETA_BL/V_NOM
+print(f"  P2 base (no switches): {p2_bat:.2f} mA, {p2_m:.2f} mA with margin; worst {capw/p2_m:.2f} h, typical {capt/p2_m:.2f} h; backlight 100 %: {capw/(p2_bl_full*MARGIN):.2f} h")
+print(f"  {'route':<66s} {'add mA typ/max':>15s} | P2 worst-cell h typ/max | P2 fresh h typ/max | backlight 100 %, worst-cell h typ/max")
+for lab,rt in (("none (option ii)","-"),("0  CB3Q on 3V3_MAIN, always on","0"),("1  CB3Q on 3V3_ISO, on 20 % of the time","1"),("1f CB3Q on 3V3_ISO, on 100 % of the time (sensitivity)","1f"),("2  CB3T on 3V3_MAIN, always on","2")):
+    a0,a1=p2_add_ma(rt,0),p2_add_ma(rt,1)
+    f=lambda base,a,cap: cap/((base+a)*MARGIN)
+    print(f"  {lab:<66s} {a0:6.2f}/{a1:<8.2f} | {f(p2_bat,a0,capw):5.2f} / {f(p2_bat,a1,capw):5.2f}         | {f(p2_bat,a0,capt):5.2f} / {f(p2_bat,a1,capt):5.2f}      | {f(p2_bl_full,a0,capw):5.2f} / {f(p2_bl_full,a1,capw):5.2f}")
+print("  REQ-305 P2 >= 8 h. Route 1 on-state = 2 x ICC + OE pull-up (10 kohm, OE low) + load-switch supply current (A 100 uA), at 3V3, times the on-duty.")
+print(f"  Route 1 is one more line-44-class gating switch (TPS2553 class, qty 6 on line 21 or one extra line-44 part); route 2 needs the CB3T3245 in a package that fits (no RGY listed in the datasheet's thermal table: SCDS136E Sec 5.4 lists DGS, DBQ, DGV, DW, PW; area check R-27 is electrical-lead's).")
+print(f"  CB3T3245 Ioff is 10 uA (SCDS136E Sec 5.5 p5; typ/max column not shown in the extract) against 1 uA for the CB3Q3245: with 5 V on 16 header/slot pins and VCC = 0, up to 16 x 10 uA = {16*10} uA can leak toward the MCU side through the 330 ohm and into the MCU's pin diodes and the unpowered 3V3_MAIN. NOT budgeted (device-off state); the architect and electrical-lead must check it against ADR-0006's off-state test.")
+
+hdr("16. Charge-window comparator supply (R3a-F15, REQ-308)")
+I_CMP_BAT = 3.7/470e3*1e6 + 1.0
+print(f"  From REGN (chosen): {T_CMP_REGN_UA:.1f} uA while REGN is on. REGN is on only while the charger converts from VBUS or while the battery monitor runs: standby {T_CMP_REGN_UA*T_CONV_S/T_TS_S:.2f} uA average (in section 5), P2/idle {T_CMP_REGN_UA/1000:.3f} mA while the monitor runs, ship mode 0.")
+print("  Fail-safe: charging needs REGN, so a comparator without REGN is unneeded; a comparator with REGN down cannot hold charging off, but nothing is charging. Interface rule: CHG_WIN_OK is meaningful only while REGN is up (VBUS good or a conversion running); firmware reads it only then. The comparator output is open-drain so it cannot back-drive the MCU pin (A).")
+sh_base = sum(x for _,x,_ in SHIP)
+for lab,sh in (("REGN-powered (0 uA in ship mode)", sh_base), (f"BAT-powered alternative (+{I_CMP_BAT:.1f} uA continuous)", sh_base+I_CMP_BAT)):
+    q = sh*183*24/1000.0
+    out = f"  Ship mode, {lab}: {sh:.1f} uA ->"
+    for sd in (0.03,0.05):
+        out += f" {100*(1-(q+sd*6*CAP_MIN)/CAP_MIN):.1f} % left at {sd*100:.0f} %/month;"
+    print(out+" (REQ-308 >= 50 %, minimum cell 950 mAh)")
+print(f"  BAT-powered standby cost: +{I_CMP_BAT:.1f} uA ({100*I_CMP_BAT/sb_ua:.1f} % of the standby total)")
+
+hdr("17. Worst-case charge current with VBUS up to the eFuse OVLO (R3a-F10, REQ-314)")
+OVLO_NOM, OVLO_TOL = 6.0, 0.05      # A: OVLO threshold 1.20 V reference (TPS259470A 7.3.3) with an assumed 3 % reference + 2 x 1 % divider tolerance; tolerance not read
+OVLO_MAX = OVLO_NOM*(1+OVLO_TOL)
+print(f"  Iin_max = {iin_max:.4f} A (R_ILIM 750 ohm -1 %, K 390); eta {ETA_CHG_CEIL} optimistic; battery current = VBUS x Iin_max x eta / V(SYS floor). Cell maximum {I_CHG_MAX/1000:.2f} A.")
+print("  Floor 3.5 V is SYS_MIN at power-on defaults (REG03, DS) and after any charger watchdog reset; floor 3.0 V is SYS_MIN as set by firmware (T1), where ICHG <= 960 mA bounds the current.")
+print(f"  {'VBUS':>8s} {'at 3.5 V floor':>16s} {'at 3.0 V floor':>16s}")
+for vb in (5.25, 5.5, 6.0, OVLO_MAX):
+    a,b = vb*iin_max*ETA_CHG_CEIL/3.5, vb*iin_max*ETA_CHG_CEIL/3.0
+    print(f"  {vb:6.2f} V {a:9.3f} A {100*a/(I_CHG_MAX/1000):4.0f} % {b:9.3f} A {100*b/(I_CHG_MAX/1000):4.0f} %")
+v_lim = I_CHG_MAX/1000*3.0/(iin_max*ETA_CHG_CEIL)
+print(f"  Largest VBUS that keeps the 3.0 V-floor case at 100 % of the cell maximum: {v_lim:.2f} V; an OVLO nominal of {v_lim/(1+OVLO_TOL):.2f} V (max {v_lim/(1+OVLO_TOL)*(1+OVLO_TOL):.2f} V) would hold it in hardware; its minimum {v_lim/(1+OVLO_TOL)*(1-OVLO_TOL):.2f} V is still {100*((v_lim/(1+OVLO_TOL)*(1-OVLO_TOL))/5.25-1):.1f} % above a 5.25 V source.")
+print(f"  ICHG cap 960 mA is {100*(1-0.96):.1f} % under the 1.0 A maximum: it holds only if the charger's ICHG accuracy is within +4.2 % (accuracy not read: A).")
+p_chg_ov = (1-ETA_CHG)*OVLO_MAX*iin_max
+for th in (40.0, 60.0, 80.0):
+    print(f"  BQ25896 at VBUS {OVLO_MAX:.2f} V: loss {p_chg_ov:.2f} W, theta_JA {th:.0f} C/W (A) -> Tj {tj(p_chg_ov,th):.0f} C")
