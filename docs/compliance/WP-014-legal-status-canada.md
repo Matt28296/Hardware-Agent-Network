@@ -179,6 +179,7 @@ Status values: allowed, allowed with conditions, hold, not allowed. "Hold" means
 | 4 | Build, assemble and own the prototype | **Allowed with conditions** | No provision found that bars it; RA s.4(2) and (3) restrict "manufacture" of apparatus needing certification or meeting standards, and whether a one-off personal build counts is a lawyer point. Conditions: no OTA transmission from uncertified radios (row 7), rules D1 to D7, RF purchases per row 3 |
 | 5 | Possess the finished prototype | **Allowed with conditions** | RA s.4(1) (licence or exemption), s.4(4) jammer definition (section 4), s.4(5) (no order found, re-check V1b), CC s.333.2(1) (purpose) |
 | 6 | Transmit conducted: radio output wired into a load or attenuator in a shielded enclosure | **Allowed with conditions** | "Radiocommunication" means propagation "in space without artificial guide" (RA s.2). A wired path into a load is not that on the text. ASSUMPTION: leakage is negligible. Measure it. Minimum power, time-limited |
+| 6a | Low-level VNA or signal-generator stimulus into an NFC coil, 125 kHz coil or Sub-GHz antenna of Matthew's own boards, and coupled measurements between them (added 2026-12-02, REV-003 R3-F05) | **Allowed with conditions inside the shielded enclosure only; Hold in open air** | Interim ruling in section 13. Treated as emission from the instrument plus the antenna, not as "no TX". ASSUMPTION on the legal characterisation; question 5 of the ISED letter asks. Buying the VNA is separate: REQ-404 (V1b on the day, Matthew's approval) |
 | 7 | Transmit over the air from an **uncertified** radio on any band | **Hold** | RA s.4(1) bars operating radio apparatus without authorisation unless exempt. No legal basis recorded yet (route in section 8). Until then, row 6 only |
 | 8 | Transmit over the air from a **certified module** inside its grant (Wi-Fi, Bluetooth, cellular) | **Allowed with conditions** | RA s.4(2), RR s.21 (TAC for Category I). ASSUMPTION on grant terms (RSS-Gen modular rules, V5). Must not change RF settings or identifiers (REQ-406) |
 | 9 | Sub-GHz over-the-air TX (315, 433, 868, 915 MHz bands per REQ-050) | **Hold** (reason changed: was V1, now row 7 and V5) | V1 no longer gates this row. It stays on hold because the radios are uncertified (row 7, F02: V4, V6) unless a certified module is used within its grant (row 8), and because 868 MHz is a European band; ASSUMPTION it is not licence-exempt in Canada (V5), so RX-only for the Canada region until shown otherwise |
@@ -251,6 +252,7 @@ Use a Canadian lawyer with telecommunications or criminal-law experience. Ask in
 5. **Interception.** How RA s.9(2), CC s.184 and s.342.1(1)(b) apply to receive, raw-capture and packet-capture features (REQ-050, 113, 114).
 6. **Before giving a unit to anyone, or selling.** All of the above, plus certification route, labelling, trademark clearance (see `docs/compliance/codename-hardline.md`), product liability and battery shipping.
 7. **GPL-3.0 reuse** (F22) and the repo licence (REQ-414): a separate licensing opinion if Flipper firmware is reused.
+8. **Test-instrument stimulus (added 2026-12-02).** Whether a low-level vector network analyser signal into one's own antenna or coil, inside a shielded enclosure or in the open, is "radiocommunication" or the operation of "radio apparatus" under RA s.2 and s.4(1), and whether the instrument itself needs authorisation (section 13).
 
 ## 11. Compliance sign-off (input to the Phase 1 gate and REV-002)
 
@@ -260,7 +262,9 @@ Updated 2026-12-01 after checks V1 to V3 were folded in (evidence opened by the 
 |---|---|---|---|
 | F01 (blocker) | **Cleared with conditions** (was: not cleared) | No order under RA s.5.01 found by four routes (section 2). The 2026-11-01 change is the repeal of s.12, not s.4 or s.5.01 (section 3). The latest government status (April 2026) says ISED is still examining options (section 5). | C1 to C6 in section 0. Residual check **V1b** (Gazette's own index and ISED site for orders after 2026-09-21) is logged on the day of any purchase approval. Re-open F01 at once if an order appears |
 | F02 (major) | **Route defined; unchanged.** R1 usable now; R2 preferred; R3 and R4 on hold | Not touched by V1 to V3 | New REQ added; V4 and V6 answered before any OTA test from an uncertified radio |
-| Lawyer points (section 10) | **Unchanged, all seven stand** | V1 to V3 do not answer them | Lawyer before publishing RF firmware, giving or selling a unit |
+| Lawyer points (section 10) | **Seven stand; an eighth added 2026-12-02** (test-instrument stimulus) | V1 to V3 do not answer them | Lawyer before publishing RF firmware, giving or selling a unit |
+| REV-003 R3-F05 (VNA into antennas) | **Interim ruling given 2026-12-02** (section 13): allowed inside the shielded enclosure with recorded leakage and the VNA at its lowest output; Hold in open air | Statute text read 2026-12-01; no ISED document opened that settles it (ASSUMPTION) | Question 5 added to the ISED letter. Buying the VNA still needs V1b on the day and Matthew's approval |
+| REV-003 R3-F06 (V1b at G2) | **Complete for G2 with two named residuals** (section 12, second entry) | Justice Laws list of regulations under the Act, Gazette Part II issue indexes to 2026-11-18, ISED Act overview page | Residuals: no ISED orders listing found; 2026-12-02 Gazette issue not yet listed. Full re-run on the purchase day |
 
 **Still open after this update:** V1b (residual Gazette and ISED check); V4 (RSP-100, RSS-Gen R&D exemption and developmental licence); V5 (Licence-exempt standards list, RSS-210, RSS-Gen limits, needed for the TX limits table); V6 (written question to ISED). Nothing here releases over-the-air transmission from uncertified radios, publication of RF firmware, or any transfer or sale.
 
@@ -284,3 +288,79 @@ Entries are dated and added at the foot; earlier sections are not edited. V1b is
   4. My own observations, not in the lead's list: the 2026-06-30 index is a search extract; Gazette Part I (proposed instruments) is not mentioned; no Part II issue is named between 2026-06-30 and 2026-09-21 apart from the consolidated index; and the 2026-12-02 evidence names no source later than the 2026-11-18 issue.
 - **Effect on conditions:** the gaps in 1 to 3 are the same residual gaps section 2 already records (ISED site orders list; s.5.02). C1 asks for the ISED orders list as well as the Gazette, so this run is a **partial** V1b: it narrows the ten-week gap after 2026-09-21 to the Gazette side only. F01 stays cleared with conditions; it does not re-open. A complete V1b, including the ISED orders list, is still to be logged on the day any RF purchase is approved (PR-002 Part B, which also waits for O-1 and O-5).
 - **Not legal advice.** Absence of an order in these indexes is not proof that none exists; ISED's written answer to question 4 of `docs/compliance/ISED-enquiry-draft.md` would give a direct answer.
+
+### 2026-12-02, second entry: V1b completed for G2 with new evidence (REV-003 R3-F06)
+
+- **Run by:** the lead session opened the Justice Laws page (E9, as reported to me); compliance-engineer then opened the pages E9 to E11 itself through WebFetch on 2026-12-02 and logs the result. WebFetch returns a small model's reading of the page, not the raw text, so list contents below are as that tool returned them; Matthew or the lead should eyeball E9 on the purchase day.
+- **E9, Radiocommunication Act, Justice Laws main page** https://laws-lois.justice.gc.ca/eng/acts/R-2/ ("Act current to 2026-11-12"). The "regulations made under this Act" list shows **18 in force and 2 repealed**, matching the lead's count. As returned to me: 12 exemption orders under s.4(1) and para. 9(1)(b) (SOR/2002-223, 2002-224, 2004-284, 2007-193, 2008-292, 2009-67, 2010-29, 2010-52, 2010-116, 2010-135, 2010-156, 2012-34); 2 under para. 9(1)(c) (SOR/2001-206, 2002-16); 3 jammer exemption orders (SOR/2024-7, 2024-94, 2025-63); the Radiocommunication Regulations SOR/96-484 (12 + 2 + 3 + 1 = 18). Repealed: SOR/2015-36 (the only title naming s.4(4)) and SOR/2019-269 (a jammer order). **Difference from the lead's summary:** the lead lists s.4(4) among in-force exemption orders; the page as I read it shows s.4(4) only in the repealed SOR/2015-36. It does not change the result. **None of the 18 is an order under s.5.01 or one specifying devices for s.4(5).** With no such order, no device list can be incorporated by reference under s.5.02 (an incorporated list needs an order to attach to).
+- **E10, Gazette Part II 2026 index page** https://gazette.gc.ca/rp-pr/p2/2026/index-eng.html (my fetch, 2026-12-02): 24 issues, newest **2026-11-18**; **no 2026-12-02 issue listed at the time of my fetch**, though the every-second-Wednesday schedule makes one due that day. The page lists registration numbers only, so it cannot identify a Radiocommunication Act instrument by itself; the title-level reading of the five post-2026-09-21 issues is the lead's entry above, cited as reported.
+- **E11, ISED "Overview of the Radiocommunication Act"** https://ised-isde.canada.ca/site/ised/en/overview-radiocommunication-act-rsc-1985-c-r-2 (page dated 2026-08-04, my fetch): mentions no s.5.01, no s.4(5) and no list of orders; it refers only to exemption orders for the RCMP and National Defence, without a list. **E12:** one site-restricted search of ised-isde.canada.ca for an orders list returned no page that lists orders, and a general search returned only the Division 36 explainer, Justice Laws pages and the known jammer orders (SOR/2024-7, 2024-94, 2025-63; Gazette Part I pre-publication 2026-10-10).
+- **Reasoning.** An s.5.01 order made as a regulation would be registered as an SOR and appear in E9's list; one registered as another statutory instrument would appear in the Gazette Part II issue indexes the lead read. Neither source shows one. ASSUMPTION: that those two registration routes cover a ministerial order under s.5.01 (the Statutory Instruments Act was not opened). What would settle it: ISED's written answer to question 4 of `docs/compliance/ISED-enquiry-draft.md`.
+- **Still not checked:** (1) **ISED's own web listing of orders:** none found (E11, E12). This records "none found", not "none exists"; I cannot say ISED keeps such a page. (2) **The 2026-12-02 Gazette Part II issue:** not listed at my fetch; re-check later today or on the purchase day. (3) Gazette Part I (proposed instruments) was not searched systematically; an order need not be pre-published. (4) The page texts came through a summarising fetch tool (above).
+- **Can V1b be recorded as complete for G2?** **Yes, with the residuals above named, and this is my recommendation to Matthew, who decides.** Basis: every source that would carry a ministerial order under s.5.01 and that could be opened (Justice Laws list, Gazette Part II indexes to 2026-11-18, ISED's Act overview) shows none, and the ten-week gap after 2026-09-21 is closed on the Gazette side. C1 asked for "ISED's orders list": no such list was found, so the strictest reading of C1 is met only as "searched, none found". It is **not** a full V1b for a purchase: C1 and C6 still require a re-run, with E9 and E10 re-opened and the 2026-12-02 issue checked, on the day any RF purchase (including the VNA, section 13) is approved. F01 stays cleared with conditions. The lead session needs to commit this entry and update architecture §12.1 and plan.md before G2 sign-off (those files are not mine).
+- **Not legal advice.**
+
+## 13. WP-014 part 2: scope (FU-08) and the interim ruling on VNA stimulus into antennas and coils (REV-003 R3-F05)
+
+Added 2026-12-02. Earlier sections are not edited. Not legal advice.
+
+### 13.1 Part 2 scope, as of 2026-12-02
+
+1. TX limits table: band, region, maximum power, duty cycle, source section, plus the columns in section 9 (V5).
+2. Check V4 (R&D exemption, developmental licence) and V6 (letter to ISED, `docs/compliance/ISED-enquiry-draft.md`, now five questions).
+3. Leakage level in REQ-417: confirm or replace the interim [A] value from RSS-Gen after V5.
+4. Shielded-box view for tag reads (letter question 3); tag reads on uncertified hardware stay on Hold (row 10) and are **not** covered by item 7.
+5. View on the interlock as REQ-420's enforcement.
+6. Licence-register rows (Monocypher 4.0.2; X-25 candidates).
+7. **New: ruling on VNA and signal-generator stimulus into the NFC coil, the 125 kHz coil and the Sub-GHz antenna (sections 13.2 to 13.5).** Interim ruling delivered 2026-12-02; final basis waits for the ISED reply to question 5.
+8. V1b at G2 (done, section 12) and on each purchase day.
+
+### 13.2 The question and the answer
+
+**Question.** The plan measures the NFC coil, the 125 kHz coil and the Sub-GHz antenna with a VNA: a low-level signal into the antenna, S11, and coupled measurements (rf-plan M1, M2, M4, M12; ADR-0015 "conducted S11"; FU-03). Is that over-the-air transmission from uncertified apparatus under REQ-417?
+
+**Answer (interim).** **For gating, yes: treat it as emission, not as "no TX".** The VNA and the antenna together are the emitter, so M12's "no TX" and ADR-0015's "conducted" describe it wrongly. Reasons:
+
+- RA s.2 (read 2026-12-01, section 1): "radiocommunication" covers emission "by means of electromagnetic waves of frequencies lower than 3 000 GHz propagated in space without artificial guide". The coax is an artificial guide; the antenna or coil is the part that launches waves into space. A VNA connected to an antenna is "radio apparatus" as defined (a device "capable of being used for radiocommunication").
+- REQ-417 already defines "conducted only" by a leakage level (at most -70 dBm EIRP at 1 m in any 1 kHz bandwidth for Sub-GHz; no carrier detectable at 30 cm at 13.56 MHz and 125 kHz) [A]. A VNA driving a bare antenna in free air is not into a load, so it fails REQ-417's own test unless something proves the level.
+- **Not adopted:** the view that a very low-power or near-field-only stimulus (125 kHz and 13.56 MHz coils) is not "propagated in space" or is de minimis. ASSUMPTION: no regulation text or ISED document I opened supports a de minimis level. NanoVNA-class output levels are also unverified (instrument specification not opened); measure them (VN-3).
+- ASSUMPTION: the instrument itself (an uncertified hobby VNA) is not separately a certification problem when used only as lab test equipment; that is part of question 5(c) to ISED.
+
+### 13.3 Interim ruling: when it can proceed now
+
+Route "R1-enclosed" (an extension of route R1, section 8): the antenna or coil is stimulated only inside the shielded enclosure of REQ-417, with leakage recorded. Allowed now, **all** conditions, for Matthew's own boards only:
+
+| # | Condition |
+|---|---|
+| VN-1 | The VNA, shielded enclosure and leakage receiver are bought only under REQ-404 (V1b re-run on the day, section 12) and with Matthew's approval. This ruling does not release any purchase |
+| VN-2 | The coil, antenna or fixture under test is entirely inside the enclosure; the VNA is outside and connects through shielded coax and a bulkhead connector. No antenna outside the enclosure is ever connected to the VNA |
+| VN-3 | VNA at the lowest output setting that gives a usable trace. Before first use, measure its actual output conducted (spectrum analyser or power meter through attenuators) and record it. Add a fixed pad at the VNA port if dynamic range allows, and calibrate with it in place |
+| VN-4 | Leakage is measured and recorded against REQ-417's criterion with the VNA running the session's settings, before the first session and again after any change of lid, seam or feedthrough. **First test (bootstrap):** the stimulus is held low enough that even with no shielding the EIRP would be at or below -70 dBm at 1 m (conducted level at most -70 dBm minus the antenna's gain in dBi, with coil and small antenna gains taken from rf-engineer; ASSUMPTION about gain), verified conducted into a load first. rf-engineer states the measurement margin that level allows; if it cannot show the threshold, add attenuation, not power |
+| VN-5 | The DUT chips are unpowered and their field-on and TX enables are held off, so the VNA is the only emitter in the box |
+| VN-6 | Sweep only the span needed; no continuous-wave dwell, no fixed-frequency generator mode, no use of the generator to key a signal on a TX-table channel; sessions of at most 10 minutes [A, matching REQ-420's timeout] |
+| VN-7 | Per-session record in `docs/test/`: date, instrument and firmware, output setting and measured level, span, duration, leakage result with noise floor, operator. test-engineer keeps it; compliance-engineer reviews at each gate |
+| VN-8 | Coupled-coil measurements (FU-03, X-12, X-18) are allowed only if the fixture fits the enclosure. rf-engineer states the enclosure size needed before FU-03 starts |
+
+### 13.4 What is not allowed now
+
+- Any measurement with the antenna or coil outside the enclosure, including the assembled device in its housing at DVT: **Hold** until ISED answers question 5 or route R3 (developmental licence) or R5 (accredited lab) applies.
+- Tag reads, field-on tests and any powered radio chip: unchanged (rows 6, 7, 10). A VNA signal is far below a reader field, but this ruling does not stretch to reads.
+- Receive-only monitoring (SDR, spectrum analyser) is not affected by this ruling; row 14 applies.
+- A bench LCR meter or DC resistance reading of a coil is ordinary instrument use. ASSUMPTION that it is not radiocommunication; it is added to question 5(d) so ISED can say.
+
+### 13.5 What stays open for ISED, and what would settle it
+
+| Open point | Settled by |
+|---|---|
+| Does a low-level instrument signal into one's own antenna or coil, in the open, count as operating radio apparatus or radiocommunication? Is there a level below which no authorisation is needed? | ISED written answer to **question 5(a), (c)** |
+| Is an enclosed test with recorded leakage acceptable, and at what level? | Question 5(b) and question 3; REQ-417's -70 dBm figure is an [A] until RSS-Gen is opened (V5) |
+| Does the test instrument itself need authorisation or certification? | Question 5(c); RSP-100 and RSS-Gen text (V4, V5) |
+| Does the answer hold in law | A Canadian lawyer (section 10, item 8) |
+
+Until the reply arrives this ruling stands as an interim compliance-engineer recommendation under REQ-417's own wording ("until WP-014 records a legal basis for that use"); Matthew accepts the risk or does not. If ISED says no or unclear on question 5(b), VN-1 to VN-8 stop and measurements move to an accredited lab (R5) or a developmental licence (R3).
+
+### 13.6 Effects on other owners' files (flagged, not edited)
+
+- **plan.md (program-manager):** record that FU-03 starts only after Matthew accepts this ruling and VN-1 is met (box, receiver and VNA approved, V1b re-run). Plan B's deferral of the VNA to EVT needs a decision: without a VNA before EVT freeze, FU-04 takes the worst case.
+- **rf-engineer:** rename ADR-0015's acceptance and M1, M2, M4 and M12 to "antenna S11 on the VNA, inside the enclosure (WP-014 section 13)"; state the enclosure size and the VN-4 margin.
+- **PR-002 (program-manager):** route R2 (a certified reader for over-the-air chip work, for example the module in rf-plan section 13) is still not priced. A certified reader cannot measure the board's own coil, so it does not replace this ruling.
