@@ -17,13 +17,16 @@
 
 - Concept renders of the T1 (finished device, six views, parts, exploded view, assembly steps) and a T1/T2/T3 lineup: `design/concepts/t1-concept/`. A concept for discussion, not a design baseline.
 
+- REV-001 (design-review-board), `docs/reviews/REV-001-requirements.md`: **FAIL, not ready to baseline**. 1 Blocker, 12 Major, 16 Minor, 6 Notes; every fix is a document edit or a compliance task, none needs a redesign. Blocker F01: nobody has confirmed whether Matthew may make, own and transmit with a Flipper-type device in Canada (Criminal Code s.333.2; Radiocommunication Act s.4(5) and s.5.01(1), under which the Minister may ban specified devices by order). Both provisions re-checked by the main session on the Justice Laws website. A search found no order under s.5.01(1); that is not proof that none exists.
+
 ## In progress
 
 - Live smoke test (`docs/SMOKE_TEST.md`): the specialist tier is verified; the full architect → specialist → worker chain still needs a run in Matthew's Claude Code.
-- design-review-board review of the requirements draft (REV-001, WP-013): running. The first run was lost when the cloud environment restarted; it was restarted on 2026-12-01.
+- WP-014 legal-status memo (compliance-engineer), for REV-001 blocker F01: running.
 
 ## Waiting on Matthew
 
+- Recommended by REV-001: hold every RF tool and RF module purchase until the F01 memo is in.
 - Baseline decisions Q1 to Q7 in `docs/requirements.md` §10. Recommendations: three tiers; T1 core board first, with the Navi on a tethered dev kit; a Proto-A envelope of CAD 2,500 (range 1,400–3,500); Canada only for prototypes; colour display and scripted Navi on T1; chip slot plus tap; T3 parity with 4K video, touchpad and headset jack as Should.
 
 ## Blockers
@@ -32,7 +35,8 @@
 
 ## Next
 
-1. design-review-board reviews the requirements draft (REV-001).
-2. Matthew answers Q1 to Q7; chief-architect folds in the review and Matthew baselines `docs/requirements.md` as v1.0.
-3. Brief WP-003 to WP-012 (`docs/requirements.md` §11). First: compliance-engineer confirms Canada's current rules on Flipper-type devices (REQ-404), and program-manager prepares the starter tool purchase request (WP-004; Matthew has no gear yet).
-4. Before any public launch or sale: pick a real brand name with professional trademark clearance, and re-run the CIPO, USPTO and EUIPO checks from a browser.
+1. compliance-engineer delivers the F01 legal-status memo (WP-014): any order under Radiocommunication Act s.5.01(1) in Canada Gazette Part II and its exemptions, what changed in the Act on 2026-11-01, what Criminal Code s.333.2 means for building and publishing, and ISED's position.
+2. Matthew answers Q1 to Q7 (`docs/requirements.md` §10).
+3. chief-architect fixes F02 to F14 (WP-003 stays the starter tools; the compliance package becomes WP-014), folds in Matthew's answers and the memo, and issues requirements v1.0 as a candidate.
+4. design-review-board runs REV-002, a delta review of the changed sections only; then Matthew baselines v1.0.
+5. Before any public launch or sale: pick a real brand name with professional trademark clearance, and re-run the CIPO, USPTO and EUIPO checks from a browser.
