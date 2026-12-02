@@ -1,7 +1,7 @@
 # Hardline requirements
 
-- **Status: v1.0 candidate (rc1), pending REV-002.** Not baselined. Matthew gave his Phase 1 sign-off in advance on 2026-12-02, on condition that design-review-board passes REV-002, a delta review of what changed here (D-09).
-- Version 1.0-rc1, 2026-12-02. Replaces DRAFT v0.1 of 2026-12-01, including that day's §8.5 chip expansion.
+- **Status: v1.0 BASELINE, 2026-12-02.** REV-002 (`docs/reviews/REV-002-requirements-delta.md`) gave PASS WITH ACTIONS: 0 Blocker, 0 Major, 11 Minor (F36 to F46), 6 Notes (F47 to F52), every action owned and gated. That meets the condition on Matthew's advance Phase 1 sign-off of 2026-12-02 (D-09), which applies no Blocker or Major open as the pass rule. O-2 stands at its default (the team-derived Musts stay) until Matthew strikes any. REV-002's actions F36 to F46 go into v1.0.1 (WP-023), before the architecture gate.
+- Version 1.0 (baselined from 1.0-rc1), 2026-12-02. Replaces DRAFT v0.1 of 2026-12-01, including that day's §8.5 chip expansion.
 - Owner: chief-architect (WP-002 for v0.1; WP-016 for this candidate)
 - Inputs: `docs/PROJECT_BRIEF.md`, `docs/requirements-interview.md`, `docs/compliance/codename-hardline.md`, `CLAUDE.md`; Matthew's baseline decisions of 2026-12-02 (§10, `docs/decisions/ADR-0002-baseline-decisions.md`); `docs/reviews/REV-001-requirements.md`; `docs/compliance/WP-014-legal-status-canada.md`; `bom/t1-should-cost.md` (WP-015); `docs/purchasing/PR-001-starter-tools.md`; `docs/budget.md`
 - "Hardline" is a working codename, not a product name (WP-001: LOW risk as a codename, HIGH risk as a brand).

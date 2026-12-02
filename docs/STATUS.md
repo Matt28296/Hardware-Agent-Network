@@ -1,6 +1,6 @@
 # Status
 
-- **Phase:** 1 (Requirements), in progress: requirements draft v0.1 written, not yet baselined
+- **Phase:** 2 (Architecture), started 2026-12-02. Phase 1 closed: requirements v1.0 baselined after REV-002 PASS WITH ACTIONS, under Matthew's advance sign-off.
 - **Updated:** 2026-12-02
 
 ## Done
@@ -25,6 +25,8 @@
 
 - **Baseline decisions, 2026-12-02.** Matthew accepted every recommended option for Q1 to Q8 ("Please proceed"): three tiers on one core platform; T1 core board first, with the Navi on a tethered dev kit; a Proto-A envelope of CAD 2,500 (REV-001 F13 puts Proto-A at about 2,400–4,300 with PR-001's tools, so the program-manager reconciles and any overrun comes back to him; every purchase still needs his approval); Canada only for prototypes; colour display with an animated, scripted Navi on T1; chip slot plus tap; T3 with 1080p60 video as Must and 4K60, touchpad and headset jack as Should; NFC-only chips first, with contacts reserved in the slot. He also asked for the agents to carry the design through hardware and firmware, and gave his Phase 1 sign-off in advance, conditional on REV-002 passing.
 
+- **Phase 1 gate, 2026-12-02.** REV-002 (design-review-board, `docs/reviews/REV-002-requirements-delta.md`): PASS WITH ACTIONS, 0 Blocker, 0 Major, 11 Minor (F36–F46), 6 Notes (F47–F52); all 35 REV-001 findings closed or assigned. Matthew's advance sign-off was conditional on REV-002 passing; with no Blocker or Major open, the lead session treated the condition as met and baselined v1.0. Matthew can say otherwise. O-2 stands at its default. Actions F36–F46 go into v1.0.1 (WP-023). Notable notes: F47, uncertified NFC, 125 kHz and Sub-GHz front-ends can't be used over the air on EVT boards until checks V4 and V6 close, which makes the ISED enquiry (O-5) time-critical; F48, the STM32WB55's built-in Bluetooth radio would be an uncertified transmitter on the T1 board; F52, O-7's default conflicts with the charter's repo layout for RF schematics and firmware.
+
 - Requirements v1.0-rc1 (WP-016, chief-architect): 229 requirements (191 kept, 38 new); Matthew's Q1–Q8 answers folded in and recorded in `docs/decisions/ADR-0002-baseline-decisions.md`; all 35 REV-001 findings closed or assigned to a work package; WP-014's legal changes adopted (REQ-404 rewrite; REQ-417: no over-the-air transmission from uncertified radios, chip reading included, until a legal basis is recorded; REQ-418 receive features; REQ-420 conducted-only lab test mode). Work packages renumbered: WP-017 REV-002, WP-018 architecture, WP-019 T1 block diagram and parts, WP-020 MCU firmware architecture, WP-021 name and licence screen, WP-022 Navi behaviour spec. Proto-A through T1 DVT is now estimated at CAD 6,300–12,400.
 
 - Chips expanded at Matthew's request (requirements §8.5): five kinds (tool, profile, ability, key, Navi link); routines of up to 16 steps; small signed data on the chip itself; key chips as a physical extra factor that can only add a requirement; a Navi link chip to move the Navi between devices; phone-readable labels; low-power detection; contacts reserved in the slot for active chips (Q8). Safety limits REQ-205 and REQ-210 unchanged. For REV-002.
@@ -33,12 +35,11 @@
 
 ## In progress
 
-- WP-017 REV-002 (design-review-board): delta review of v1.0-rc1.
 - Live smoke test (`docs/SMOKE_TEST.md`): the specialist tier is verified; the full architect → specialist → worker chain still needs a run in Matthew's Claude Code.
 
 ## Waiting on Matthew
 
-- Q1 to Q8 were answered on 2026-12-02 (see Done). Phase 1 sign-off is given in advance, conditional on REV-002 passing.
+- Confirm that REV-002's PASS WITH ACTIONS meets the condition on your advance sign-off (the lead session took it as met).
 - Seven open decisions with safe defaults (requirements §10.2); none blocks v1.0:
   - O-1 accept "F01 cleared with conditions" (default: every RF purchase stays on hold);
   - O-2 accept the 37 team-derived Musts (default: they stay);
