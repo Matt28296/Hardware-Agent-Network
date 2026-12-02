@@ -1,6 +1,7 @@
 # Hardline requirements
 
 - **Status: DRAFT v0.1, baseline candidate. Not baselined.** Nothing here is approved until design-review-board has reviewed it and Matthew has signed it off.
+- Change since REV-001 (2026-12-01, at Matthew's request): §8.5 chips expanded to their full use. REQ-203 and REQ-208 amended, REQ-214 to REQ-220 added, question Q8 added. REV-002 reviews it with the other fixes.
 - Date: 2026-12-01
 - Owner: chief-architect (work package WP-002)
 - Inputs: `docs/PROJECT_BRIEF.md`, `docs/requirements-interview.md`, `docs/compliance/codename-hardline.md`, `CLAUDE.md`
@@ -26,6 +27,7 @@ Source codes (traceability):
 | REF-FZ | Flipper Zero tech specs (§12, S1) |
 | REF-F1 | Flipper One specifications, CNX Software (§12, S2) |
 | WP-002 | Matthew's go-ahead on WP-002, which asks for tiers on one shared core platform |
+| IV-CHIP | Matthew in chat, 2026-12-01: the chips should be designed for their true, efficient and optimal use, not as shortcuts only |
 | DER | Derived by chief-architect from engineering practice or from other requirements; Matthew accepts or rejects it at baseline |
 
 ## 1. Purpose and vision
@@ -94,7 +96,7 @@ Hardline is a personal terminal: a pocket device that houses an AI partner, the 
 | UC-04 | BadUSB automation on Matthew's own computers. | REQ-076 to 078 |
 | UC-05 | Network work on networks Matthew owns or is authorised to test: inline between two Ethernet ports, Wi-Fi, router, VPN, diagnostics, a big screen over HDMI. | REQ-100 to 119, 458 |
 | UC-06 | Jack-in: "Turn off the living-room TV." The Navi shows exactly what it will send, Matthew presses confirm, and the Navi sends the IR code. | REQ-158 to 163 |
-| UC-07 | Battle chip: Matthew slots a chip; the device loads its tool, profile or ability, and the Navi reacts. | REQ-200 to 213 |
+| UC-07 | Battle chip: Matthew slots a chip; the device loads its tool, profile, ability or routine, or unlocks a mode, and the Navi reacts. | REQ-200 to 220 |
 | UC-08 | Expansion: a 5G modem or SDR module in the M.2 slot. | REQ-110, 116, 119, 406 |
 | UC-09 | Offline: no network at all; the tools and the Navi still work. | REQ-156, 503 |
 | UC-10 | Cloud opt-in: Matthew turns on cloud mode for a hard question, sees that it is on, and turns it off. | REQ-157, 450 |
@@ -121,7 +123,7 @@ Reference prices: §12, S2 and S4.
 | Feature (main REQs) | T1 | T2 | T3 |
 |---|---|---|---|
 | Sub-GHz, NFC, 125 kHz RFID, IR, iButton, GPIO, BadUSB (REQ-050 to 082) | Yes | Yes | Yes |
-| Battle chips by tap; chip slot Should (REQ-200 to 213) | Yes | Yes | Yes |
+| Battle chips by tap; chip slot Should (REQ-200 to 220) | Yes | Yes | Yes |
 | Navi presence: original, animated, scripted (REQ-150, 164) | Yes | Yes | Yes |
 | Navi conversation by voice and text, on-device (REQ-153 to 163) | No | Yes | Yes |
 | Cloud opt-in (REQ-157) | No | Yes | Yes |
@@ -283,17 +285,24 @@ Columns: ID, requirement, source, priority in T1, T2 and T3, verification method
 | REQ-200 | The device shall recognise a battle chip (a physical token with an NFC tag inside) through its NFC function and act on it within 1 s of insertion or tap [A]. | IV-FEAT | M | M | M | T |
 | REQ-201 | Tapping a chip on the device's NFC area shall always work. | IV-FEAT; DER | M | M | M | D |
 | REQ-202 | The device should have a chip slot that holds one chip in reading position, the PET gesture (open question Q6). | BR-MAP; DER | S | S | S | D |
-| REQ-203 | Chips shall come in three kinds: tool chips (open a tool with a preset, for example "living-room TV remote"), profile chips (load a set of settings or saved signals) and ability chips (unlock a Navi ability, animation or skill pack). | IV-FEAT | M | M | M | D |
+| REQ-203 | Chips shall come in five kinds: tool chips (open a tool with a preset, for example "living-room TV remote", or run a saved routine, REQ-214), profile chips (load a set of settings or saved signals), ability chips (unlock a Navi ability, animation or skill pack), key chips (a physical extra factor, REQ-216) and Navi link chips (REQ-217). | IV-FEAT; IV-CHIP | M | M | M | D |
 | REQ-204 | The chip data format shall be documented, versioned and open. Unknown or malformed chips shall be ignored safely, with a message. | DER | M | M | M | T |
 | REQ-205 | A chip shall never trigger a transmit, write, emulate, BadUSB or send-off-device action by itself; such actions still need the confirm gate (REQ-159). | CH-SAFE; DER | M | M | M | T |
 | REQ-206 | Matthew shall be able to make chips on the device by writing to blank writable NFC tags. | IV-FEAT; DER | M | M | M | D |
 | REQ-207 | Chips should be signed with Matthew's key. Unsigned chips should run only in a restricted mode (cosmetic and read-only content). | DER | S | S | S | T |
-| REQ-208 | Chips shall use low-cost, widely stocked writable NFC tags (ISO/IEC 14443 A, NFC Forum Type 2 [A]) in a 3D-printed shell. A tag should cost ≤ CAD 2 at 10 or more [A]. | DER; IV-FIN | M | M | M | I |
+| REQ-208 | Ordinary chips shall use low-cost, widely stocked writable NFC tags (ISO/IEC 14443 A, NFC Forum Type 2) with at least 500 bytes of user memory (NTAG215 class [A]) in a 3D-printed shell, at ≤ CAD 2 a tag at 10 or more [A]. Key chips and Navi link chips shall use a tag that cannot be copied: a crypto tag with AES challenge–response (NTAG 424 DNA class [A]), priced in Phase 2. | DER; IV-FIN; IV-CHIP | M | M | M | I |
 | REQ-209 | A chip that needs hardware the tier lacks shall show a clear "needs T2" or "needs T3" message. | DER | M | M | M | D |
 | REQ-210 | No chip shall change the region, transmit limits, security settings or cloud mode. | CH-SAFE | M | M | M | T |
 | REQ-211 | Chip names and art shall be original: no Capcom battle-chip names or art. | CH-SAFE | M | M | M | I |
 | REQ-212 | The device should keep a library of the chips it has seen and what they hold, and the Navi should react to each chip. | DER | S | S | S | D |
 | REQ-213 | Inserting a chip in the slot could wake the device from standby (depends on the slot sensor, Phase 2). | DER | C | C | C | D |
+| REQ-214 | A tool chip shall be able to hold a routine of up to 16 steps [A] across tools, run from one insertion or tap. Examples: TV and soundbar on; bench mode with the UART console at a set baud rate and a logic capture armed. Any step that transmits, writes, emulates or sends data off the device pauses at the confirm gate, which shows that step (REQ-159, 205). | IV-CHIP; DER | M | M | M | T |
+| REQ-215 | A chip shall be able to carry small signed data itself, not only a reference: saved IR codes, a fixed-code signal of Matthew's own, a contact card or a note, and on T2 and T3 a Wi-Fi network. Secrets are encrypted to Matthew's devices. Content larger than the tag holds stays on the device or microSD, and the chip carries its reference and hash. | IV-CHIP; DER | M | M | M | T |
+| REQ-216 | A key chip should act as a physical extra factor. While it is in the slot, or for 10 minutes after a tap [A], chosen risky modes unlock (RF lab test mode, BadUSB, powered GPIO outputs); removing it locks them again. A key chip can only add a requirement: it never replaces the confirm gate or changes the region, transmit limits, security settings or cloud mode (REQ-205, 210). | IV-CHIP; DER | S | S | S | T |
+| REQ-217 | A Navi link chip should hold the Navi's identity key, encrypted, so that inserting it in another Hardline authorises moving the Navi and its memory to that device over an encrypted local link (for example T1 to T2). Nothing goes to the cloud unless Matthew opts in. Losing the chip shall not lose the Navi: a recovery path protected by Matthew's PIN or backup exists [A]. | IV-CHIP; IV-NAVI; CH-SAFE | S | S | S | D |
+| REQ-218 | A chip should also be readable by a phone: each carries a standard NDEF record with its name and a short plain description, separate from the signed Hardline record and never holding a secret. | IV-CHIP; DER | S | S | S | D |
+| REQ-219 | Chip detection should not drain the battery in standby: the reader wakes on a slot sensor or on the NFC front end's low-power card detection instead of polling all the time [A], and reading still meets REQ-200. | IV-CHIP; DER | S | S | S | T |
+| REQ-220 | The chip slot should reserve electrical contacts (power, ground, I²C and a detect line [A]) so that later chips can carry active hardware, such as a sensor, storage or an extra radio front end. First chips stay NFC only (open question Q8). | IV-CHIP; DER | S | S | S | I |
 
 ### 8.6 UI, input and display (REQ-250 to 299)
 
@@ -507,6 +516,7 @@ For comparison, going straight to T3 at EVT would cost about **CAD 3,000–7,000
 | Q5 | T1 display and Navi | (a) colour display with an animated, scripted Navi; (b) monochrome display like the Flipper Zero, with a simpler Navi | (a). The Navi is the heart of the PET; colour costs a few dollars and some standby time. |
 | Q6 | Battle chip form | (a) chip slot plus tap; (b) tap only | (a). The slot is the PET's signature gesture. Chips are standard NFC tags in printed shells, read by the main NFC antenna (AA-4). |
 | Q7 | T3 parity exceptions | (a) accept 1080p60 video as Must, with 4K60, the touchpad and the headset jack as Should; (b) make every Flipper One feature a Must | (a). It keeps the first T3 carrier simpler; the Should items can come at T3 DVT. |
+| Q8 | Active chips | (a) NFC-only chips now, with contacts reserved in the slot for chips that carry hardware later; (b) active chips with contacts in the first build; (c) NFC only, no contacts | (a). It keeps the first build simple and cheap and leaves room for chips with real hardware. |
 
 Decided later, not at baseline: the selling decision, the repo licence (REQ-414), the cloud AI provider (Phase 2) and the Navi's name, look and voice (Phase 2, with industrial-designer, ui-engineer and edge-ai-engineer).
 

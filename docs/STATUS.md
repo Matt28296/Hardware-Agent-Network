@@ -23,6 +23,8 @@
 
 - WP-015 T1 should-cost BOM (electrical-lead), `bom/t1-should-cost.csv` and `.md`: 39 lines, a candidate part and price on every line. CAD 195 per unit for a 5-unit build (inside CAD 100–220, near the top; about 216–230 with shipping and duty) and CAD 461 for a one-off, because minimum PCB, assembly and flex runs fall on one unit. Only 43% of the value is verified from pages opened and 14% has two sources (target 80%). Sourcing risks: STM32WB55 out of stock at Digi-Key until 2027-06 (52-week lead); ST25R3916B out until 2028 (LCSC holds 243 of the non-B part); the display has one source with 18 in stock; no certified 3-wire cell that fits the 46 mm bay was found. No Flipper design files reused (no licence found). Team finding: in this cloud session the specialist could not spawn workers, so the specialist → worker step is still unproven. A second pricing pass (sourcing-scout, `bom/sourcing/2026-12-01-t1-second-pass.md`) added second sources and JLCPCB's published assembly fees but changed no costed price; it found the ST25R3916B listed as not recommended for new designs at Mouser. The board and assembly lines (CAD 56 per unit) need JLCPCB's instant quote. Every line is on the T1 parts tab of the cost workbook.
 
+- Chips expanded at Matthew's request (requirements §8.5): five kinds (tool, profile, ability, key, Navi link); routines of up to 16 steps; small signed data on the chip itself; key chips as a physical extra factor that can only add a requirement; a Navi link chip to move the Navi between devices; phone-readable labels; low-power detection; contacts reserved in the slot for active chips (Q8). Safety limits REQ-205 and REQ-210 unchanged. For REV-002.
+
 - Concept fix pass against requirements draft v0.1: T1 now meets all 21 Musts that a model can show (added a ferrite sheet for the NFC coil, REQ-353; battery ribs and foam pad, REQ-354; bus test points, REQ-551). T2 and T3 outline models gained push-to-talk (REQ-252), mic indicator (REQ-257), mic mute (REQ-453), and on T3 the nano-SIM tray (REQ-110), M.2 service cover (REQ-355), headset jack (REQ-260) and heatsink. T3 touchpad (REQ-261) not modelled, pending Q7. T1 mass estimate about 106 g against 150 g.
 
 ## In progress
@@ -32,7 +34,7 @@
 ## Waiting on Matthew
 
 - Accept WP-014's "F01 cleared with conditions" for the Phase 1 gate. RF parts can then be bought under conditions C1 to C6, with check V1b logged on the day a purchase is approved; over-the-air transmission from uncertified radios stays on hold. Matthew also decides whether to send ISED the written enquiry (V6) and whether to get a Canadian lawyer's opinion (memo §10).
-- Baseline decisions Q1 to Q7 in `docs/requirements.md` §10. Recommendations: three tiers; T1 core board first, with the Navi on a tethered dev kit; a Proto-A envelope of CAD 2,500 (range 1,400–3,500); Canada only for prototypes; colour display and scripted Navi on T1; chip slot plus tap; T3 parity with 4K video, touchpad and headset jack as Should.
+- Baseline decisions Q1 to Q8 in `docs/requirements.md` §10. Recommendations: three tiers; T1 core board first, with the Navi on a tethered dev kit; a Proto-A envelope of CAD 2,500 (range 1,400–3,500); Canada only for prototypes; colour display and scripted Navi on T1; chip slot plus tap; T3 parity with 4K video, touchpad and headset jack as Should; NFC-only chips first, with contacts reserved in the slot for active chips later (Q8).
 
 ## Blockers
 
@@ -42,7 +44,7 @@
 
 1. WP-014 part 2: TX limits table after V5; V4 and V6 for over-the-air testing; the lawyer brief if Matthew wants one.
 2. WP-015: fold in the second pricing pass, then program-manager rolls the T1 BOM into `docs/budget.md`. power-engineer, rf-engineer and mechanical-engineer answer the BOM's open choices (charger and gauge, Sub-GHz antenna and 125 kHz front end, battery bay versus available cells). T2 and T3 BOMs follow the Linux platform survey (WP-007).
-3. Matthew answers Q1 to Q7 (`docs/requirements.md` §10).
+3. Matthew answers Q1 to Q8 (`docs/requirements.md` §10).
 4. chief-architect fixes F02 to F14 (WP-003 stays the starter tools; the compliance package becomes WP-014), folds in Matthew's answers and the memo (including its REQ-404 rewrite and the new over-the-air requirement), and issues requirements v1.0 as a candidate.
 5. design-review-board runs REV-002, a delta review of the changed sections only; then Matthew baselines v1.0.
 6. Before any public launch or sale: pick a real brand name with professional trademark clearance, and re-run the CIPO, USPTO and EUIPO checks from a browser.
