@@ -1,28 +1,28 @@
 # Hardline architecture: T1 baseline candidate and the T2/T3 direction
 
-- Owner: chief-architect (WP-018). Date: 2026-12-02. Phase 2 (Architecture).
-- Status: **baseline candidate for the architecture gate (G2, review REV-003). Not baselined until Matthew signs off.** Requirements: v1.0.2 (`docs/requirements.md`). Decisions: ADR-0003 to ADR-0018 in `docs/decisions/`, all "Proposed, for the architecture gate".
-- This document integrates the Phase 2 work packages; the detail lives in the documents each section links. Facts are quoted from those documents, which cite their datasheets and pages; their ASSUMPTION marks carry over. Numbers labelled "architect's cross-check" come from throwaway arithmetic listed in §13, not from a new source. Nothing is bought; no RF schematic, RF layout or RF firmware is in this file (REQ-422, O-7).
+- Owner: chief-architect (WP-018; revision 2 for the REV-003 fix round). Date: 2026-12-02. Phase 2 (Architecture).
+- Status: **baseline candidate for the architecture gate (G2). Not baselined until Matthew signs off.** REV-003 failed revision 1 (0 Blocker, 6 Major, 10 Minor, 8 Notes; `docs/reviews/REV-003-architecture.md`). This revision 2 integrates the owners' fixes (commits 9c82f85, bf51be3 and c77c721) and goes to a delta review of the changed files. Requirements: v1.0.3 (`docs/requirements.md`). Decisions: ADR-0003 to ADR-0018 in `docs/decisions/`, all "Proposed, for the architecture gate"; ADR-0003 to 0007, 0009, 0010, 0012 to 0015 and 0018 are revised. The closure of every REV-003 finding is in §12.4.
+- This document integrates the Phase 2 work packages; the detail lives in the documents each section links. Facts are quoted from those documents, which cite their datasheets and pages; their ASSUMPTION marks carry over. Numbers labelled "architect's re-base" or "architect's cross-check" come from throwaway arithmetic listed in §13, not from a new source. Nothing is bought; no RF schematic, RF layout or RF firmware is in this file (REQ-422, O-7).
 
 ## 1. Summary
 
 | Question | Answer |
 |---|---|
 | What is T1? | One always-on MCU domain. A radio-free STM32U585 (Cortex-M33, TrustZone) owns every tool radio and emitter, the confirm button, the display's top layers, the power system and every limit (ADR-0012, ADR-0003, ADR-0008) |
-| Main parts | CC1101 Sub-GHz; ST25R3916B-AQET NFC; EM4095 with a wound coil at 125 kHz; Orient 2.0 in ST7789V display; BQ25896 charger; Varta 1,320 mAh certified cell with NTC; MAX17048 gauge; TPS63802, TPS61023, TPS259470A eFuse, TPS2553 limiters (ADR-0004, 0005, 0013, 0015) |
-| Does it fit? | Board 45 x 105 mm, 4 layers; case 50 x 110 x 23.15 mm (24.15 mm with the Confirm guard), about 109 g, inside REQ-351. Board area is tight and unproven (decision X-12) |
-| Battery | P1 standby 230 days and P2 tools 14.3 h worst case (WP-005); 13.0 h after the real backlight and MCU are put in (architect's cross-check); peak battery current with the RF arbiter and the 20% margin 1.74 A, against the cell protection's 2 A minimum trip |
-| Cost | CAD 218.19 a unit for a 5-unit build, CAD 487.32 one-off; 28.5% of the value verified against an 80% target |
-| Enforcement | One MCU path (`policy_execute()`) for every action from every initiator; a signed default-deny TX table; an RF arbiter; an MCU-drawn confirm prompt; a hardware conducted-path interlock; signed updates verified only by the MCU (§6) |
+| Main parts | CC1101 Sub-GHz; ST25R3916B-AQET NFC; EM4095 with a wound coil at 125 kHz; Orient 2.0 in ST7789V display; BQ25896 charger; Varta 1,000 mAh certified cell with NTC (1,000 mA maximum charge); MAX17048 gauge; TPS63802, TPS61023, TPS259470A eFuse, TPS2553 limiters; two SN74CB3Q3245 isolation switches on the header and slot signals (ADR-0004, 0005, 0006, 0013, 0015) |
+| Does it fit? | Board 45 x 105 mm, 4 layers; case 50 x 110 x 23.15 mm (24.15 mm with the Confirm guard), about 109 g, inside REQ-351. Board area is tight and unproven, and the REV-003 fixes add about 150 mm2 to the demand (X-12, R-27) |
+| Battery | Committed budget, on the corrected cell but still modelling the STM32WB55: P1 standby 156 days and P2 tools 10.1 h worst case, against 14 days and 8 h; charge 2.43 h typical, 3.07 h in the worst corner. Architect's re-base with the STM32U585 and the Orient backlight: P1 152 days, P2 9.2 h worst case (7.4 h at full backlight). Peak battery current with the 20% margin at the loaded 3.0 V is at most 1,687 mA under REQ-321's rules, against the cell protection's 2.0 A minimum trip (§3.3) |
+| Cost | CAD 244.65 a unit for a 5-unit build: over the CAD 220 top of the T1 range, under REQ-010's CAD 264 trigger (O-13). CAD 539.89 one-off; 35.9% of the value verified against an 80% target |
+| Enforcement | One MCU path (`policy_execute()`) for every action from every initiator; a signed default-deny TX table; an emitter arbiter (IR included) and load rules computed from switch states; an MCU-drawn confirm prompt; a conducted-path interlock with a shielded-enclosure state; signed updates verified only by the MCU (§6) |
 | T2 and T3 | RK3576-family module on tier-specific carriers that reuse the T1 MCU-domain sheets; Wi-Fi regulatory domain held below Linux if a module allows it, else on a signed release image with REQ-419(c) revised (ADR-0016, ADR-0017) |
-| Not ready at this gate | WP-014 part 2 (TX limits table, checks V4 to V6) not delivered; check V1b not re-logged; BOM verification 28.5%; board-area feasibility; REV-002 F50 carried to the T2 step (§12.1) |
-| Matthew decides | Sign-off of ADR-0003 to ADR-0018; O-9 (header drive), O-11 (security priorities), O-6 (ADR-0018), the lost-key remedy, concept A, plus the earlier open items (§9) |
+| Not ready at this gate | BOM verification 35.9% (target 80%); WP-014 part 2 (TX table, checks V4 to V6, the A0 acknowledgement, ruling B), of which only the interim ruling A exists; board-area feasibility (FU-04); the power budget's re-base on the STM32U585 (R3-F10); REV-002 F50, carried to the T2 step. Check V1b is now recorded complete for G2, with named residuals (§12.1) |
+| Matthew decides | Sign-off of ADR-0003 to ADR-0018 after the delta review; the treatment of the two unmet entry criteria; O-9a and O-9b (header), O-12 (cold limit), O-13 (BOM range), O-14 (interim VNA ruling); the readings C-01 and C-02; V1b's residuals; O-11, O-6, the lost-key remedy, concept A, RU-1 to RU-10; O-7 and O-8 before the first schematic commit (§9) |
 
 ## 2. Scope, inputs and how to read
 
 - Scope: T1 in full (D-02); T2 and T3 as a platform direction (WP-007). Phases: Proto-A next, then T1 EVT.
-- Inputs: requirements 1.0.1 (now 1.0.2), ADR-0001, ADR-0002, REV-001, REV-002 and the Phase 2 deliverables WP-004, 005, 007 to 012, 014, 015, 019 to 023 and 027, as listed in §12.2.
-- Cross-domain items are numbered X-01 to X-40 (§7); threat-model proposals G-1 to G-13 are ruled on in §8; follow-up packages are FU-01 to FU-13 (§11). Decisions for Matthew are gathered in §9.
+- Inputs: requirements 1.0.1 (now 1.0.3), ADR-0001, ADR-0002, REV-001, REV-002, REV-003 and the Phase 2 deliverables WP-004, 005, 007 to 012, 014, 015, 019 to 023 and 027, with the REV-003 fix round (WP-029 power, WP-030 electrical, WP-031 RF, WP-033 firmware, WP-036 compliance, WP-035 program), as listed in §12.2.
+- Cross-domain items are numbered X-01 to X-50 (§7); threat-model proposals G-1 to G-13 are ruled on in §8; follow-up packages are FU-01 to FU-13, numbered WP-029 to WP-041 in `docs/plan.md` (§11). Decisions for Matthew are gathered in §9; the REV-003 closure table is §12.4.
 
 ## 3. T1 architecture views
 
@@ -37,93 +37,138 @@ flowchart LR
     ACC["GPIO accessories, microSD"]
   end
   subgraph PWR["Power (ADR-0013)"]
-    EF["eFuse, OVLO 6 V"] --> CHG["BQ25896 charger, ILIM ceiling,<br/>TS network + hardware charge window"]
-    CELL["Varta cell, PCM, NTC"] --- CHG
+    EF["eFuse, OVLO 6 V"] --> CHG["BQ25896 charger, ILIM ceiling 750 ohm,<br/>TS network + hardware charge window,<br/>OTG pin tied low"]
+    CELL["Varta cell 1,000 mAh, PCM, NTC"] --- CHG
     CHG --> REG["3V3_MAIN always on; 5V0 boost;<br/>switched rails, all default off"]
   end
   subgraph MCU["MCU domain: STM32U585 (ADR-0003, 0008)"]
-    SEC["Secure world: policy, gate, TX table,<br/>RF arbiter, provenance, keys, update, log,<br/>display compositor"]
+    SEC["Secure world: policy, gate, TX table,<br/>emitter arbiter, load budget, interlock,<br/>charger and thermal guards, provenance,<br/>keys, update, log, display compositor"]
     NS["Non-secure world: Zephyr, LVGL UI,<br/>apps, scripted companion, USB, FAT"]
     NS -- "veneers only" --> SEC
   end
   RADIO["CC1101, ST25R3916B, EM4095,<br/>IR, iButton (secure-only)"]
   UI["Display, D-pad, Back, Power,<br/>Confirm (secure input), LEDs, sound"]
+  ISO["Isolation switches<br/>(open while the MCU is unpowered)"]
   USB --> EF
   USB <-->|"USB data to the MCU only"| NS
   SEC --> RADIO
   RADIO --- TAGS
   RADIO --- AIR
   SEC --- UI
-  NS --- ACC
+  NS --- ISO --- ACC
   REG --> MCU
   SEC -->|"enables, private I2C"| PWR
 ```
 
 | Subsystem | Choice | ADR | Detail | Owner |
 |---|---|---|---|---|
-| MCU and buses | STM32U585ZIT6, LQFP144; I2C1 power (private), I2C4 slot, I2C3 header; SPI1 display, SPI2 RF, SPI3 header | ADR-0003, ADR-0007 | `docs/hardware/part-selection-t1.md`, `docs/interfaces/t1-buses.md` | electrical-lead |
-| Power | Varta 56457 201 016, BQ25896, MAX17048, eFuse, boost, limiters, hardware charge window | ADR-0013 | `docs/hardware/power-architecture.md`, `power-budget.md` | power-engineer |
+| MCU and buses | STM32U585ZIT6 (LDO variant), LQFP144, 113 I/O; I2C1 power (private), I2C4 slot, I2C3 header; SPI1 display, SPI2 RF, SPI3 header | ADR-0003, ADR-0007 | `docs/hardware/part-selection-t1.md`, `docs/interfaces/t1-buses.md` | electrical-lead |
+| Power | Varta 56457 201 016 (1,000 mAh, 1,000 mA charge), BQ25896 with a 750 ohm ILIM ceiling, MAX17048, eFuse, boost, limiters, hardware charge window, charger and discharge-temperature guards in the secure world | ADR-0013 | `docs/hardware/power-architecture.md`, `power-budget.md`; firmware architecture §12 | power-engineer |
 | Tool radios | One CC1101 (two-chip fallback), ST25R3916B-AQET, EM4095 with wound coil, 940 nm IR, iButton | ADR-0004, ADR-0015 | `docs/hardware/rf-plan.md` | rf-engineer |
-| Enforcement | Secure enforcement core; TX table, arbiter, interlock | ADR-0008, ADR-0014 | `docs/firmware/architecture.md` | firmware-engineer |
+| Enforcement | Secure enforcement core; TX table, emitter arbiter (IR included) and load rules, interlock with three states | ADR-0008, ADR-0014 | `docs/firmware/architecture.md` | firmware-engineer |
 | Display and UI | Orient 2.0 in, SPI at most 15 MHz; LVGL 9 plus a secure renderer; MCU-owned bar and prompt | ADR-0005, 0010, 0011 | `docs/ui/ui-architecture.md`, `screen-list.md` | ui-engineer |
-| Header | 2 x 9, 2.54 mm; 330 ohm and ESD per pin; 200 and 250 mA outputs | ADR-0006 (O-9) | part-selection §8 | electrical-lead |
-| Enclosure | Concept A "Crest", PETG and TPU on the MK3 | (Matthew picks the concept, §9) | `design/t1/industrial-design.md`, `docs/mechanical/t1-enclosure.md` | industrial-designer, mechanical-engineer |
+| Header and slot | 2 x 9, 2.54 mm; per pin an ESD array, 330 ohm and an isolation-switch channel; 200 and 250 mA outputs; slot SDA, SCL and DETECT through the same switches | ADR-0006 (O-9a, O-9b) | part-selection §8 | electrical-lead |
+| Enclosure | Concept A "Crest", PETG and TPU on the MK3 (REQ-352 as amended in 1.0.3) | (Matthew picks the concept, §9) | `design/t1/industrial-design.md`, `docs/mechanical/t1-enclosure.md` | industrial-designer, mechanical-engineer |
 | Companion | Scripted, animated; tethered conversational Navi on a dev kit at EVT | ADR-0016 (dev kit) | `docs/navi/t1-scripted-navi.md`, `behaviour-spec.md` | edge-ai-engineer |
 
 ### 3.2 Hardware
 
-- **Pin and bus budget:** 97 of 114 MCU I/O used, 17 spare; all three SPI and all four I2C controllers in use; seven pins reserved for the compute interface (t1-buses.md §7). EXTI wake lines are 16 of 16 unless three sources are polled (§4 there).
-- **Protection at every connector (REQ-608):** USBLC6-2SC6 on the USB data lines, TPD4E05U06 arrays on the header and the slot contacts, ESD parts at the microSD socket (part not named yet); the VBUS clamp is open (X-19).
+- **Pin and bus budget:**
+  - 104 of 113 MCU I/O are used, 9 spare. REV-003 added 7: iButton 2, isolation-switch enable 1, interlock sense 3, charge-window status 1. The shielded-enclosure sense and an optional 5V_LF fault input would leave 7.
+  - All three SPI and all four I2C controllers are in use, and seven pins are reserved for the compute interface (t1-buses.md §7).
+  - EXTI wake lines are 16 of 16 unless three sources are polled. The new status inputs are polled; the iButton sense uses a comparator line [A] (t1-buses.md §4).
+- **Protection at every connector (REQ-608):**
+  - USBLC6-2SC6 on the USB data lines.
+  - On the header and the slot signals: TPD4E05U06 arrays, 330 ohm, then two SN74CB3Q3245 isolation switches that open whenever the MCU is unpowered (ADR-0006).
+  - On the iButton data contact: TPD1E05U06, with a divider that keeps the MCU's sense pin under its 4.0 V off-state limit (part-selection §8.5).
+  - microSD: ESD part not named yet. VBUS clamp: the TVS2200 is a marginal candidate (X-19).
 - **Debug and test (REQ-550 to 556):** 1 x 8 1.27 mm SWD and console header, BOOT0 and RESET buttons inside the case, rail test points, bus pads, shunt links on the switched rails (block-diagram.md §5).
-- **BOM (`bom/t1-should-cost.csv`, 44 lines):** CAD 218.19 a unit at 5 (1.81 under the CAD 220 top of the requirements §9.1 range), CAD 487.32 one-off, 28.5% of value verified (target 80%, WP-025). Estimate lines are CAD 155.98 of it; at -30% to +50% the figure is CAD 171 to 296, which can cross REQ-010's CAD 264 trigger. This document adds a charge-window comparator and interlock sense parts, about CAD 1 to 3 [A] (FU-01, FU-02).
-- **Supply status of key parts:** MCU at two distributors, thin (Mouser 270, ST 270); NFC IC at two (Digi-Key.ca 1,213, LCSC 723); CC1101 at three; display at one with 14 in stock; cell at one listing with 2 in stock and a 28-week lead seen; EM4095 not checked.
+- **BOM** (`bom/t1-should-cost.csv`, 52 lines, aligned with the design by REV-003 R3-F09):
+  - CAD 244.65 a unit at 5: CAD 24.65 over the CAD 220 top of the requirements §9.1 range and CAD 19.35 under REQ-010's CAD 264 trigger (O-13). CAD 539.89 one-off.
+  - 35.9% of the value is verified (target 80%, WP-025), and 25 of the 52 lines have no firm MPN. Estimate lines are CAD 156.91; at -30% to +50% on them the figure is CAD 197.60 to 323.10, which can cross CAD 264.
+  - The rise from the first pass's CAD 218.19 is the MCU's verified price (+6.83), seven more assembly part types (+6.14), the isolation switches (+2.70) and the architecture's additions, now costed: comparator, interlock sense, switched u.FL, VBUS TVS, slot contact block, fifth load switch, iButton parts and RTC LDO (`bom/t1-should-cost.md`).
+- **Supply status of key parts:**
+  - MCU: 270 each at Mouser and ST direct; Digi-Key.ca shows none (52 weeks) at CAD 22.83 for one.
+  - NFC IC: two distributors (Digi-Key.ca 1,213, LCSC 723). CC1101: three.
+  - Display: one distributor, 14 in stock.
+  - Cell: one listing with 2 in stock and a 28-week lead (190 days indicative at another seller); Varta's minimum order is 600, OEM only.
+  - EM4095HMSO16B+: Active at Digi-Key, 36,614 in stock (REV-003 R3-F20).
+  - Isolation switch: Digi-Key.ca 2,456; second seller not read.
 
 ### 3.3 Power
 
 | Hazard | Layer that works with no firmware | Further layers | REQ |
 |---|---|---|---|
-| Over-charge, over-discharge, over-current, short | Cell PCM (4.275 V, 2.3 V, 2 to 4.5 A) | Charger VREG default 4.208 V; firmware stops discharge at 3.2 V | 301, 314, 317 |
-| Charge current above the cell's 1.98 A | ILIM resistor ceiling: worst-case 1.59 A | Firmware sets 1.0 A | 314 |
+| Over-charge, over-discharge, over-current, short | Cell PCM (4.275 V, 2.3 V, 2.0 to 4.5 A with an 8 to 16 ms delay) | Charger VREG default 4.208 V; firmware stops discharge at 3.2 V | 301, 314, 317 |
+| Charge current above the cell's 1.0 A | ILIM ceiling, 750 ohm: worst case 0.873 A at the charger's power-on defaults | Charger guard in the secure world: one writer, EN_ILIM held at 1, ICHG at most 960 mA, IINLIM at most 500 mA (ADR-0013) | 314 |
 | Charging outside 0 to 45 C | **Hardware window comparator:** charging allowed only inside a window that lies within 0 to 45 C at worst-case tolerances (ADR-0013, X-05) | BQ25896 TS comparators (worst case 0.70 to 45.68 C); JEITA bands | 301, 316, 317, 601 |
-| Hot cell while discharging | (none by design; REQ-316 allows the MCU) | MCU reads TS over I2C1 and enters ship mode; independent watchdog; PCM; charger thermal regulation (X-06) | 315, 316 |
-| VBUS over-voltage, back-feed | eFuse OVLO about 6 V, survives 23 V; reverse-current blocking; OTG never enabled | Charger ACOV about 14 V | 310, 319 |
+| Hot or cold cell while discharging | Every load enable defaults off, so an MCU reset removes the loads; the independent watchdog ends a hang (rule T7) | Secure world reads the thermistor in every state the MCU runs in: SYS_MIN 3.0 V; every 1 to 2 s running, every 60 s in standby, in the boot stage and in recovery (T1 to T6). Hot stop about 58 C, cold stop about -6.5 C (O-12). No cut-off if the MCU cannot run (X-06) | 315, 316 |
+| VBUS over-voltage, back-feed | eFuse OVLO about 6 V, survives 23 V; reverse-current blocking; the charger's OTG pin is tied to GND, so its boost cannot start | Charger ACOV about 14 V; OTG_CONFIG never set | 310, 319 |
 | Reversed cell | Keyed 3-pin connector and P-FET | — | 318 |
 | Header short | TPS2553 limit and thermal shutdown | — | 072, 085, 309 |
-| Peak current above the 2 A PCM trip | Rails default off | **RF arbiter and sustained-load rules in the secure world (REQ-321)** | 321 |
-| Brown-out | MCU brown-out reset; switched rails pulled off | Charger watchdog returns registers to defaults | 320 |
+| 5 V on a header pin or slot contact with the device off | Isolation switches open whenever 3V3_MAIN is down (Ioff at most 1 uA at 5.5 V) | Firmware closes them only after boot | 071, 085 |
+| Peak current above the 2.0 A PCM trip | Rails default off; limiters bound each header output | **Emitter arbiter (IR included) and load rules computed from switch states in the secure world (REQ-321)** | 321 |
+| Brown-out | MCU brown-out reset; switched rails pulled off | Charger watchdog returns most registers to defaults (IINLIM and the BATFET bits survive); the charger guard re-checks after any reset | 320 |
 
-- Budget (WP-005, `tools/power_budget.py`, re-run 2026-12-02): P1 230 days worst case, P2 14.3 h worst case, charge 2.0 to 2.4 h, ship mode keeps about 70% after 6 months at 3% a month (58% at 5%). The budget still models the STM32WB55 (with Bluetooth duty) and a 150 mW backlight; architect's cross-check with the STM32U585 at 160 MHz and the Orient backlight at 256 mW: P2 13.0 h worst case (10.4 h with the backlight at 100%); corner with the arbiter 1,742 mA with margin; all-on corner 2,134 mA with margin. power-engineer re-runs the official budget (FU-01).
-- Header outputs: 200 mA at 3.3 V and 250 mA at 5 V typical (217 and 268 mA worst trip), off by default (REQ-072 as amended in 1.0.2). The cell's protection sets these limits; more needs a cell that trips higher.
-- Low battery: warn 3.5 V, save state 3.3 V, ship mode 3.2 V or 2%. First power-up and fault injection follow power-architecture.md §10 and the charter's lithium rules (never unattended, current-limited, no real cell for abuse tests).
+- **Budget** (WP-005 and its REV-003 round, `tools/power_budget.py` re-run 2026-12-02 on the 1,000 mAh cell):
+  - P1 standby 156 days worst case (196 typical), including the thermistor sampling (+19 uA).
+  - P2 10.1 h worst case (13.3 h typical) against 8 h.
+  - Charge 2.43 h typical, and 3.07 h in the worst corner (minimum cell, minimum input, P2 running) against REQ-304's 3 h Should.
+  - Ship mode keeps 65% after 6 months at 3% a month (53% at 5%).
+  - The script still models the STM32WB55 and a 150 mW backlight (R3-F10, FU-01).
+- **Architect's re-base (§13)** with the STM32U585 (19.5 uA/MHz at 160 MHz; Stop 2 9.05 uA for the LDO part) and the Orient backlight at its rated 256 mW:
+  - P1 152 days worst case; P2 9.2 h worst case (12.1 h typical), 1.15 times the target.
+  - Sensitivity: 7.4 h with the backlight at 100%, 8.0 h with the NFC field at 200 mA, 6.6 h with both.
+  - The P2 target holds at the defined profile, but the margin that the withdrawn 1,320 mAh reading gave is gone. The backlight current and the NFC duty are measured in Proto-A and EVT, and the default brightness stays at or below the profile's 60% until then (X-09).
+- **Peak current**, corners with the 20% margin at REQ-072's worst trips and the loaded 3.0 V (power-architecture §4b; §13 re-base):
+  - The worst allowed corner is the NFC field at its 350 mA ceiling: 1,879 mA in the committed budget and 1,924 mA re-based (3.8% under the trip).
+  - Rule (c) brings these to 1,549 and 1,594 mA.
+  - **Rule (d) bounds every allowed combination at 1,687 mA**, or 1,868 mA if every converter were only 80% efficient (their curves are not read). Rule (d) is the guarantee; rules (a) to (c) are the explicit cases the test exercises.
+  - Without IR in the arbiter, NFC plus IR was 2,104 mA (REV-003 R3-F04).
+- **Header outputs:** 200 mA at 3.3 V and 250 mA at 5 V typical (217 and 268 mA worst trip), off by default (REQ-072 as amended in 1.0.2). Their limit is set by the cell protection's 2.0 A trip, now read from the correct cell sheet (R3-F01 item 4).
+- **Low battery:** warn 3.5 V, save state 3.3 V, ship mode 3.2 V or 2%; the boot stage refuses to start below 3.3 V without VBUS. First power-up and fault injection follow power-architecture §4a and §10, firmware architecture §12.6 and the charter's lithium rules: never unattended, current-limited, no real cell for abuse tests.
 
 ### 3.4 RF
 
 | Radio | Front end | Band use in the Canada region | Status under the law (WP-014) |
 |---|---|---|---|
-| Sub-GHz | One CC1101, matching per band group, pi network and switched test connector; antenna in Zone A | 315, 433, 915 MHz transmit candidates subject to the TX table; 868 MHz receive-only | Receive allowed with conditions; conducted transmit allowed with conditions; over the air on hold (REQ-417) |
-| NFC 13.56 MHz | ST25R3916B, 28 mm flex coil, ferrite at least 34 x 34 mm (Zone B), chips read through the slot | Reader field rows in the TX table | Over the air on hold for uncertified hardware; certified readers within grant allowed |
+| Sub-GHz | One CC1101, matching per band group, pi network and switched test connector; antenna in Zone A, 15 mm deep on the board at EVT (X-18) | 315, 433, 915 MHz transmit candidates subject to the TX table; 868 MHz receive-only | Receive allowed with conditions; conducted transmit allowed with conditions; over the air on hold (REQ-417) |
+| NFC 13.56 MHz | ST25R3916B, 28 mm flex coil, ferrite at least 34 x 34 mm (Zone B), chips read through the slot | Reader field rows in the TX table | Over the air on hold for uncertified hardware; certified readers within grant allowed; tag reads in the shielded box wait for ruling B |
 | 125 kHz | EM4095 on 5V_LF, wound 100 to 150 uH coil, emulation FET | Reader field rows | As NFC |
-| IR | 940 nm emitter, 38 kHz receiver, top-face window | Outside the TX table (not radio) | Allowed |
+| IR | 940 nm emitter, 38 kHz receiver, top-face window | Outside the TX table (not radio); inside the emitter arbiter (REQ-321) | Allowed |
 
-- Coexistence by time, not filtering: the 32nd harmonic of 13.56 MHz is exactly 433.92 MHz, so the arbiter keeps the NFC field apart from Sub-GHz use (rf-plan §10; REQ-321).
-- Switching converters run in forced PWM whenever a radio or the 125 kHz field is on; shielded inductors at least 15 mm from Zones A and B [A] (power-architecture §14).
-- Conducted-test setup, leakage threshold (-70 dBm EIRP at 1 m in 1 kHz [A], rf-engineer's proposal in REQ-417) and measurement plan M1 to M17: rf-plan §12 and §14. Proto-A chip work over the air uses a certified reader (route R2) until compliance-engineer rules on shielded-box reads (F47).
-- Purchases of RF hardware and RF test equipment wait for check V1b and Matthew's sign-off (REQ-404).
+- **Coexistence by time, not filtering.** The 32nd harmonic of 13.56 MHz is exactly 433.92 MHz, so the arbiter keeps the NFC field apart from Sub-GHz use (rf-plan §10; REQ-321). IR is now exclusive with every other emitter: rf-plan §10.1 still shows IR allowed with the two reader fields, and rf-engineer aligns it (FU-03).
+- **Converters:** forced PWM whenever a radio or the 125 kHz field is on; shielded inductors at least 15 mm from Zones A and B [A] (power-architecture §14).
+- **Test setup:** conducted-test setup, leakage threshold (-70 dBm EIRP at 1 m in 1 kHz [A], rf-engineer's proposal in REQ-417) and measurements M1 to M18 are in rf-plan §12 and §14.
+- **Measurement route before the EVT freeze** (REV-003 R3-F05; rf-plan §12.4; WP-014 §13):
+  - Tier 0 needs only compliance-engineer's one-line A0 acknowledgement and PR-002 Part D (LCR meter, coil coupons, the certified reader, a scope). It gives coil values by LCR, the conducted checks, and the passive pickup test: a coil coupon with the ferrite and a metal stack in a certified reader's field.
+  - Tier 1 (S11, SRF and Q with a VNA inside the shielded box) needs Matthew's acceptance of interim ruling A (O-14), conditions VN-1 to VN-8 and PR-002 Part E.
+  - Tier 2 (tag reads with the real coil in the box) needs ruling B and the `IL_SHIELD` state.
+  - The freeze uses Tier 0 and the decision rule in X-12. Zone A is 15 mm unless a Tier 1 S11 result exists first (X-18).
+- **Proto-A chip work over the air** uses a certified reader inside its grant (ELATEC TWN4 MultiTech 2 LF HF), whose FCC ID and IC number for the exact order code are still to be confirmed (RF-R11). The shielded box serves once ruling B exists.
+- **Purchases** of RF hardware and RF test equipment wait for check V1b on the day and Matthew's sign-off (REQ-404).
 
 ### 3.5 Firmware
 
 - Secure world: bare-metal, event-driven C11 enforcement core; non-secure world: Zephyr behind a thin OS layer, FreeRTOS fallback, decided by a Phase 3 spike on a U5 dev kit (ADR-0008).
-- Every action goes through `policy_execute()`: validate the descriptor, look up Table 8.4a, check region and policy acceptance, provenance and class, the TX table and the arbiter, build and freeze the prompt, wait for the button, set and read back the indicator, run exactly the frozen action, append to the hash-chained log (firmware architecture §5.2).
-- Boot, update and recovery (ADR-0009): immutable boot stage and recovery, two 864 KB internal slots, Ed25519 and BLAKE2b (Monocypher 4.0.2), anti-rollback counters, MCU-only verification, owner-only physical paths.
-- Chip format v1 is open and versioned; the reference library passes 4,492 host checks under AddressSanitizer and UndefinedBehaviorSanitizer and optimised (re-run on a scratch copy 2026-12-02).
+- Every action goes through `policy_execute()`: validate the descriptor, look up Table 8.4a, check region and policy acceptance, provenance and class, the TX table, the emitter arbiter and the load budget, build and freeze the prompt, wait for the button, set and read back the indicator, run exactly the frozen action, append to the hash-chained log (firmware architecture §5.2, §7.4).
+- Revision 2 of the firmware architecture specifies five secure modules that are not yet written or host-tested (firmware architecture §7.3, §7.4, §12.2 to §12.6):
+  - `charger_guard`: the only charger writer; it holds the invariants.
+  - `thermal_guard`: REQ-315 in every MCU state.
+  - `emitter_arb`: four emitters, no queue.
+  - `load_budget`: REQ-321's rail sums from switch states.
+  - `interlock`: three states and the `shielded-ok` rows.
+- firmware-engineer aligns three charger values and two discharge-guard rules with power-engineer's (X-41, X-42).
+- Boot, update and recovery (ADR-0009): immutable boot stage and recovery, two 864 KB internal slots, Ed25519 and BLAKE2b (Monocypher 4.0.2), anti-rollback counters, MCU-only verification, owner-only physical paths. ROM USB DFU and the 8 KB flash page are confirmed from the datasheet (REV-003 R3-F21); behaviour with TrustZone on is still unread.
+- Chip format v1 is open and versioned; the reference library passes 4,492 host checks under AddressSanitizer and UndefinedBehaviorSanitizer and optimised (re-run on a scratch copy 2026-12-02; `firmware/mcu/` is unchanged since).
 - Budgets [A]: flash 192 KB secure, 672 KB non-secure; RAM 458 KB planned of 786 KB.
 - Written fresh; no Flipper code (ADR-0018, Matthew's O-6).
-- The firmware documents still number Table 8.4a's last rows as in an earlier draft (A12 for cloud off); requirements 1.0.2 is authoritative (X-22).
+- The firmware documents still number Table 8.4a's last rows as in an earlier draft (A12 for cloud off); requirements 1.0.3 is authoritative, including the new A14 (X-22).
 
 ### 3.6 UI and companion
 
 - LVGL 9 in partial mode (non-secure) plus a 12 KB secure renderer for the system bar, prompt, fault, recovery and lab screens (ADR-0010, ADR-0011).
-- Timing (ui_budget.py, re-run): SPI1 at most 15 MHz (panel limit), 10 MHz at bring-up; companion region 120 x 120 at 20 fps uses 15.6 ms of 50 at 15 MHz and 23.3 ms at 10 MHz; full screen 82 ms (12 fps); worst input response 35 ms at 15 MHz and 48 ms at 10 MHz with the companion and a screen-change chunk in flight; cold panel wake about 219 ms to a picture. Requirements 1.0.2 records the REQ-250 and REQ-253 readings these numbers force (X-07, X-08).
+- Timing (ui_budget.py, re-run): SPI1 at most 15 MHz (panel limit), 10 MHz at bring-up; companion region 120 x 120 at 20 fps uses 15.6 ms of 50 at 15 MHz and 23.3 ms at 10 MHz; full screen 82 ms (12 fps); worst input response 35 ms at 15 MHz and 48 ms at 10 MHz with the companion and a screen-change chunk in flight; cold panel wake about 219 ms to a picture. Requirements 1.0.2 records the REQ-250 and REQ-253 readings these numbers force (X-07, X-08); Matthew is asked to accept them explicitly (§9 item 8).
 - Home is a 3 x 3 grid with wrap-around: every tool's landing screen in 3 presses (nav_check.py).
 - Strings carry term tokens; a release build fails while any used token is not cleared by WP-021 and the brand step (REQ-421).
 - T1 companion: scripted state machine within a 64 KB flash and 11 KB RAM cap; the tethered dev kit adds conversation during EVT through the REQ-505 protocol over USB (REQ-514), using the same gate and limits.
@@ -132,21 +177,28 @@ flowchart LR
 
 - Concept A "Crest" (portrait, one hand): antenna and IR "forehead", display in the middle, D-pad, Back and guarded Confirm (3.5 N, below the surface) in the lower third; power on the left edge; chip bay in the upper back entered from the right edge; chip 41 x 28 x 2.6 mm.
 - Enclosure CAD (`mechanical/t1/`, build123d): 13 printed parts, all valid solids with watertight STL, all printable without supports (a 0.8 mm TPU overhang and a 4.4 mm bridge are the only exceptions); one interference left (microSD against the D-pad south switch, 25.8 mm3, X-14).
-- Stack: 23.15 mm body, set by the 5.08 mm GPIO socket under the display (X-13); a 7.5 mm cell would make it 25.5 mm, still inside 28 mm.
-- Board outline and keep-outs (DXF): Zone A x 10 to 45, y 92.5 to 105; coil zone 34 x 34 at (23.5, 73.7); battery bay 36.5 x 54 under the board; four M2 holes, one on the right.
-- PETG and TPU only; ASA reserved for a later T2 or T3 case beside a heatsink with an enclosed printer (F33).
+- Stack: 23.15 mm body, set by the 5.08 mm GPIO socket under the display (X-13). The cell is 5.4 mm at most (drawing note), inside the bay's 9.1 mm with foam and swelling reserve.
+- Board outline and keep-outs (DXF): Zone A x 10 to 45, y 92.5 to 105 in the committed DXF. It becomes 15 mm deep (y 90 to 105) for EVT (X-18), which leaves 0.4 mm of length slack; mechanical-engineer updates the DXF (FU-10). Coil zone 34 x 34 at (23.5, 73.7); battery bay 36.5 x 54 under the board; four M2 holes, one on the right.
+- iButton contact: a 16.25 or 17.35 mm key needs a cup of about 17.9 mm [A], ground contacts on the rim and enough travel to the data face, and emulation against a reader's cup-shaped probe needs a raised boss. The 6 mm opening in the outline can only be the data window (part-selection §8.5; FU-10, before EVT enclosure prints).
+- PETG for the shells and TPU for the bumper band and the Confirm guard (REQ-352 as amended in 1.0.3); ASA reserved for a later T2 or T3 case beside a heatsink with an enclosed printer (F33).
 
 ### 3.8 Security
 
 - Threat model v0.1 (STRIDE per trust boundary, goals SG-1 to SG-5, residual risks RU-1 to RU-10 for Matthew), tool specs with the fixed-code list and classification method, negative tests NT-001 to NT-154 (`docs/security/`).
 - Architecture answers: TrustZone split (PH-5, PH-6), MCU-drawn prompt (GT-2, GT-6), gate-line rules (GT-5), hash-chained log (R-1), signed default-deny TX table and provenance MAC (FW-2, FW-3), isolated slot bus (CH-8), USB charge-only until a mode is picked (US-1). Rulings on G-1 to G-13 are in §8.
-- The threat model was written before the MCU was chosen; security-engineer re-runs it against ADR-0003, 0008, 0009 and 0014 (FU-09).
+- The threat model was written before the MCU was chosen; security-engineer re-runs it against ADR-0003, 0008, 0009 and 0014, including the shielded-enclosure fixture identity of ADR-0014 (FU-09).
 
 ### 3.9 Test and verification
 
-- Verification matrix (WP-012): every requirement of the 1.0.1 draft has a method, phase and criterion; 23 requirements need a radio field and cannot be verified until REQ-417 is met or a certified module is used, 12 more are conducted-only for now. It was generated from a draft with 229 requirements and 10 Table 8.4a rows; test-engineer regenerates it from 1.0.2 (232 requirements, 13 rows; FU-06).
-- Table 8.4a cases: one per cell plus the first-run negative matrix; the A11 to A13 rows are still provisional in that file.
-- Proto-A bring-up plan: lithium rules, current-limited first power-ups, conducted-only radio work, one subsystem at a time; it names the STM32WB55 Nucleo, which ADR-0003 replaces with a U5 kit (FU-06, FU-07).
+- Verification matrix (WP-012, regenerated from requirements 1.0.2 by FU-06, commit 5002d8e): 232 requirements, each with a method, phase and criterion, and 78 Table 8.4a cases. test-engineer updates it for 1.0.3 (REQ-321's rules, REQ-352 and Table 8.4a A14, which adds 6 cases) and adds, in FU-06:
+  - one merged fault-injection list (FI-1 to FI-8 from power-architecture §4a; FD-1 to FD-12, FC-1 and FC-2 from firmware architecture §12.6);
+  - the device-off header and slot tests of ADR-0006;
+  - IR as the fourth emitter in REQ-321's peak-current test;
+  - the 4 x 3 interlock table with the fixture-pull test;
+  - REQ-251's luminance through the lens (R3-F22);
+  - the session record VN-7 for any VNA use.
+- Radio fields: in the matrix regenerated from 1.0.2, 24 requirements need a radio field and cannot be verified until REQ-417 is met or a certified module is used, and 14 more are conducted-only for now. Tier 2 in the shielded box may shorten this if ruling B allows.
+- Proto-A bring-up plan: lithium rules, current-limited first power-ups, conducted-only radio work, one subsystem at a time, on the U5 kit that PR-002 line A1 now names.
 
 ## 4. T2 and T3 platform direction
 
@@ -170,7 +222,7 @@ The T2 architecture step (after Proto-A) chooses the module, the Wi-Fi module an
 | AA-1 two domains | **Holds** | ADR-0012 | T1 design is the MCU domain alone; Flipper One uses the same split | — |
 | AA-2 SoM on a carrier | **Holds for T2; for T3 with conditions** | ADR-0016 | Radxa CM4 brings out one Ethernet port and shared lanes | T3 carrier silicon or another module (T2 step) |
 | AA-3 one platform family | **Holds at SoC level** | ADR-0016 | RK3576 reaches the T3 list on the Flipper One | Module choice (T2 step) |
-| AA-4 chips read by the main NFC front end | **Holds** | ADR-0015 | Slot over the coil; tag about 1.7 mm from it | Tap rate and read range with metal behind the coil zone (X-12) |
+| AA-4 chips read by the main NFC front end | **Holds** | ADR-0015 | Slot over the coil; tag about 1.7 mm from it | Tap rate and read range with metal behind the coil zone: Tier 0 screening before the freeze, Tier 1 and 2 on EVT hardware after rulings A and B (X-12) |
 | AA-5 pre-certified wireless modules | **Holds; REQ-419(c) mechanism carried** | ADR-0017 | Stock Linux lets root change the domain | E1 and module survey; O-10 if only the signed-image fallback works |
 
 ## 6. The enforcement boundary, end to end
@@ -186,14 +238,14 @@ flowchart LR
   end
   subgraph S["MCU secure world"]
     VEN["Veneers and link endpoint:<br/>initiator stamped here"]
-    POL["policy_execute: Table 8.4a,<br/>region, provenance, TX table, arbiter"]
+    POL["policy_execute: Table 8.4a,<br/>region, provenance, TX table,<br/>emitter arbiter, load budget"]
     GATE["Confirm gate: MCU-drawn prompt,<br/>frozen parameters, physical button"]
     EMIT["Emitters, header power, flash"]
   end
   subgraph HW["Hardware backstops"]
     RAIL["Rails default off"]
     IND["Activity LED: OR of TX enables,<br/>read back"]
-    ILK["Conducted-path interlock"]
+    ILK["Interlock: antenna,<br/>test load, shielded box"]
   end
   UI --> VEN
   APP --> VEN
@@ -209,12 +261,15 @@ flowchart LR
 | Limit | Enforced where | By what | Hardware backstop | Verified by |
 |---|---|---|---|---|
 | Region and TX limits, reader fields included (REQ-400(a)) | MCU secure world | Signed default-deny TX table; driver programmed only from table rows | Radio rails default off | Bypass tests as root and over USB (REQ-419); NT suite |
-| No over-the-air use before a legal basis (REQ-417) | MCU secure world | Table rows "barred" or "conducted only" | Conducted-path interlock (ADR-0014) | Interlock-open tests |
+| No over-the-air use before a legal basis (REQ-417) | MCU secure world | Table rows "barred", "conducted only" or "shielded-ok" (ADR-0014) | Conducted-path interlock with three states | Interlock-open, fixture-pull and forged-identity tests |
 | Fixed-code only, provenance (REQ-051, 084) | MCU secure world | Classification re-derived at transmit; provenance MAC from a hardware-unique key | — | NT suite, imported and unsigned cases |
 | Confirm gate (REQ-159, 172, 419(b)) | MCU secure world | Single secure input, MCU-drawn prompt, frozen parameters, press-then-release rules | Button wired only to the MCU | Table 8.4a cases; gate-line fault tests |
 | Barred features (REQ-402) | Absent from code; MCU refuses (A10) | No code path; matrix row A10 | — | Negative tests NT-001 to NT-154, with and without the Navi |
-| Lab test mode (REQ-420) | MCU secure world | Settings UI only, owner action plus gate, 10 min time-out, no exported entry point | Interlock must read "test load attached" | Entry-point enumeration test; M16 |
-| One emitter at a time; current (REQ-321) | MCU secure world | RF arbiter, sustained-load rules | PCM trips at 2 A minimum as the last layer | Peak-current test |
+| Lab test mode (REQ-420) | MCU secure world | Settings UI only, owner action plus gate, 10 min time-out, no exported entry point | Interlock must read `IL_TESTLOAD` | Entry-point enumeration test; M16 |
+| Shielded-enclosure test (Table 8.4a A14) | MCU secure world | Settings UI only, owner action plus gate, 10 min time-out, fixture sense polled every 10 ms; no effect without a `shielded-ok` row | Field off within 50 ms of the fixture leaving | Fixture-pull and entry-point enumeration tests |
+| One emitter at a time; current (REQ-321) | MCU secure world | Emitter arbiter (IR included); load rules computed from switch states | Rails default off; limiters bound each header output; the PCM trips at 2.0 A minimum as the last layer | Peak-current test: every pair of the four emitters and each forbidden combination, header outputs loaded |
+| Charge limits while firmware runs (REQ-314) | MCU secure world | `charger_guard`: the only writer; EN_ILIM, ICHG and IINLIM invariants | ILIM ceiling at power-on defaults; OTG pin tied to GND | Host test; bench read-back; second-master write test |
+| Discharge temperature (REQ-315) | MCU secure world, boot stage, recovery | `thermal_guard` in every state the MCU runs in | Load enables default off; independent watchdog | Fault cases FI and FD (X-43) |
 | Tool-activity indicator (REQ-256) | Hardware and MCU | Flag set and read back before emission | OR gate on transmit enables | Indicator readback test |
 | Firmware and TX table integrity (REQ-419(e), 455) | MCU boot stage and update service | Ed25519, anti-rollback; Linux and USB deliver bytes only | No Linux or USB path to BOOT0, reset or SWD | Unsigned-image and modified-table tests from root and USB |
 | Security settings (REQ-462, A9) | MCU secure storage | Settings UI plus gate only; Linux reads, never writes | — | A9 cases |
@@ -231,46 +286,56 @@ Outside the claim, by design: the physical owner paths (SWD, ROM bootloader by t
 
 | # | Item (raised by) | Ruling | Decided by | Recorded in |
 |---|---|---|---|---|
-| X-01 | RF arbiter as a power requirement (WP-005, rf-plan D-RF7) | Secure-world arbiter; derived Must REQ-321; hardware interlock on enables reconsidered when transmit-enable signals are confirmed | Architect (REQ-321 joins O-2 for Matthew) | ADR-0014; REQ-321 |
-| X-02 | EM4095 needs 5 V (WP-005, WP-008) | 5V_LF from the 5V0 boost through its own limiter, default off; 5V0 sustained load at most 300 mA; EVT ripple acceptance 10 mV p-p [A], LDO post-regulation as fallback; discrete front end if lifecycle fails | Architect | ADR-0013, ADR-0015 |
-| X-03 | Header limits 200 mA at 3.3 V, 250 mA at 5 V (WP-005) | Adopted; bench-verified at EVT | Architect | REQ-072 (1.0.2) |
-| X-04 | REQ-071 against REQ-085 (WP-005, WP-019) | 330 ohm and ESD recommended; footprints take 330 ohm or 0 ohm | **Matthew (O-9)** | ADR-0006 |
+| X-01 | RF arbiter as a power requirement (WP-005, rf-plan D-RF7; REV-003 R3-F04) | Secure-world emitter arbiter, IR included; load rules computed from switch states; derived Must REQ-321, reworded in 1.0.3; a hardware interlock on the enables is reconsidered when transmit-enable signals are confirmed | Architect (REQ-321 is on the O-2 list for Matthew) | ADR-0014; REQ-321 |
+| X-02 | EM4095 needs 5 V (WP-005, WP-008) | 5V_LF from the 5V0 boost through its own limiter, default off; 5V0 worst-case sum at most 300 mA, and the 125 kHz field never with the 5 V header output (REQ-321 (b), (d)); EVT ripple acceptance 10 mV p-p [A], LDO post-regulation as fallback; discrete front end if lifecycle fails (now evidenced Active, R3-F20) | Architect | ADR-0013, ADR-0015 |
+| X-03 | Header limits 200 mA at 3.3 V, 250 mA at 5 V (WP-005) | Adopted; bench-verified at EVT; re-checked against the correct cell sheet in the REV-003 round, unchanged (R3-F01) | Architect | REQ-072 (1.0.2) |
+| X-04 | REQ-071 against REQ-085 (WP-005, WP-019; REV-003 R3-F03) | ESD, 330 ohm and two isolation switches recommended, so the header survives 5 V with the device off; footprints take 330 ohm or 0 ohm; restated as O-9a and O-9b | **Matthew (O-9a, O-9b)** | ADR-0006 |
 | X-05 | Charge-temperature window 0.70 to 45.68 C worst case (WP-005) | Hardware window comparator that disables charging outside a window lying within 0 to 45 C at worst-case tolerances, with the MCU absent, hung or in reset; TS network kept as a second layer; real NTC table needed | Architect | ADR-0013 |
-| X-06 | Firmware-independent discharge cut-off (WP-005) | Not added at EVT: REQ-316 allows the MCU; watchdog, PCM and thermal regulation are further layers; fault injection with the MCU running and hung; revisit at DVT | Architect (Matthew may ask for it, about 3 to 5 parts) | ADR-0013 |
+| X-06 | Firmware-independent discharge cut-off (WP-005; REV-003 R3-F02) | Not fitted at EVT, on three conditions: the merged fault cases (X-43) pass on EVT boards, every SYS load accepts 3.0 V (X-47), and the measured standby cost of thermistor sampling is acceptable. Otherwise, or if Matthew asks, a comparator on the NTC acting on the BATFET (about 3 to 5 parts [A]); unpopulated footprints on the EVT board if the placement study finds room | Architect (Matthew may ask for it now, §9 item 16) | ADR-0013 |
 | X-07 | REQ-253 wake (WP-027) | LED within 100 ms with the screen off; picture within 300 ms [A]; screen within 100 ms when on | Architect | REQ-253 (1.0.2) |
 | X-08 | REQ-250 20 fps (WP-027, WP-022 D10) | Applies to the companion region, 120 x 120 on T1 [A]; tearing bench test before the region size is frozen | Architect | REQ-250 (1.0.2) |
-| X-09 | Backlight 256 mW against 150 mW budgeted (WP-027) | Panel accepted; budget re-run; cross-check keeps P2 above 10 h | Architect | FU-01 |
+| X-09 | Backlight 256 mW against 150 mW budgeted (WP-027) | Panel accepted. Architect's re-base on the 1,000 mAh cell: P2 9.2 h worst case, 7.4 h at full backlight. The budget is re-run on the U585 (R3-F10); the backlight current is measured in Proto-A; ui-engineer keeps the default brightness at or below the P2 profile's 60% until then | Architect | FU-01, FU-11 |
 | X-10 | Boot and reset lines off the Linux domain (WP-020) | No Linux line to MCU reset, BOOT0, SWD or debug UART; MCU drives Linux power and reset; no soft jump to the ROM bootloader | Architect | ADR-0016, ADR-0009 |
-| X-11 | Conducted-path interlock for the lab mode (WP-020, WP-011 X-2) | Sense path on each antenna connection; without it, conducted-only rows and A8 behave as barred | Architect | ADR-0014 |
-| X-12 | Board area against 45 x 105 mm (WP-009, WP-010) | Placement feasibility study before schematic freeze. Fallbacks in order: (1) parts and copper over the coil zone if rf-engineer's coupled-coil measurement shows slot and tap reads still pass; (2) a second board stacked in the 3.9 mm spare thickness; (3) a wider body, which breaks REQ-351's 50 mm Should and goes to Matthew | Architect (fallback 3: Matthew) | ADR-0012; FU-03, FU-04 |
+| X-11 | Conducted-path interlock for the lab mode (WP-020, WP-011 X-2; REV-003 R3-F13) | Sense path on each antenna connection; three states, `IL_ANTENNA`, `IL_TESTLOAD` and `IL_SHIELD`; without the sense, conducted-only rows and A8 behave as barred; `IL_SHIELD` is dormant until ruling B | Architect | ADR-0014 |
+| X-12 | Board area against 45 x 105 mm (WP-009, WP-010; REV-003 R3-F05, F24) | Placement feasibility study before schematic freeze. Fallbacks in order: (1) parts and copper over the coil zone, planned only if the Tier 0 passive pickup test shows the metal stack within 3 dB [A] of the ferrite-only case, and confirmed on EVT at Tier 1 or 2; (2) a second board stacked in the 3.9 mm spare thickness; (3) a wider body, which breaks REQ-351's 50 mm Should. With no Tier 0 data at the freeze, Zone B stays copper-free and fallback 2 or 3 applies | Architect (fallbacks 2 and 3: Matthew, with ADR-0012 amended) | ADR-0012, ADR-0015; FU-03, FU-04 |
 | X-13 | GPIO socket against the display (WP-010) | Display raised 5.4 mm; body 23.15 mm; foam retention, snap hooks as a tested fallback | Architect | t1-enclosure.md §11 |
 | X-14 | microSD, D-pad switch and speaker slots overlap (WP-010) | Control positions stay (ergonomics first); microSD and sound slots move | Architect | FU-10 |
 | X-15 | Activity LED colour: red (WP-009) against amber (board outline) | Red; the status LED never shows red or magenta | Architect | FU-10 |
 | X-16 | Chip channel: open (WP-009) against closed (WP-010) | Closed channel for EVT (built and checked); open channel is a DVT option | Architect | FU-10 |
 | X-17 | Chip detent and the five slot contacts not designed (WP-010) | Assigned; REQ-202 "holds a chip" unproven until the detent exists | Architect | FU-10, FU-02 |
-| X-18 | Zone A depth on the board: 12.5 mm against 15 mm (WP-010) | 12.5 mm at EVT [A]; rf-engineer measures with the VNA; 15 mm leaves 0.4 mm of length slack | Architect | FU-03 |
-| X-19 | VBUS ESD part that stands off 20 V and clamps 8 kV under the eFuse's 28 V absolute maximum (WP-019) | Not found; power-engineer and electrical-lead close it at schematic with clamp evidence, or bring a change request to REQ-319's [A] 20 V with the evidence | Architect | FU-01 |
+| X-18 | Zone A depth on the board: 12.5 mm against 15 mm (WP-010; REV-003 R3-F05) | 15 mm at EVT: the lawful default that needs no measurement, with 0.4 mm of length slack. 12.5 mm only if a Tier 1 S11 result exists before the freeze | Architect | ADR-0015; FU-03, FU-10 |
+| X-19 | VBUS ESD part that stands off 20 V and clamps 8 kV under the eFuse's 28 V absolute maximum (WP-019) | Not settled. Candidate TVS2200 (REV-003 R3-F19: 22 V working voltage, 28.4 V maximum clamp at 40 A, marginal against 28 V); power-engineer evaluates it with a small series impedance or a higher-rated eFuse before any change to REQ-319's [A] 20 V is proposed; BOM line 50 | Architect | FU-01 |
 | X-20 | USB D+ and D- shared with the charger's detection (WP-019) | Not connected to the charger; USB data to the MCU only; legacy 500 mA sources tested | Architect | ADR-0013 |
-| X-21 | Thermistor sensing (WP-005, WP-019) | MCU reads the charger's TS value over I2C1; the window comparator must not shift the TS thresholds | Architect | ADR-0013 |
-| X-22 | Table 8.4a numbering in the firmware documents (WP-020) | Requirements 1.0.2 is authoritative: A12 header power and SPI flash, A13 cloud off | Architect | FU-05 |
+| X-21 | Thermistor sensing (WP-005, WP-019; REV-003 R3-F02) | MCU reads the charger's TS value over I2C1, with SYS_MIN at 3.0 V so the reading works on battery down to 3.0 V, in every state the MCU runs in; the window comparator must not shift the TS thresholds | Architect | ADR-0013 |
+| X-22 | Table 8.4a numbering in the firmware documents (WP-020) | The requirements are authoritative (1.0.2: A12 header power and SPI flash, A13 cloud off; 1.0.3 adds A14, arming the shielded-enclosure test) | Architect | FU-05 |
 | X-23 | A13's Linux cell; one initiator class on the link (WP-020) | Linux cell Free; note on where cells are enforced | Architect | Requirements 1.0.2 C-09 |
 | X-24 | REQ-419(c) on T2 and T3 (WP-007, F50) | ADR-0017 decision rule at the T2 step; F50 carried | Architect; **Matthew (O-10)** if only the fallback works | ADR-0017 |
-| X-25 | Monocypher missing from the licence register (WP-020, WP-021) | compliance-engineer adds it, with LVGL, Zephyr, FreeRTOS, ST HAL, CMSIS and RFAL as candidates and RKNPU and RKLLM for T2 | Architect | FU-08 |
+| X-25 | Monocypher missing from the licence register (WP-020, WP-021) | Done: row L-11 (commit 5002d8e). LVGL, Zephyr, FreeRTOS, ST HAL, CMSIS and RFAL stay candidates, with RKNPU and RKLLM for T2 | Architect | FU-08 |
 | X-26 | Flipper firmware reuse (O-6) | Write fresh recommended | **Matthew (O-6)** | ADR-0018 |
-| X-27 | ROM bootloader and REQ-512 (WP-019, WP-020) | SWD plus a BOOT0 button inside the case; REQ-501 recovery by a button combination from outside; ROM USB DFU confirmed from AN2606 in the spike | Architect | ADR-0009 |
+| X-27 | ROM bootloader and REQ-512 (WP-019, WP-020) | SWD plus a BOOT0 button inside the case; REQ-501 recovery by a button combination from outside; ROM USB DFU confirmed from the datasheet (DS13086 §3.7, REV-003 R3-F21); its behaviour with TrustZone on is read from AN2606 in the spike | Architect | ADR-0009 |
 | X-28 | WP-006 due at G2 but needs the dev kit (WP-004, R-20) | Moved to the Proto-A exit gate | Architect | Requirements §11.1 |
-| X-29 | PR-002 line A1 is the NUCLEO-WB55RG (WP-004) | Replace with a U5 kit; Matthew approves the purchase | Architect (purchase: Matthew) | FU-07 |
+| X-29 | PR-002 line A1 is the NUCLEO-WB55RG (WP-004) | Replaced by the B-U585I-IOT02A in the REV-003 round; its Wi-Fi and Bluetooth modules stay unpowered (R-37); Matthew approves the purchase | Architect (purchase: Matthew) | FU-07; PR-002 |
 | X-30 | Low-battery thresholds: companion percentages against power voltages (WP-009) | Voltages are the hard limits; percentage warnings are cosmetic and sit above them | Architect | FU-11 |
 | X-31 | Navi spec layout (WP-027 decision 6) | Speech box 8 x 16 font; the MCU's fixed hint replaces the T1 GATE_HINT line; term tokens in sample lines | Architect | FU-11 |
 | X-32 | Stray Confirm toast; arming rule (WP-027, WP-009) | "Nothing to confirm" toast accepted (it grants nothing); press-then-release after the 400 ms arming time; the `tool.direct` rule goes to security-engineer | Architect | FU-05, FU-09 |
 | X-33 | RF part numbers and datasheet facts in the public repo (WP-019 decision 10) | Part numbers, block diagrams and constraints quoted from public datasheets and application notes are not RF schematics, RF layout or RF firmware under REQ-422; board-specific matching designs, schematic sheets, layout files and capture or replay code follow O-7's default | Architect's reading; Matthew confirms with O-7 | §9 |
-| X-34 | Power budget models the WB55 (WP-005 written before WP-019) | Re-run with the U585 and the Orient backlight | Architect | FU-01 |
-| X-35 | Verification matrix and Table 8.4a cases built from a 229-requirement draft (WP-012) | Regenerate from 1.0.2 | Architect | FU-06 |
+| X-34 | Power budget models the WB55 (WP-005 written before WP-019) | Still open after the REV-003 round (R3-F10): power-engineer re-runs it with the U585 and the Orient backlight; the architect's re-base in §3.3 stands in until then | Architect | FU-01 |
+| X-35 | Verification matrix and Table 8.4a cases built from a 229-requirement draft (WP-012) | Regenerated from 1.0.2 (commit 5002d8e); updated for 1.0.3 in FU-06 | Architect | FU-06 |
 | X-36 | REQ-258 reading (WP-027 decision 3) | A tool's landing screen | Architect | REQ-258 (1.0.2) |
 | X-37 | Lost signing key (WP-020 decision 7) | Physical re-provisioning over SWD with data erased, recommended | **Matthew** | ADR-0009 |
 | X-38 | Concept A, B or C; 110 mm length; 41 x 28 mm chip (WP-009) | A "Crest" recommended; the CAD is built on it | **Matthew** | §9 |
 | X-39 | `danger` and MCU-only red are close (WP-009) | security-engineer decides whether `danger` moves | Architect | FU-09 |
 | X-40 | Display retention by foam (WP-010) | Print a coupon; snap hooks only after a strain test | Architect | FU-10 |
+| X-41 | Charger register values differ between power-architecture §4a and firmware architecture §12.2 (REV-003 round) | Power-engineer's values govern: IINLIM at most 500 mA (firmware had 1.0 A); the first ICHG write at most 512 mA until the cell reports a temperature inside the charge window; CHG_TIMER 5 h and never above 8 h. firmware-engineer aligns `charger_guard` | Architect | ADR-0013; FU-05 |
+| X-42 | Discharge-guard details differ (power rules T2 and T3 against firmware §12.3 to §12.5) | Both sets apply: ship mode at 3.7 V if SYS_MIN cannot be set or read back (T2); the boot stage refuses to start below 3.3 V without VBUS (T3); a gauge reading at or below 3.05 V forces ship mode; readings every 1 to 2 s running and every 60 s in standby. Thresholds are generated from the cell's R-T table (firmware §12.3 rule 3); the 25.1% hot stop and firmware's code 9 are one ADC step apart and converge there | Architect | ADR-0013; FU-01, FU-05 |
+| X-43 | Fault-injection lists FI-1 to FI-8 (power) and FD-1 to FD-12, FC-1, FC-2 (firmware) | One merged bench list owned by test-engineer; X-06's condition uses it; FD-12 (MCU held in reset) records the residual and is not a pass case | Architect | FU-06 |
+| X-44 | Interlock state names, mechanism and timings differ (rf-plan §12.5 against firmware §7.3) | Firmware's names and row values govern (`IL_SHIELD`, `shielded-ok`; rf-plan defers to them). The mechanism is chosen at schematic time from the two candidates and reviewed by security-engineer. Session limit 10 minutes [A] (rf-plan's value; firmware had 30); field off within 50 ms [A] (firmware's value; rf-plan had 100). Sub-GHz never in the box. Arming is Table 8.4a A14 (requirements 1.0.3) | Architect | ADR-0014; FU-03, FU-05, FU-09 |
+| X-45 | Header signal pins in REQ-321's sums (firmware §14.1 item 20) | Counted at 10 mA each when driven high (3.3 V across the 330 ohm series resistor, an upper bound [A]). With the 3V3 header output on and all 13 pins high, the NFC field is limited to 235 mA or refused. A time-limited allowance for the 5 V header with the 125 kHz field needs power-engineer's thermal basis and a REQ-321 change | Architect | REQ-321; FU-01, FU-05 |
+| X-46 | Isolation-switch supply: 3V3_HDR (REV-003's suggestion) or 3V3_MAIN (electrical-lead) | 3V3_MAIN: isolation then tracks the MCU's own supply exactly, and the logic monitor and bench I/O need no gate; OE is pulled up and closed by firmware after boot | Architect | ADR-0006 |
+| X-47 | SYS_MIN at 3.0 V against the SYS loads (firmware §14.1 item 16) | The TPS63802 (1.3 to 5.5 V in) and the TPS61023 (0.5 to 5.5 V in) accept it (power-architecture §3). The backlight driver, not yet chosen, must accept 3.0 V (electrical-lead). The power-tree label "SYS 3.5-4.4 V" is corrected with the R3-F10 re-run | Architect | FU-01, FU-02 |
+| X-48 | `guard_bench_mode` for bring-up without a cell (firmware §14.1 item 22) | Accepted under the charter's lithium rules: development units only (A9 "allow development builds"), a permanent banner, emitters barred outside the lab rules. It ends, and the guard runs, as soon as the gauge reports a voltage on BAT, so bring-up steps 3 and 4 run the guard against the decade box on TS | Architect | FU-05 |
+| X-49 | Fault pins of the 3V3 header, 5V header and 5V_LF switches (firmware §14.1 item 19) | Route all three to MCU inputs if the pins allow (9 spare); otherwise OR the 5V_LF fault with the header faults. Not needed for the budget | Architect | FU-02 |
+| X-50 | Detection latencies of the discharge guard as REQ-315's verification parameters (firmware §14.1 item 18) | Accepted [A]: at most 19 s running and in recovery, and at most 78 s in standby, from reaching the trip to ship mode | Architect | FU-06 |
 
 ## 8. Rulings on the threat-model proposals (WP-011 §8)
 
@@ -292,116 +357,155 @@ Outside the claim, by design: the physical owner paths (SWD, ROM bootloader by t
 
 ## 9. Decisions for Matthew
 
-New at this gate:
+New at this gate, revised after REV-003. Items 1, 2, 8, 9 and 14 are needed at G2; the others have defaults.
 
 | # | Decision | Recommendation | Default until decided | Needed by |
 |---|---|---|---|---|
-| 1 | Sign off the architecture: ADR-0003 to ADR-0018 (MCU, radios, battery, display, firmware split, UI, power and RF enforcement, T2/T3 direction) | Accept, with REV-003's actions | ADRs stay Proposed; no EVT schematic work | G2 (about 2026-12-23) |
-| 2 | O-9: header pins 20 mA (REQ-071) against short survival (REQ-085) | Amend REQ-071 to 2 mA logic drive; loads on the power pins | 330 ohm fitted; REQ-071 recorded as not met | EVT schematic freeze |
-| 3 | O-11: raise REQ-457 and REQ-221 (key and link chips) to Must; keep REQ-454 a Should | Yes, yes, keep | Shoulds; design meets the first two anyway | Phase 3 |
-| 4 | O-6 (ADR-0018): reuse Flipper firmware or write fresh | Write fresh | No Flipper code copied | Before MCU firmware work (now) |
-| 5 | Lost signing key: physical re-provisioning with user data erased (ADR-0009) | Accept | As recommended | Before keys are generated |
-| 6 | Industrial design: concept A, B or C; 110 mm; 41 x 28 mm chip; magenta ring around Confirm | A, 110 mm, 41 x 28 mm, ring yes | Concept A (the CAD is built on it) | Before EVT enclosure prints |
-| 7 | Accept the threat model's residual risks RU-1 to RU-10 | Accept; RU-3 is the one that a mandatory PIN would close | Unaccepted | G2 |
-| 8 | Confirm X-33's reading of REQ-422 with O-7 | Confirm | Files stay as they are | With O-7 |
+| 1 | Sign off the architecture: ADR-0003 to ADR-0018 (MCU, radios, battery, display, firmware split, UI, power and RF enforcement, T2/T3 direction). REV-003 held ADR-0006, 0013, 0014 and 0015 for its Majors; they are revised here. The other twelve can be signed now if Matthew wants work to start (REV-003) | Accept, after the delta review passes | ADRs stay Proposed; no EVT schematic work | G2 (about 2026-12-23) |
+| 2 | The two entry criteria that cannot be met by G2: BOM verified to 80%, and WP-014 part 2 | Make both conditions with triggers, as REV-003 recommends. The 80% before the EVT purchase request (G3). WP-014 part 2 before PR-002 Part B or any RF purchase, before FU-03 part 2 starts and before the first conducted RF test. Default deny keeps every emitter off without it | They stay blockers, and G2 cannot pass on its date | Before the delta review |
+| 3 | O-9a: header pins 20 mA (REQ-071) against short survival (REQ-085), with the device on | Amend REQ-071 to 2 mA logic drive; loads on the power pins | 330 ohm fitted; REQ-071's 20 mA recorded as not met | EVT schematic freeze |
+| 4 | O-9b: 5 V on a header pin or slot contact while the device is off | Two isolation switches (+CAD 3.58 a unit, one pin, about 60 mm2) | Switches in the design and the BOM | EVT schematic freeze |
+| 5 | O-12: REQ-609 asks for -10 C on battery (Should); the thermistor reading saturates at about -6.5 C | Accept -6.5 C on T1; revisit with the cell's real R-T table | As recommended | EVT schematic freeze |
+| 6 | O-13: T1 unit BOM CAD 244.65 against the CAD 220 top of the range, and the 5-unit build's CAD 1,223 against §9.2's EVT line of CAD 800 to 1,100; REQ-010's CAD 264 trigger is not reached | Keep the range and the trigger; decide again at 80% verified | As recommended | EVT purchase request |
+| 7 | O-14: accept WP-014's interim ruling A: a VNA drives the project's own coils and antennas only inside the shielded box, under VN-1 to VN-8 | Accept. The freeze does not depend on it | No VNA into any coil or antenna; antenna S11 unmeasured at the freeze | Before PR-002 Part E or any VNA use |
+| 8 | Accept the readings C-01 (REQ-250: 20 fps applies to a 120 x 120 companion region) and C-02 (REQ-253: a picture within 300 ms from a dark screen) of requirements 1.0.2. Both narrow Musts under D-05 (REV-003 R3-F18) | Accept: the panel's 66 ns write cycle forces them | The readings stand as written | G2 |
+| 9 | Accept check V1b as complete for G2 with its named residuals: ISED keeps no orders list that could be found, and the 2026-12-02 Gazette issue was not yet listed (WP-014 §12, second entry) | Accept; a full re-run on every RF purchase day | The G2 criterion counts as met only once he accepts | G2 |
+| 10 | O-11: raise REQ-457 and REQ-221 (key and link chips) to Must; keep REQ-454 a Should | Yes, yes, keep | Shoulds; the design meets the first two anyway | Phase 3 |
+| 11 | O-6 (ADR-0018): reuse Flipper firmware or write fresh | Write fresh | No Flipper code copied | Before MCU firmware work (now) |
+| 12 | Lost signing key: physical re-provisioning with user data erased (ADR-0009) | Accept | As recommended | Before keys are generated |
+| 13 | Industrial design: concept A, B or C; 110 mm; 41 x 28 mm chip; magenta ring around Confirm | A, 110 mm, 41 x 28 mm, ring yes | Concept A (the CAD is built on it) | Before EVT enclosure prints |
+| 14 | Accept the threat model's residual risks RU-1 to RU-10 | Accept; RU-3 is the one that a mandatory PIN would close | Unaccepted | G2 |
+| 15 | O-7 and O-8, and X-33's reading of REQ-422 (REV-003 R3-F23). The T1 board file will contain the RF layout, so under O-7's default the whole KiCad project and its fab outputs are private | O-7 (a), O-8 (a), confirm X-33 | Nothing RF is committed to this repository | Before the first schematic commit |
+| 16 | X-06: fit a firmware-independent discharge cut-off now | Not now. It is added if an EVT fault case fails, and its footprints are placed if the area allows | Not fitted | Any time before EVT schematic freeze |
 
-Later: O-10 (only if ADR-0017's first branch fails, at the T2 step); a wider body if the board-area study needs fallback 3 (X-12).
+Later: O-10 (only if ADR-0017's first branch fails, at the T2 step); fallback 2 (a second board) or 3 (a wider body) if the board-area study needs one (X-12, ADR-0012).
 
-Still open from before (requirements §10.2 and `docs/STATUS.md`): O-1, O-2 (now 38 Musts with REQ-321), O-3, O-4, O-5 (time-critical: it starts the ISED clock that blocks EVT RF verification), O-7, O-8; D-09's confirmation; Proto-A Plan A or B; PR-001 and PR-002 (with line A1 changed, X-29); the Navi dev kit; WP-011's tool-scope items D-A to D-D; the companion's name and look and the cloud provider.
+Still open from before (requirements §10.2 and `docs/STATUS.md`):
+- O-1, O-2 (38 Musts, including REQ-321 as reworded in 1.0.3), O-3, O-4, and O-5, which is time-critical: it starts the ISED clock that blocks EVT RF verification.
+- D-09's confirmation.
+- The Proto-A plan, and PR-001 and PR-002 Parts A to E (program-manager, `docs/plan.md` §5).
+- The Navi dev kit; WP-011's tool-scope items D-A to D-D; the companion's name and look and the cloud provider.
 
 ## 10. Open risks
 
-The register is `docs/risks.md` (program-manager). This architecture changes it as follows; program-manager applies the changes and scores (FU-07).
+The register is `docs/risks.md` (program-manager). The REV-003 round changes it as follows; program-manager applies the changes and scores (FU-07). Rows marked "applied" were in the register at commit c77c721, which this revision read at the end.
 
-| Risk | Change proposed by this architecture |
+| Risk | Change proposed by this revision |
 |---|---|
-| R-01 STM32WB55 stock | Close: replaced by the STM32U585 (ADR-0003). New risk: U585 stock thin (270 units at each of two sellers; Digi-Key 52 weeks) |
-| R-02 ST25R3916B | Close for the silicon: AQET is Active at two distributors (ADR-0004); purchase still under REQ-404 |
-| R-03 display single source | Reduce: datasheet open, but one distributor with 14 in stock |
-| R-04 cell | Change: one certified candidate; thickness unknown, 2 in stock at one listing, 28-week lead seen |
-| R-13 no over-the-air tests before V4 and V6 | Unchanged, red; O-5 is the lever |
-| R-17 WB55 radio | Close: no radio on the U585 |
-| R-19 too many new risks in EVT | Exception accepted in ADR-0012 with conditions; stays open |
-| R-20 WP-006 at G2 | Close: moved to G3 |
-| R-25 GPL-3.0 reuse | Close if Matthew accepts ADR-0018 |
-| New: board area | 45 x 105 mm may not hold the parts (X-12); could force a second board or a wider body |
-| New: Wi-Fi regulatory lock (F50) | Unproven for T2 and T3; ADR-0017's rule; O-10 |
-| New: EM4095 | Lifecycle, price and stock unchecked; discrete fallback |
-| New: coil zone behind the display | Metal behind the ferrite may cut tap reliability and range (REQ-201, 058) |
-| New: tearing | Full-region companion writes at a 60 Hz scan can show a seam; bench test |
-| New: gauge accuracy | MAX17048 has no numeric accuracy figure; REQ-306 proved on the bench |
-| New: VBUS ESD clamp | No part found that meets REQ-319 and REQ-608 under the eFuse's rating (X-19) |
-| New: BOM near the cap | CAD 218.19 plus this architecture's additions against CAD 220; sensitivity to CAD 296 crosses REQ-010's CAD 264 |
-| New: firmware split unproven | Zephyr non-secure with a custom secure image; Phase 3 spike, FreeRTOS fallback |
+| R-04 cell | Data settled from four agreeing sources at 1,000 mAh and 1,000 mA. Still open: written Varta confirmation, the lifecycle ("EOL" in the sheet header), a small-quantity route (minimum order 600, OEM only), 2 in stock at CPC, and a 28-week lead (190 days indicative elsewhere) |
+| R-26 MCU stock | Unchanged; price now CAD 22.83 at quantity 1 (Digi-Key.ca, zero stock there) |
+| R-27 board area | Partly applied (the Tier 0 route and its 2027-01-08 trigger). Still to add: Zone A at 15 mm adds about 88 mm2 of keep-out and the isolation switches about 60 mm2 [A]; unpopulated comparator footprints would add more |
+| R-29 EM4095 | Re-rate down: Active at Digi-Key, 36,614 in stock, 30-week factory lead (R3-F20) |
+| R-31 VBUS ESD | The TVS2200 is a candidate but marginal against the eFuse's 28 V; power-engineer evaluates it (FU-01) |
+| R-32 BOM over the range | Applied: re-rated red (L5 x I3 = 15) at CAD 244.65 against CAD 220, with the sensitivity to CAD 323 crossing CAD 264. O-13 is the decision |
+| R-37 PR-002 line A1 radios | Applied by program-manager; the B-U585I-IOT02A's Wi-Fi and Bluetooth modules stay unpowered |
+| New: P2 battery-life margin (R3-F01) | At 1,000 mAh, P2 is 9.2 h worst case re-based against 8 h. Full backlight (7.4 h) or a doubled NFC duty (8.0 h) puts it at or under the target. Mitigations: measure both in Proto-A and EVT; keep the default brightness at or below 60%; a larger certified cell is power-engineer's lever |
+| New: REQ-321 headroom on unread efficiencies (R3-F04) | The converters' efficiency curves are not read. Rule (d) holds the peak at 1,868 mA even at 80% efficiency, so the risk is in the rail limits, not the trip |
+| New: REQ-315 residual (R3-F02) | No cut-off if the MCU cannot run; REGN's standby cost is unmeasured. EVT fault cases decide X-06, and the comparator footprints make the fallback a population change |
+| The measurement route (R3-F05) | Applied as RF-R10 to RF-R12 (rf-plan's IDs) and in R-27 and R-05: Tier 0 depends on A0 in writing, the reader's FCC ID and IC number, the LCR meter's stock (a 16-week lead if it runs out) and Part D's approval date; Tier 1 depends on O-14 and Part E, which does not fit the CAD 2,500 envelope |
+| New: isolation-switch supply | JLCPCB stock of the SN74CB3Q3245 is unconfirmed (an extended part assumed); second seller not read |
+| New: pins and wake lines | 9 spare pins, 7 if the shielded-box sense and a 5V_LF fault input are added; EXTI 16 of 16 GPIO lines |
+| New: REQ-609 on T1 | Not met at -6.5 C unless Matthew picks O-12 (b) |
 
 ## 11. Follow-up work packages
 
-Numbers are issued by program-manager in `docs/plan.md` (next free WP-028). Each is briefed with `docs/templates/work-package.md` when it starts.
+Numbers were issued by program-manager in `docs/plan.md` (WP-029 to WP-041; next free WP-042). Each package is briefed with `docs/templates/work-package.md` when it starts. Items added in revision 2 are marked "R2".
 
-| FU | Owner | Scope | Needed before |
-|---|---|---|---|
-| FU-01 | power-engineer | Re-run `tools/power_budget.py` with the U585, the Orient backlight, chip-detect current in P1 and the companion's animation duty; design the hardware charge window (ADR-0013); battery connector (3-pin, keyed, at most 1.2 mm); VBUS ESD with electrical-lead (X-19); REQ-321 limits; Varta drawing, PCM short-circuit data and self-discharge through datasheet-researcher | EVT schematic freeze |
-| FU-02 | electrical-lead | `docs/interfaces/compute-interface.md` per ADR-0016 (by the T1 EVT gate); transmit-enable OR gate inputs and the interlock sense lines with rf-engineer; Confirm-line pull and filter (G-5); slot contact wiring; WP-025 sourcing to 80% verified; part-selection and BOM updated with ADR numbers and the new parts | EVT schematic freeze |
-| FU-03 | rf-engineer | Interlock mechanism (ADR-0014); transmit-enable signals (CC1101 GDO list, ST25R3916B field-on); coupled-coil measurement with metal behind the ferrite (X-12); Zone A depth (X-18); TPU band over Zone A | Board-area study |
-| FU-04 | pcb-layout-engineer, with rf-engineer and mechanical-engineer | Placement feasibility study on the 45 x 105 mm outline, with the fallback order of X-12 | EVT schematic freeze |
-| FU-05 | firmware-engineer | Align Table 8.4a numbering and the link class with 1.0.2; REQ-321 arbiter; interlock-gated rows; event and reason-code header; AN2606 and flash page size; U5 spike plan | Phase 3 spike |
-| FU-06 | test-engineer | Regenerate the verification matrix and Table 8.4a cases from 1.0.2 (REQ-321, A7, A13, REQ-217, 250, 253); bring-up plan on the U5 kit; peak-current and interlock tests | EVT gate (REQ-558) |
-| FU-07 | program-manager | Number FU-01 to FU-13; apply §10 to `docs/risks.md`; PR-002 line A1 to a U5 kit; WP-006 to G3; BOM additions into `docs/budget.md` | Proto-A start |
-| FU-08 | compliance-engineer | Licence-register rows (Monocypher 4.0.2 in the tree; candidates in X-25); WP-014 part 2 (TX table, V4 to V6, leakage level, shielded-box view); V1b at G2, with the lead session or Matthew, who have browser access to the Canada Gazette and ISED sites (WP-014 §6); view on the interlock as REQ-420's enforcement | G2 (V1b, part 2) |
-| FU-09 | security-engineer | Threat model re-run against ADR-0003, 0008, 0009, 0014; key hierarchy; AES chip design for key and link chips; `tool.direct` rule; Monocypher review; colour question X-39 | EVT gate |
-| FU-10 | mechanical-engineer with industrial-designer | microSD and speaker positions (X-14); LED colour note (X-15); detent; slot contact block; display retention coupon; changes after FU-04 | EVT enclosure prints |
-| FU-11 | ui-engineer with edge-ai-engineer | Navi spec layout items (X-31); low-battery mapping (X-30); tearing bench test; companion region freeze | Phase 3 |
-| FU-12 | embedded-linux-engineer | Proto-A experiment E1 and the module survey for ADR-0017; follow-up lookups (platform survey §8); REQ-101 vendor-kernel path; G-13 rules | T2 architecture step |
-| FU-13 | datasheet-researcher (through each owner) | Varta drawing; AN2606 U5 section; ST25R3916B datasheet; CC1101 GDO list; full EM4095 datasheet; TSOP382 series; ST7789V sleep-out time | EVT schematic freeze |
+| FU | WP | Owner | Scope | Needed before |
+|---|---|---|---|---|
+| FU-01 | WP-029 | power-engineer | Re-run `tools/power_budget.py` with the U585, the Orient backlight, chip-detect current in P1 and the companion's animation duty (R3-F10); design the hardware charge window (ADR-0013); battery connector (3-pin, keyed, at most 1.2 mm); VBUS ESD with electrical-lead, evaluating the TVS2200 (X-19); REQ-321 limits; Varta drawing, PCM short-circuit data and self-discharge through datasheet-researcher. **R2:** written Varta confirmation of capacity, charge limit, timer and termination, lifecycle and a small-quantity route, with sourcing-scout; the cell NTC's R-T table, then RT1 and the TS codes (with firmware-engineer); BQ25896 REG10 layout, monitor current and conversion time; TPS63802 and TPS61023 efficiency at 0.5 to 1.5 A; eFuse limit tolerance; unpopulated footprints for the X-06 comparator if FU-04 finds room; the power-tree label "SYS 3.5-4.4 V" (X-47); a thermal basis if a time-limited allowance for the 5 V header with the 125 kHz field is ever wanted (X-45) | EVT schematic freeze |
+| FU-02 | WP-030 | electrical-lead | `docs/interfaces/compute-interface.md` per ADR-0016 (by the T1 EVT gate); transmit-enable OR gate inputs and the interlock sense lines with rf-engineer; Confirm-line pull and filter (G-5); slot contact wiring; WP-025 sourcing to 80% verified; part-selection and BOM kept current. **R2:** isolation switches, the BQ25896 OTG pin to GND and pull-downs on every load enable (T7) in the schematic; the `IL_SHIELD` fixture sense input; fault inputs for the 3V3 header, 5V header and 5V_LF switches (X-49); the backlight driver accepts SYS down to 3.0 V (X-47); EM4095HMSO16B+ and its evidence on BOM line 13 (R3-F20); SN74CB3Q3245 stock at LCSC and Mouser; the "45 x 103" left in part-selection §2.2 | EVT schematic freeze |
+| FU-03 | WP-031 | rf-engineer | Interlock mechanism (ADR-0014); transmit-enable signals (CC1101 GDO list, ST25R3916B field-on); coupled-coil measurement with metal behind the ferrite (X-12); Zone A depth (X-18); TPU band over Zone A. **R2:** in three parts behind their rulings: part 1 Tier 0 (after A0 and PR-002 Part D), part 2 Tier 1 (after O-14, VN-1 to VN-8 and Part E), part 3 Tier 2 (after ruling B and `IL_SHIELD`). Also: rf-plan §10.1's IR cells set to "no" (REQ-321 (a)); interlock state names aligned with the firmware's (X-44); the enclosure size (VN-8) and the measurement margin of VN-4 | Board-area study (part 1) |
+| FU-04 | WP-032 | pcb-layout-engineer, with rf-engineer and mechanical-engineer | Placement feasibility study on the 45 x 105 mm outline, with the fallback order and the Tier 0 decision rule of X-12. **R2:** Zone A 15 mm deep; the isolation switches (about 60 mm2); unpopulated X-06 comparator footprints if they fit. Fallback 2 or 3 amends ADR-0012 and goes to Matthew | EVT schematic freeze |
+| FU-05 | WP-033 | firmware-engineer | Align Table 8.4a numbering and the link class with the requirements (now 1.0.3, including A14); REQ-321 arbiter; interlock-gated rows; event and reason-code header; U5 spike plan. **R2:** write and host-test `charger_guard`, `thermal_guard`, `emitter_arb`, `load_budget` and `interlock`; align IINLIM at most 500 mA, the first ICHG write at most 512 mA and the timer at 5 to 8 h (X-41); the 3.7 V fallback and the 3.3 V boot refusal (X-42); the 10-minute shielded session and 50 ms field-off (X-44); header pins at 10 mA in the sums (X-45); `guard_bench_mode` conditions (X-48). AN2606 and RM0456 for the ROM bootloader with TrustZone on (the 8 KB page and USB DFU are now confirmed) | Phase 3 spike |
+| FU-06 | WP-034 | test-engineer | Matrix and Table 8.4a cases regenerated from 1.0.2 (done, commit 5002d8e); bring-up plan on the U5 kit; peak-current and interlock tests. **R2:** update for 1.0.3 (REQ-321, REQ-352, A14); one merged fault-injection list (X-43); the device-off header and slot tests (ADR-0006); IR as the fourth emitter; the 4 x 3 interlock table and fixture-pull test; detection latencies as REQ-315's parameters (X-50); REQ-251 through the lens (R3-F22); a VN-7 session record template | EVT gate (REQ-558) |
+| FU-07 | WP-035 | program-manager | Number FU-01 to FU-13 (done); apply §10 to `docs/risks.md`; PR-002 line A1 to a U5 kit (done in the REV-003 round); WP-006 to G3; BOM into `docs/budget.md`. **R2:** PR-002 Parts D and E and the Tier 0 dates; plan.md's G2 table for V1b (R3-F06); REQ-404 in the EVT purchase request's checklist (R3-F23); the certified reader priced (WP-024) | Proto-A start |
+| FU-08 | WP-036 | compliance-engineer | Licence-register rows (L-11 done; X-25's other candidates); WP-014 part 2 (TX table, V4 to V6, leakage level); V1b at G2 (done, with residuals) and on every RF purchase day; view on the interlock as REQ-420's enforcement. **R2:** A0 in writing (LCR meter and passive coupon outside REQ-417) before Part D; ruling B (tag reads in the box) and the `shielded-ok` rows; the certified reader's FCC ID and IC number with sourcing-scout; the cell's certificates and test reports (REQ-408) | G2 conditions in §9 item 2 |
+| FU-09 | WP-037 | security-engineer | Threat model re-run against ADR-0003, 0008, 0009, 0014; key hierarchy; AES chip design for key and link chips; `tool.direct` rule; Monocypher review; colour question X-39. **R2:** review of the `IL_SHIELD` fixture identity (ADR-0014; rf-plan §12.5 item 8: a coded resistor guards against accidents, not against the owner) | EVT gate |
+| FU-10 | WP-038 | mechanical-engineer with industrial-designer | microSD and speaker positions (X-14); LED colour note (X-15); detent; slot contact block; display retention coupon; changes after FU-04. **R2:** Zone A 15 mm in the outline DXF (X-18); the iButton cup, rim ground contacts, data travel and an emulation boss (R3-F12); TPU confirmed at the print coupon (REQ-352) | EVT enclosure prints |
+| FU-11 | WP-039 | ui-engineer with edge-ai-engineer | Navi spec layout items (X-31); low-battery mapping (X-30); tearing bench test; companion region freeze. **R2:** default brightness at or below 60% until the backlight is measured (X-09); the shielded-test banner and arming screen (A14) | Phase 3 |
+| FU-12 | WP-040 | embedded-linux-engineer | Proto-A experiment E1 and the module survey for ADR-0017; follow-up lookups (platform survey §8); REQ-101 vendor-kernel path; G-13 rules | T2 architecture step |
+| FU-13 | WP-041 | datasheet-researcher (through each owner) | Varta drawing; AN2606 U5 section; ST25R3916B datasheet; CC1101 GDO list; full EM4095 datasheet; TSOP382 series; ST7789V sleep-out time. **R2:** BQ25896 REG10 and REGN current; TPS63802 and TPS61023 efficiency curves; TVS2200 datasheet; STM32U585 Table 2 and Table 27 (FT pins for I2C4 and the slot) | EVT schematic freeze |
 
-## 12. Gate package for REV-003
+## 12. Gate package for REV-003 and its delta review
 
 ### 12.1 G2 entry criteria (`docs/plan.md` §1)
 
-| Criterion | Status |
+| Criterion | Status at revision 2 (2026-12-02) |
 |---|---|
 | ADRs for AA-1 to AA-5 and the module regulatory domain; compute-interface form chosen | Done: ADR-0012, 0015, 0016, 0017 (Proposed) |
-| T1 block diagram and parts with a second source or a recorded reason (R-01 to R-04) | Done, with residuals: display at one distributor, cell thin, EM4095 unchecked |
-| T1 BOM verified coverage at 80% or more | **Not met:** 28.5% (WP-025) |
-| REV-002 actions F36 to F46 applied | Done in 1.0.1 (WP-023); REV-003 confirms |
-| STATUS.md updated | Lead session |
-| Check V1b logged again (C6) | **Not done:** needs a browser on the Canada Gazette and ISED sites |
-| `docs/risks.md` reviewed | **Not done:** §10 gives the changes (FU-07) |
-| WP-014 part 2 | **Not delivered** |
-| WP-012 skeleton | Delivered from a 1.0.1 draft; regenerate (FU-06) |
+| T1 block diagram and parts with a second source or a recorded reason (R-01 to R-04) | Done, with residuals: display at one distributor (R-03); cell data settled from four sources but not yet confirmed by Varta in writing (R-04, R3-F01); MCU stock thin (R-26); EM4095 now evidenced (R3-F20) |
+| T1 BOM verified coverage at 80% or more | **Not met: 35.9%** (CAD 87.74 of 244.65). REV-003 recommends a condition before the EVT purchase request (§9 item 2) |
+| REV-002 actions F36 to F46 applied | Done except F46: STATUS.md and Matthew's O-2 and D-09 answers (lead session and Matthew at sign-off; R3-F15) |
+| STATUS.md updated | Lead session (R3-F15) |
+| Check V1b logged again (C6) | **Done for G2, with named residuals** (WP-014 §12, second entry, committed 9c82f85). No order under Radiocommunication Act s.5.01 appears in the Justice Laws list of regulations, the Gazette Part II indexes to 2026-11-18 or ISED's overview page. ISED keeps no orders list that could be found, and the 2026-12-02 issue was not yet listed. Matthew accepts the residuals (§9 item 9); a full re-run is due on every RF purchase day |
+| `docs/risks.md` reviewed | Done at commit 5002d8e (FU-07); program-manager is applying the REV-003 round's changes (§10) |
+| WP-014 part 2 | **Not delivered**, apart from the interim ruling A (WP-014 §13). REV-003 recommends a condition with three triggers (§9 item 2) |
+| WP-012 skeleton | Regenerated from 1.0.2 (commit 5002d8e: 232 requirements, 78 Table 8.4a cases); FU-06 updates it for 1.0.3 |
 | Matthew's sign-off and decisions | Pending (§9) |
 
-### 12.2 Review inputs
+### 12.2 Review inputs for the delta review
 
 | Area | Files |
 |---|---|
-| Requirements | `docs/requirements.md` 1.0.2 (REV-002 actions in 1.0.1; 1.0.2 delta C-01 to C-14) |
-| Architecture and decisions | `docs/architecture.md`; `docs/decisions/ADR-0003` to `ADR-0018`; ADR-0002 correction (F52(b)) |
-| Hardware | `docs/hardware/block-diagram.md`, `part-selection-t1.md`, `power-architecture.md`, `power-budget.md`, `rf-plan.md`; `docs/interfaces/t1-buses.md`; `tools/power_budget.py`; `bom/t1-should-cost.md` and `.csv`; `bom/sourcing/` |
-| Firmware | `docs/firmware/architecture.md`, `chip-format-v1.md`, `o6-flipper-reuse-options.md`, `third-party.md`; `firmware/mcu/` (`test-host.sh`) |
-| UI and design | `docs/ui/ui-architecture.md`, `screen-list.md`, `docs/ui/mockups/`; `software/ui/tools/`; `design/t1/` |
-| Mechanical | `docs/mechanical/t1-enclosure.md`, `t1-board-outline.md`; `mechanical/t1/` (`build_all.py`, `exports/t1-metrics.json`) |
-| Security, Navi, Linux | `docs/security/` (four files); `docs/navi/` (three files); `docs/linux/platform-survey.md` |
-| Test | `docs/test/verification-matrix.md` and `.csv`, `table-8-4a-cases.md`, `proto-a-bring-up.md`; `test/tools/` |
-| Compliance and program | `docs/compliance/` (four files); `docs/plan.md`, `docs/risks.md`, `docs/budget.md`, `docs/purchasing/PR-001-starter-tools.md`, `PR-002-proto-a-dev-kits.md` |
-| Earlier gates | `docs/reviews/REV-001-requirements.md`, `REV-002-requirements-delta.md` |
+| The review | `docs/reviews/REV-003-architecture.md`; the closure table in §12.4 |
+| Requirements | `docs/requirements.md` 1.0.3: "REV-003 fixes (1.0.3)" (C-15 to C-22); REQ-321, REQ-352; Table 8.4a A14 and its enforcement note; §10.2 O-9a, O-9b and O-12 to O-14 |
+| Architecture and decisions | This file (revision 2); ADR-0003, 0004, 0005, 0006, 0007, 0009, 0010, 0012, 0013, 0014, 0015 and 0018, each with a "Revisions" section |
+| Power (commit bf51be3) | `docs/hardware/power-architecture.md`, `docs/hardware/power-budget.md`, `tools/power_budget.py` |
+| Electrical (commit bf51be3) | `docs/hardware/part-selection-t1.md` §1, §2.2, §2.6, §8.3 to §8.6; `docs/hardware/block-diagram.md`; `docs/interfaces/t1-buses.md`; `bom/t1-should-cost.csv` and `.md` |
+| Firmware (commit bf51be3) | `docs/firmware/architecture.md` revision 2: §3.1, §6.4, §7.1 to §7.4, §12.1 to §12.8, §13 to §15 |
+| RF and compliance (commit 9c82f85) | `docs/hardware/rf-plan.md` §12.4 to §12.6 and §14; `docs/compliance/WP-014-legal-status-canada.md` §12 and §13; `docs/compliance/ISED-enquiry-draft.md` (question 5) |
+| Program (commit c77c721) | `docs/plan.md`, `docs/budget.md`, `docs/risks.md`, `docs/purchasing/PR-002-proto-a-dev-kits.md` |
+| Unchanged since REV-003 | Everything else in the gate package REV-003 reviewed at commit 10e1983 |
 
-### 12.3 Checks run for this package (2026-12-02)
+### 12.3 Checks run for this revision (2026-12-02)
 
 | Check | Result |
 |---|---|
-| Requirements counts by script (throwaway, §13) | 232 IDs, no duplicates; Musts T1 121, T2 151, T3 157; 73 with [A], 42 of them Musts; O-2 list 38; verb rule and REQ-003 order clean. The same script reproduces 1.0.1's stated counts exactly |
-| Cross-references by script | Every REQ, ADR, O-, D-, AA-, X-, FU- and WP reference in this file, the ADRs and requirements 1.0.2 resolves; every repository path named exists |
-| `tools/power_budget.py` | Reproduces the figures quoted in §3.3 |
-| `software/ui/tools/ui_budget.py`, `nav_check.py` | All checks pass |
-| `firmware/mcu/test-host.sh` (scratch copy) | 4,492 checks pass, sanitizer and optimised builds |
-| BOM CSV sums | CAD 218.19 a unit, CAD 487.32 one-off, 28.5% verified: match `bom/t1-should-cost.md` |
-| `mechanical/t1/exports/t1-metrics.json` | 50.0 x 110.0 x 24.15 mm, 108.8 g, one interference (25.84 mm3): match §3.7 |
+| Requirements counts by script (throwaway, §13) | 232 IDs, no duplicates; Musts T1 121, T2 151, T3 157; 73 with [A], 42 of them Musts; Table 8.4a 14 rows. The same script reproduces 1.0.2's stated counts on the pre-edit copy |
+| Cross-references and figures by script | Every REQ, ADR, O-, X-, FU-, WP, R3-F, R-, FI, FD, VN, RF-R and Table 8.4a reference in this file, the ADRs and requirements 1.0.3 resolves ("O-9" survives only in the 1.0.2 records and in "restated as O-9a and O-9b"); every repository path named exists except the planned `docs/interfaces/compute-interface.md` (FU-02) and the charter's `hardware/fab/`; each figure quoted from a source document appears in it; the withdrawn figures appear only in revision notes |
+| `tools/power_budget.py` | Re-run: reproduces every budget figure quoted in §3.3 |
+| Architect's re-base | With the budget's own inputs it reproduces the committed NFC corner (1,879 mA); with the U585 and the 256 mW backlight it reproduces firmware-engineer's re-based corner (1,924 mA, firmware architecture §7.4) |
+| BOM CSV sums | 52 lines; CAD 244.65 a unit, CAD 539.89 one-off, 35.9% verified, estimate lines CAD 156.91: match `bom/t1-should-cost.md` |
+| Verification matrix CSV | 232 rows; 24 need a radio field and 14 are conducted only |
 
-Not done: the enclosure CAD was not rebuilt (it writes into another owner's exports); no datasheet was re-opened for this document; no KiCad files exist yet (no ERC or DRC).
+Not run: the firmware host tests (`firmware/mcu/` is unchanged since the 2026-12-02 run), the UI budget scripts and the enclosure CAD (both unchanged); no datasheet was re-opened; no KiCad files exist yet (no ERC or DRC).
+
+### 12.4 REV-003 closure (R3-F01 to R3-F24)
+
+| Finding | Severity | Status | Fixed where | What remains, and who |
+|---|---|---|---|---|
+| R3-F01 cell data, ILIM ceiling | Major | Fixed, with a residual | power-architecture §0, §1, §6, §9; power-budget §1, §6; `tools/power_budget.py` §1; BOM line 23 (bf51be3); ADR-0013; requirements C-16, C-19 | Varta's written confirmation (FU-01, FU-13, sourcing-scout). The design uses the conservative reading meanwhile |
+| R3-F02 discharge temperature below 3.5 V, in standby and in recovery | Major | Fixed, with a residual | power-architecture §4, §4a, §7; power-budget §3, §8; firmware architecture §12.1 to §12.8; ADR-0013; X-06, X-42, X-43, X-48, X-50; requirements C-17 | Bench evidence at EVT (FU-06). The case where the MCU cannot run is X-06's residual; REQ-609 is O-12 |
+| R3-F03 5 V on the header with the device off | Major | Fixed in the design; Matthew decides | part-selection §8.3 to §8.6; block diagram; t1-buses §5 to §7; BOM line 45; ADR-0006, ADR-0007; requirements C-18 and §10.2 O-9a, O-9b; X-04, X-46 | O-9a and O-9b (Matthew); board area (FU-04) |
+| R3-F04 REQ-321 fails its analysis | Major | Fixed | power-architecture §4b; power-budget §2, §7, §9 and the script's §10 and §14; firmware architecture §7.4; REQ-321 reworded (requirements C-15); ADR-0013, ADR-0014; §3.3; X-01, X-45 | rf-plan §10.1's IR cells (FU-03); efficiency curves (FU-01, FU-13); the budget's U585 re-base (R3-F10) |
+| R3-F05 no lawful, funded measurement route before the freeze | Major | Fixed in the plan; Matthew decides | WP-014 §13 (interim ruling A, VN-1 to VN-8) and rf-plan §12.4, §12.6 and §14 (9c82f85); plan.md §3a and PR-002 Parts D and E (c77c721); ADR-0015, ADR-0004; X-12, X-18; requirements §10.2 O-14 | O-14 and Parts D and E (Matthew); A0 and ruling B (FU-08); the reader's FCC ID and IC number (FU-08) |
+| R3-F06 V1b incomplete and uncommitted | Major | Fixed | WP-014 §12, second entry (committed 9c82f85); §12.1 | Matthew accepts the residuals (§9 item 9); plan.md's G2 table still says "Not met" at c77c721 (FU-07); a re-run on each RF purchase day |
+| R3-F07 EN_ILIM and OTG | Minor | Fixed in the design | power-architecture §1 item 1, §2, §4a (I1 to I5); firmware architecture §12.2 (I-1 to I-8); ADR-0013; X-41 | Value alignment (FU-05); the OTG tie and pull-downs in the schematic (FU-02) |
+| R3-F08 I/O count, package variant, pin budget | Minor | Fixed | part-selection §2.2, §2.6; t1-buses §4, §7; BOM line 1; ADR-0003 | DS13086 Table 2 re-read by electrical-lead's side (FU-13) |
+| R3-F09 BOM against the design | Minor | Fixed; coverage open | `bom/t1-should-cost.csv` and `.md` (52 lines, additions costed); §3.2 | 80% verified (WP-025; §9 item 2); the range (O-13) |
+| R3-F10 STM32WB55 still described | Minor | Partly fixed | PR-002 line A1 is the B-U585I-IOT02A (c77c721); the §3.3 re-base stands in for the budget | Budget and power-tree diagram re-run on the U585 (FU-01) |
+| R3-F11 TPU outside REQ-352 | Minor | Fixed | REQ-352 (requirements C-20) | TPU confirmed at the EVT print coupon (FU-10) |
+| R3-F12 iButton interface | Minor | Fixed electrically; geometry open | part-selection §8.5; block diagram; t1-buses; BOM lines 8 and 46; §3.2, §3.7 | Contact geometry before EVT enclosure prints (FU-10) |
+| R3-F13 no shielded-enclosure state | Minor | Fixed in the design, dormant | firmware architecture §7.3; rf-plan §12.5; ADR-0014; Table 8.4a A14 (requirements C-21); X-44 | Mechanism at schematic time (FU-02, FU-03); security review (FU-09); ruling B (FU-08) |
+| R3-F14 Monocypher register row | Minor | Fixed | Licence register row L-11 (commit 5002d8e); ADR-0018 | — |
+| R3-F15 STATUS, O-2, D-09 | Minor | Assigned | — | Lead session (STATUS.md); Matthew's O-2 answer and D-09 confirmation at G2 sign-off |
+| R3-F16 entry criteria | Minor | Partly fixed | Matrix from 1.0.2 and the risk review (5002d8e); V1b (R3-F06); §12.1 | BOM 80% and WP-014 part 2 as conditions (§9 item 2) |
+| R3-F17 ADR form | Note | Fixed in the ADRs touched | A "Reversible" line in ADR-0003, 0004, 0005, 0006, 0007, 0009, 0010, 0012, 0013, 0014, 0015 and 0018 | The field in `docs/templates/adr.md` (outside this package's files: lead session); ADR-0008, 0011, 0016 and 0017 when next touched; the ST25R3916B datasheet (FU-13) |
+| R3-F18 C-01, C-02 to Matthew | Note | Listed for Matthew | §9 item 8 | Matthew |
+| R3-F19 VBUS clamp candidate | Note | Recorded | X-19; BOM line 50 | Evaluation (FU-01) |
+| R3-F20 EM4095 evidence | Note | Recorded | ADR-0015; §3.2; §10 (R-29) | Part number on BOM line 13 (FU-02); R-29 re-rated (FU-07) |
+| R3-F21 ASSUMPTION marks closable | Note | Applied to the ADRs | ADR-0003, 0005, 0009, 0010 | ASSUMPTION registers of firmware-engineer, ui-engineer and electrical-lead; TrustZone-on bootloader behaviour (FU-05, FU-13) |
+| R3-F22 luminance through the lens | Note | Assigned | ADR-0005 | Measurement at EVT (FU-06) |
+| R3-F23 O-7, O-8 before schematics | Note | Listed for Matthew | §9 item 15 | Matthew, before the first schematic commit; REQ-404 on the EVT purchase request checklist (FU-07) |
+| R3-F24 ADR-0012 and fallback 2 | Note | Fixed | ADR-0012; X-12 | — |
 
 ## 13. Sources and throwaway checks
 
-- Repository documents as listed in §12.2, read 2026-12-02 at commit 3dc28e6.
-- External facts appear only as quoted by those documents, with their URLs and sections; none was re-opened for this document. See each document's own source list.
-- Architect's throwaway scripts, kept outside the repository and not committed: a requirements counter (IDs, priorities, [A] tags, O-2 list, verb rule), a cross-reference and path checker, and a power cross-check that repeats `tools/power_budget.py`'s P2 and corner formulas with the backlight at 256 mW (Orient datasheet figure in ui-architecture.md §2) and the STM32U585's 19.5 uA/MHz run current at 160 MHz (ST page figure in firmware architecture §2), without the Bluetooth lines.
+- Repository documents as listed in §12.2, read 2026-12-02 at commit bf51be3; program-manager's `docs/plan.md`, `docs/budget.md`, `docs/risks.md` and PR-002 re-read at commit c77c721.
+- External facts appear only as quoted by those documents and by REV-003, with their URLs and sections; none was re-opened for this document.
+- Architect's throwaway scripts, kept outside the repository and not committed:
+  - a requirements counter (IDs, priorities, [A] tags, Table 8.4a rows);
+  - a cross-reference and figure checker (every ID resolves; quoted figures appear in their sources; withdrawn figures appear only in revision notes);
+  - a BOM sum;
+  - a re-base of `tools/power_budget.py`. It loads the script's inputs and repeats its P1, P2 and corner formulas with the STM32U585 (19.5 uA/MHz at 160 MHz, firmware architecture §2; Stop 2 9.05 uA, part-selection §2.2) and the Orient backlight at 256 mW (ui-architecture §2), without the Bluetooth lines. It also computes the rule (d) bound: 3V3_MAIN at 600 mA and 5V0 at 300 mA plus the backlight, at the budget's efficiencies and at 80%.

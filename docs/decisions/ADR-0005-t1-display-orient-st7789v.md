@@ -3,6 +3,7 @@
 - Status: Proposed, for the architecture gate
 - Date: 2026-12-02
 - Decider: Matthew at the architecture gate (G2), on chief-architect's recommendation. Prepared by electrical-lead as ADR-T1-03 (WP-019); timing checked by ui-engineer (WP-027)
+- Reversible: until EVT schematic freeze (the FPC, outline and SPI wiring follow the panel); a different panel after EVT needs a respin and enclosure changes
 
 ## Context
 
@@ -24,11 +25,16 @@ Design the schematic around the Orient panel on SPI1 (4-wire, write only, CS, D/
 ## Consequences
 
 - Full-screen redraw takes about 82 ms at 15 MHz (12 fps), so only the 120 x 120 companion region animates at 20 fps (requirements 1.0.2 REQ-250 reading; ui-architecture.md §6).
-- Backlight at rated current is about 256 mW, not the 150 mW in WP-005's budget; the budget is re-run (architecture.md decision X-09). P2 still exceeds 8 h by the architect's cross-check.
+- Backlight at rated current is about 256 mW, not the 150 mW in WP-005's budget, which still has to be re-run (architecture.md decisions X-09 and X-34, REV-003 R3-F10). The architect's re-base on the corrected 1,000 mAh cell gives P2 9.2 h worst case against 8 h, but 7.4 h with the backlight at 100%, so the backlight's real current and the default brightness are measured in Proto-A and EVT (ADR-0013).
 - R-03 is reduced, not removed: one distributor under 20 in stock. Buy EVT panels with the first order; keep the DLC search open (sourcing-scout).
 - Mechanical: outline 35.8 x 52.1 mm and the 45-pin FPC position are in `docs/mechanical/t1-board-outline.md`.
-- Whether the Orient module's serial timing equals the controller's (66 ns) is an ASSUMPTION until Orient confirms (ui-architecture R-UI-2).
+- The controller's 66 ns serial write cycle was confirmed by design-review-board (ST7789V datasheet v1.3, §7.4.3 Table 6 p.44; REV-003 R3-F21). Whether the Orient module's timing equals the controller's is still an ASSUMPTION until Orient confirms (ui-architecture R-UI-2).
+- The 430 cd/m2 minimum is the bare panel's; behind the 1.0 mm acrylic lens and its mask the surface luminance may fall below REQ-251's 400 cd/m2 (Should). It is measured through the lens at EVT (REV-003 R3-F22; test-engineer).
 
 ## Sources
 
 `docs/hardware/part-selection-t1.md` §6 and §10 (ADR-T1-03), citing the Orient datasheet Rev V1.0 (mirror https://cdn.eicom.ru/media/PDF/8048942.pdf, Sections 1.2, 6.2, 6.3) and the Digi-Key.ca listing, opened 2026-12-02; `docs/ui/ui-architecture.md` §2 and §6, citing the ST7789V datasheet v1.3 (https://dl.espressif.com/dl/schematics/LCD_ST7789.pdf, Section 7.4.3 Table 6 p44). Not re-opened for this ADR.
+
+## Revisions
+
+- 2026-12-02, revision 2 (WP-018 r2; REV-003 R3-F17, F21, F22): reversibility stated; P2 figure replaced (the first version's "exceeds 8 h" rested on the withdrawn 1,320 mAh cell); 66 ns confirmed for the controller; luminance through the lens added.

@@ -3,6 +3,7 @@
 - Status: Proposed, for the architecture gate
 - Date: 2026-12-02
 - Decider: Matthew at the architecture gate (G2), on chief-architect's recommendation (WP-018)
+- Reversible: no. It fixes what every later tier inherits
 
 ## Context
 
@@ -12,7 +13,7 @@ AA-1 assumed two domains: an always-on MCU domain on every tier, plus a Linux do
 
 | Option | Pros | Cons | Cost and risk |
 |---|---|---|---|
-| **A. One always-on MCU domain owns UI, power control, every tool radio and emitter, the confirm button and every limit; T2 and T3 add a Linux domain that reaches the tools only through the MCU (chosen)** | One enforcement point for every tier; T1 is the MCU domain alone, with no Linux power or high-speed design; matches the Flipper One's MCU-plus-Linux split | The MCU is busy (97 of 114 pins, three SPI and four I2C controllers used) | Low |
+| **A. One always-on MCU domain owns UI, power control, every tool radio and emitter, the confirm button and every limit; T2 and T3 add a Linux domain that reaches the tools only through the MCU (chosen)** | One enforcement point for every tier; T1 is the MCU domain alone, with no Linux power or high-speed design; matches the Flipper One's MCU-plus-Linux split | The MCU is busy (104 of 113 pins after REV-003, three SPI and four I2C controllers used) | Low |
 | B. MCU plus a separate radio co-processor for the tool radios | Offloads real-time radio work | The enforcement boundary splits across two processors; more firmware and pins | More parts and trust surface |
 | C. Tools driven by the Linux processor | One processor on T2 and T3 | Fails REQ-004 and REQ-419(a); no T1 | Rejected |
 | EVT scope 1. Every block on the first T1 board, isolated by design and brought up one at a time (chosen) | One board run; Proto-A proves each block first | Several new custom blocks on one board (R-19) | Accepted exception, below |
@@ -26,10 +27,15 @@ AA-1 assumed two domains: an always-on MCU domain on every tier, plus a Linux do
 
 ## Consequences
 
-- The T1 board area is the largest layout risk (about 4,600 to 6,200 mm2 needed against about 5,400 mm2 available, mechanical-engineer's rough check): a placement feasibility study runs before schematic freeze, with the fallback order in `docs/architecture.md` (decision X-12).
+- The T1 board area is the largest layout risk (about 4,600 to 6,200 mm2 needed against about 5,400 mm2 available, mechanical-engineer's rough check): a placement feasibility study runs before schematic freeze, with the fallback order and the measurement rule in `docs/architecture.md` (decision X-12). The REV-003 fixes add to the pressure: Zone A at 15 mm instead of 12.5 mm (about 88 mm2, ADR-0015), the header and slot isolation switches (about 60 mm2 [A], ADR-0006) and, if the area allows, unpopulated footprints for a discharge cut-off comparator (ADR-0013).
+- If the placement study lands on fallback 2 (a second board stacked in the spare thickness, with a board-to-board connector) or fallback 3 (a wider body), this ADR is amended and taken back to Matthew: the R-19 conditions above assume one board, and a second board adds another unproven block (REV-003 R3-F24).
 - T2 and T3 reuse the MCU-domain schematic sheets and firmware, not the T1 board itself (ADR-0016).
 - REQ-009 (Could: upgrade a T1 to T2 by adding compute hardware without replacing the main board) is not supported by this architecture; recorded, not pursued.
 
 ## Sources
 
 `docs/hardware/block-diagram.md` §1, §2 and §5; `docs/interfaces/t1-buses.md` §7; `docs/firmware/architecture.md` §3, §5 and §12; `docs/mechanical/t1-board-outline.md` §7 item 4; `docs/risks.md` R-19; `docs/PROJECT_BRIEF.md` (Flipper One's MCU-plus-Linux split, from its cited sources).
+
+## Revisions
+
+- 2026-12-02, revision 2 (WP-018 r2; REV-003 R3-F08, F17, F24): pin count corrected (was 97 of 114); board-area pressure from the REV-003 fixes added; amendment rule for fallbacks 2 and 3 added; reversibility stated.

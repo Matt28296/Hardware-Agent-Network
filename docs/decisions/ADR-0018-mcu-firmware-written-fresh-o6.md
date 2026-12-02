@@ -3,6 +3,7 @@
 - Status: Proposed, for the architecture gate. **Matthew decides O-6**; the default until then (no Flipper code copied) is the same as the recommendation.
 - Date: 2026-12-02
 - Decider: Matthew, on chief-architect's recommendation. Inputs from firmware-engineer (`docs/firmware/o6-flipper-reuse-options.md`) and compliance-engineer (`docs/compliance/licence-register.md` §5)
+- Reversible: yes before any Flipper code is copied; after GPL-3.0 code is merged and published, its obligations stay with that code
 
 ## Context
 
@@ -32,9 +33,13 @@ Revisit only if Matthew chooses GPL-3.0 for the whole repository (REQ-414); opti
 ## Consequences
 
 - The repository licence (REQ-414) stays open; it is chosen before Release or before any third-party-derived code is published.
-- Monocypher 4.0.2 (BSD-2-Clause OR CC0-1.0) is the only third-party code in the tree; compliance-engineer adds it to the licence register.
+- Monocypher 4.0.2 (BSD-2-Clause OR CC0-1.0) is the only third-party code in the tree; compliance-engineer has added it to the licence register as row L-11 (project elects BSD-2-Clause and keeps the notice; REV-003 R3-F14 closed).
 - Risk R-25 closes if Matthew accepts B.
 
 ## Sources
 
 `docs/firmware/o6-flipper-reuse-options.md` §1 to §5; `docs/compliance/licence-register.md` §5 (GPL-3.0 text read at https://raw.githubusercontent.com/flipperdevices/flipperzero-firmware/dev/LICENSE, 2026-12-02); `docs/firmware/third-party.md` §1 to §5; `firmware/mcu/test-host.sh` (re-run by chief-architect on a scratch copy, 2026-12-02: 4,492 checks pass under sanitizers and optimised).
+
+## Revisions
+
+- 2026-12-02, revision 2 (WP-018 r2; REV-003 R3-F14, F17): licence-register row L-11 recorded; reversibility stated.
