@@ -64,14 +64,15 @@
 
 ## In progress
 
-- REV-003a (design-review-board): delta review of the REV-003 fixes for the G2 gate.
+- REV-003a (WP-042, design-review-board): **FAIL, 0 Blocker, 1 Major, 8 Minor, 7 Notes** (commit 048e657). All six REV-003 Majors are closed. New Major R3a-F01: the two SN74CB3Q3245 isolation switches sit on the always-on rail and draw 1 mA typical, 2 mA maximum each, which no budget counted; P1 standby falls to 11.6 days (6.0 at maximum) against REQ-305's 14. Fifteen of the 16 ADRs can be signed now; ADR-0006 and O-9b wait for REV-003b.
+- Fix round for REV-003b: electrical-lead and power-engineer (R3a-F01, both routes: switches off in standby, or a low-current part; R3a-F09 cell price; R3a-F10; R3a-F15), program-manager (R3a-F05, F06, F08: plan and risks aligned; PR-002 line A1 to the radio-free NUCLEO-U575ZI-Q, CAD 39.56). The architect reworded §9 item 2 (R3a-F02) and restates O-9b, ADR-0006 and X-46 when the engineers report. REV-003b (WP-043) then checks those files only.
 - Live smoke test (`docs/SMOKE_TEST.md`): the full architect → specialist → worker chain still needs a run in Matthew's Claude Code (in this cloud session specialists cannot spawn workers).
 
 ## Waiting on Matthew
 
 The full list with recommendations and defaults is `docs/architecture.md` §9; requirements §10.2 holds O-1 to O-14. Needed for the G2 gate:
-- Sign the architecture, ADR-0003 to ADR-0018 (after REV-003a).
-- Accept two G2 entry criteria as conditions (BOM verified to 80% before the EVT purchase request; WP-014 part 2 before any RF purchase or conducted RF test).
+- Sign the architecture: ADR-0003 to ADR-0018 except ADR-0006 can be signed now (REV-003a); ADR-0006 and O-9b after REV-003b.
+- Accept two G2 entry criteria as conditions (BOM verified to 80% before the EVT purchase request; WP-014 part 2 before PR-002 Part B, FU-03 part 2 and the first conducted RF test, while Parts D and E keep their own gates: REV-003a R3a-F02).
 - Accept readings C-01 (20 fps for a 120 × 120 companion region) and C-02 (a picture within 300 ms from a dark screen).
 - Accept check V1b as complete for G2 with its residuals.
 - Accept the threat model's residual risks RU-1 to RU-10.
@@ -91,9 +92,9 @@ Other open items: O-1, O-3, O-4, O-6 (write firmware fresh: recommended), O-11, 
 
 ## Next
 
-1. WP-014 part 2: TX limits table after V5; V4 and V6 for over-the-air testing; the lawyer brief if Matthew wants one.
-2. WP-015: fold in the second pricing pass, then program-manager rolls the T1 BOM into `docs/budget.md`. power-engineer, rf-engineer and mechanical-engineer answer the BOM's open choices (charger and gauge, Sub-GHz antenna and 125 kHz front end, battery bay versus available cells). T2 and T3 BOMs follow the Linux platform survey (WP-007).
-3. Matthew answers Q1 to Q8 (`docs/requirements.md` §10).
-4. chief-architect fixes F02 to F14 (WP-003 stays the starter tools; the compliance package becomes WP-014), folds in Matthew's answers and the memo (including its REQ-404 rewrite and the new over-the-air requirement), and issues requirements v1.0 as a candidate.
-5. design-review-board runs REV-002, a delta review of the changed sections only; then Matthew baselines v1.0.
+1. REV-003b (WP-043): delta check of the R3a-F01 fix, the R3a-F02 wording and the program updates. Then the G2 sign-off pack goes to Matthew.
+2. Matthew: the G2 decisions (architecture §9 items 1, 2, 8, 9 and 14; O-2; D-09); the ISED letter (O-5); the Proto-A plan and PR-001 and PR-002 Parts A and D by about 2026-12-16.
+3. WP-025 (FU-02): T1 BOM verified to 80% before the EVT purchase request. JLCPCB's instant quotes need a browser session.
+4. WP-036 (FU-08): WP-014 part 2 (TX limits table) and rulings A0 and B. A0 gates PR-002 Part D.
+5. After G2: the Phase 3 (Proto-A) follow-ups WP-029 to WP-041. The board-area study FU-04 (WP-032) is the highest schedule risk (R-27).
 6. Before any public launch or sale: pick a real brand name with professional trademark clearance, and re-run the CIPO, USPTO and EUIPO checks from a browser.
