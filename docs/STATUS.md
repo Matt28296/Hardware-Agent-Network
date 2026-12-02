@@ -19,18 +19,20 @@
 
 - REV-001 (design-review-board), `docs/reviews/REV-001-requirements.md`: **FAIL, not ready to baseline**. 1 Blocker, 12 Major, 16 Minor, 6 Notes; every fix is a document edit or a compliance task, none needs a redesign. Blocker F01: nobody has confirmed whether Matthew may make, own and transmit with a Flipper-type device in Canada (Criminal Code s.333.2; Radiocommunication Act s.4(5) and s.5.01(1), under which the Minister may ban specified devices by order). Both provisions re-checked by the main session on the Justice Laws website. A search found no order under s.5.01(1); that is not proof that none exists.
 
-- WP-014 legal-status memo (compliance-engineer), `docs/compliance/WP-014-legal-status-canada.md`: **F01 not cleared.** On the statutes read, designing, building, owning and using the device on things Matthew owns is lawful, and nothing found bars publishing. No order under Radiocommunication Act s.5.01(1) was found, but the Canada Gazette, ISED and Justice Laws pages could not be opened from the agent's environment (checks V1 to V3). Over-the-air transmission from uncertified radios has no cleared basis yet; conducted tests into a load are allowed now. New risk: the s.4(4) jammer definition could reach a continuous-carrier test mode. Recommends rewriting REQ-404 to bar functions rather than bands, and seven points for a lawyer. The "2026-11-01" amendment date could not be reproduced.
+- WP-014 legal-status memo (compliance-engineer), `docs/compliance/WP-014-legal-status-canada.md`, updated the same day with checks V1 to V3 that the main session opened: **F01 cleared with conditions (C1 to C6).** On the statutes read, designing, building, owning and using the device on things Matthew owns is lawful, and nothing found bars publishing. No order under Radiocommunication Act s.5.01(1) was found by four routes (evidence of absence, not proof; residual check V1b on the day any RF purchase is approved). The 2026-11-01 amendment is the repeal of s.12 (ticket offences); s.4, s.5.01 and s.10 are unchanged since 2024-06-20. Buying RF ICs, modules and dev kits moves to "allowed with conditions"; over-the-air transmission from uncertified radios stays on hold (F02, V4 to V6). New risk: the s.4(4) jammer definition could reach a continuous-carrier test mode. Recommends rewriting REQ-404 to bar functions rather than bands, tightening D2, and seven points for a lawyer.
+
+- WP-015 T1 should-cost BOM (electrical-lead), `bom/t1-should-cost.csv` and `.md`: 39 lines, a candidate part and price on every line. CAD 195 per unit for a 5-unit build (inside CAD 100–220, near the top; about 216–230 with shipping and duty) and CAD 461 for a one-off, because minimum PCB, assembly and flex runs fall on one unit. Only 43% of the value is verified from pages opened and 14% has two sources (target 80%). Sourcing risks: STM32WB55 out of stock at Digi-Key until 2027-06 (52-week lead); ST25R3916B out until 2028 (LCSC holds 243 of the non-B part); the display has one source with 18 in stock; no certified 3-wire cell that fits the 46 mm bay was found. No Flipper design files reused (no licence found). Team finding: in this cloud session the specialist could not spawn workers, so the specialist → worker step is still unproven.
 
 - Concept fix pass against requirements draft v0.1: T1 now meets all 21 Musts that a model can show (added a ferrite sheet for the NFC coil, REQ-353; battery ribs and foam pad, REQ-354; bus test points, REQ-551). T2 and T3 outline models gained push-to-talk (REQ-252), mic indicator (REQ-257), mic mute (REQ-453), and on T3 the nano-SIM tray (REQ-110), M.2 service cover (REQ-355), headset jack (REQ-260) and heatsink. T3 touchpad (REQ-261) not modelled, pending Q7. T1 mass estimate about 106 g against 150 g.
 
 ## In progress
 
 - Live smoke test (`docs/SMOKE_TEST.md`): the specialist tier is verified; the full architect → specialist → worker chain still needs a run in Matthew's Claude Code.
-- WP-015 T1 should-cost BOM (electrical-lead): a candidate part number per line, datasheet, prices at qty 1 and 10 from two distributors, stock and lifecycle, and a roll-up against the T1 range of CAD 100–220. Costing and sourcing only, not the Phase 2 part selection. Outputs `bom/t1-should-cost.csv` and `.md`.
+- WP-015 second pricing pass (sourcing-scout): JLCPCB published fees for the board and assembly, LCSC and Mouser prices as second sources, certified cell and display candidates. Report: `bom/sourcing/2026-12-01-t1-second-pass.md`.
 
 ## Waiting on Matthew
 
-- Per WP-014: hold Sub-GHz, NFC and 125 kHz radio purchases and any over-the-air transmission from uncertified radios until checks V1 to V3 close. Matthew decides whether to send ISED the written enquiry (V6) and whether to get a Canadian lawyer's opinion (memo §10).
+- Accept WP-014's "F01 cleared with conditions" for the Phase 1 gate. RF parts can then be bought under conditions C1 to C6, with check V1b logged on the day a purchase is approved; over-the-air transmission from uncertified radios stays on hold. Matthew also decides whether to send ISED the written enquiry (V6) and whether to get a Canadian lawyer's opinion (memo §10).
 - Baseline decisions Q1 to Q7 in `docs/requirements.md` §10. Recommendations: three tiers; T1 core board first, with the Navi on a tethered dev kit; a Proto-A envelope of CAD 2,500 (range 1,400–3,500); Canada only for prototypes; colour display and scripted Navi on T1; chip slot plus tap; T3 parity with 4K video, touchpad and headset jack as Should.
 
 ## Blockers
@@ -39,8 +41,8 @@
 
 ## Next
 
-1. Close WP-014 checks V1 to V3: search the Canada Gazette for any order under Radiocommunication Act s.5.01, compare the Act's current text with the 2024-06-20 version, and read ISED's consultation follow-up. The agent's environment could not open these sites.
-2. WP-015 lands: review it, then program-manager rolls it into `docs/budget.md` and the cost workbook. T2 and T3 BOMs follow the Linux platform survey (WP-007).
+1. WP-014 part 2: TX limits table after V5; V4 and V6 for over-the-air testing; the lawyer brief if Matthew wants one.
+2. WP-015: fold in the second pricing pass, then program-manager rolls the T1 BOM into `docs/budget.md`. power-engineer, rf-engineer and mechanical-engineer answer the BOM's open choices (charger and gauge, Sub-GHz antenna and 125 kHz front end, battery bay versus available cells). T2 and T3 BOMs follow the Linux platform survey (WP-007).
 3. Matthew answers Q1 to Q7 (`docs/requirements.md` §10).
 4. chief-architect fixes F02 to F14 (WP-003 stays the starter tools; the compliance package becomes WP-014), folds in Matthew's answers and the memo (including its REQ-404 rewrite and the new over-the-air requirement), and issues requirements v1.0 as a candidate.
 5. design-review-board runs REV-002, a delta review of the changed sections only; then Matthew baselines v1.0.

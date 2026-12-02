@@ -1,14 +1,32 @@
 # WP-014 (part 1): legal status in Canada of a Flipper-type handheld (REV-001 F01 and F02)
 
 - Work package: WP-014 part 1. Owner: compliance-engineer. Requested by: chief-architect, for Matthew.
-- Date read: 2026-12-01. Every finding carries this date because the rules change. Re-check before relying on it.
+- Date read: 2026-12-01. Updated the same day to fold in checks V1 to V3, which the main session opened (section 1, E1 to E8). Every finding carries this date because the rules change. Re-check before relying on it.
 - Scope: Canada only (AS-02, Q4 option a). The US (FCC) is not covered.
 - Status: **research memo. This is not legal advice.** The compliance-engineer is not a lawyer. Section 10 lists the points where Matthew should get a Canadian lawyer's opinion.
-- Result: **F01 is not yet cleared.** The statute text is read and the picture is favourable, but three primary sources could not be opened from this environment (section 1). Those three gaps decide whether the "hold" rows below can be released. Section 6 gives the exact checks.
+- Result: **F01 can now be marked cleared with conditions** (section 0, C1 to C6): V2 closed (the 2026-11-01 change is the repeal of s.12, ticket offences); V3 closed as far as sources allow (latest government status, April 2026: still examining options); V1 substantially closed (no order found by four routes), with residual check V1b (Gazette's own index and ISED site for orders after 2026-09-21). F02 is unchanged. V4 to V6 remain open.
 
 ## 0. Answer
 
-Based on the statutes read, nothing in the Radiocommunication Act, its Regulations or Criminal Code s.333.2 makes it unlawful for Matthew to design a Flipper-type device, own one, and use it on things he owns or is authorised to test, and no provision found bars publishing a design. Three things limit this. (1) Radiocommunication Act s.4(5) bans making, importing, selling or possessing any apparatus, device or component that the Minister has specified by order under s.5.01(1); **no such order was found, but the Canada Gazette Part II and ISED's site could not be searched, so absence is unproven**, and s.5.01 limits any order to devices likely used to intercept radiocommunications. (2) Over-the-air transmission from **uncertified** radios has no cleared legal basis yet (s.4(1)); until it does, transmit only into a load (conducted). (3) Criminal Code s.333.2 needs a theft purpose (possession) or knowledge of theft use (making, distributing, "making available"), so lawful research does not commit it, but it is the main reason for the design rules in section 4 and for a lawyer's review before publishing radio transmit code. Selling or handing units to anyone else is **not allowed** until certification and legal advice. The "last amended 2026-11-01" date from REV-001 could **not** be reproduced (section 3).
+**Update 2026-12-01: checks V1 to V3 folded in. F01 can be marked cleared with conditions.** This is a project-gate recommendation, not a legal opinion.
+
+Based on the statutes read, nothing in the Radiocommunication Act, its Regulations or Criminal Code s.333.2 makes it unlawful for Matthew to design a Flipper-type device, own one, and use it on things he owns or is authorised to test, and no provision found bars publishing a design. Three things limit this.
+
+1. **Radiocommunication Act s.4(5)** bans making, importing, selling or possessing any apparatus, device or component that the Minister has specified by order under s.5.01(1). **No such order was found** by four routes (section 2): the statute, ISED's forward regulatory plan (E5), the national action plan page (E6: in April 2026 ISED was still "examining options" and using existing powers) and a Gazette-targeted search (E7). This is evidence of absence, not proof: the Gazette's own index was not searched, nothing after 2026-09-21 was checked, and an order may incorporate a device list outside the Gazette (s.5.02). s.5.01 also limits any order to devices likely used to intercept radiocommunications.
+2. Over-the-air transmission from **uncertified** radios has no cleared legal basis yet (s.4(1)); until it does (F02, V4, V6), transmit only into a load (conducted) or use certified modules within their grant.
+3. Criminal Code s.333.2 needs a theft purpose (possession) or knowledge of theft use (making, distributing, "making available"), so lawful research does not commit it. It is the main reason for rules D1 to D7 in section 4 and for a lawyer's review before publishing radio transmit code.
+
+**The "last amended 2026-11-01" date is explained (V2):** it is the repeal of s.12 (ticket offences), not a change to s.4, s.5.01 or s.10, which are unchanged since 2024-06-20 (section 3).
+
+**F01 conditions.**
+- C1. Residual check V1b: search the Gazette's own index and ISED's orders list for any order under s.5.01 dated after 2026-09-21. Log the date and result in this file on the day any RF purchase is approved. If an order appears, F01 re-opens and section 7 row 3 returns to Hold.
+- C2. REQ-404 rewritten per section 9 (hard bars on rolling-code, relay, continuous-carrier transmit in all builds and bands).
+- C3. Rules D1 to D7 adopted by security-engineer and firmware-engineer (D2 tightened, section 9).
+- C4. F02 stays open: no over-the-air transmit from uncertified radios until V4 and V6. Clearing F01 buys parts; it does not enable transmitting.
+- C5. A Canadian lawyer reviews before publishing RF firmware or schematics, giving a unit to anyone, or selling (section 10).
+- C6. Re-run V1b at each phase gate.
+
+**Selling or handing units to anyone else is not allowed** until certification and legal advice.
 
 ## 1. Sources and what could not be opened
 
@@ -20,14 +38,22 @@ Based on the statutes read, nothing in the Radiocommunication Act, its Regulatio
 | C69 | S.C. 2024, c. 17 (Bill C-69), Divisions 35 and 36, ss. 368 to 382, 379, 384 | same repository, `annual-statutes-lois-annuelles/en/2024/2024-c17_E.xml` | 2026-12-01 |
 | REV-001 | `docs/reviews/REV-001-requirements.md`, F01, F02, D2b | project file. It quotes the Justice Laws section pages, the Justice Division 36 explainer and ISED's certification Q&A (Q57, Q6, Q13). **I did not re-open those pages.** Statements resting only on REV-001 are marked "per REV-001". | 2026-12-01 |
 | WEB | Web-search result titles and URLs (five queries) | pointers only; no page text was returned | 2026-12-01 |
+| E1 | Radiocommunication Act, Justice Laws main page https://laws-lois.justice.gc.ca/eng/acts/R-2/ | opened by the main session, 2026-12-01. "Act current to 2026-11-12", last amended 2026-11-01. Amendments table: 1992, c. 47, s. 84 (Sch., s. 14) dated 2026-11-01; 2024, c. 17 dated 2024-06-20 | 2026-12-01 |
+| E2 | Point-in-time index https://laws-lois.justice.gc.ca/eng/acts/R-2/PITIndex.html | opened by the main session, 2026-12-01. Versions 2026-11-01 to 2026-11-12 and 2024-06-20 to 2026-10-31 | 2026-12-01 |
+| E3 | Full text https://laws.justice.gc.ca/eng/acts/r-2/fulltext.html | opened by the main session, 2026-12-01. s.12 reads "[Repealed, 1992, c. 47, s. 84 (Sch., s. 14)]". History: s.4 last amended 2024, c. 17, s. 380; s.5.01 2024, c. 17, s. 381; s.10 2014, c. 39, s. 180 | 2026-12-01 |
+| E4 | Justice Laws "amendments not in force" page (as of 2026-06-14) and the Act PDF table of provisions | **search-result snippets only, not opened.** Lists 1992, c. 47, s. 84 (Sch., s. 14), "Section 12 is repealed"; s.12 titled "Ticket offences". Corroborated by my own XML copy (section 3) | 2026-12-01 |
+| E5 | ISED forward regulatory plan, spectrum and telecommunications sector https://ised-isde.canada.ca/site/acts-regulations/en/forward-regulatory-plan/spectrum-and-telecommunications-sector (modified 2026-03-31) | opened by the main session, 2026-12-01 | 2026-12-01 |
+| E6 | National action plan on combatting auto theft https://www.publicsafety.gc.ca/cnt/cntrng-crm/autothft-cntrvhcls/ctn-pln-en.aspx (modified 2026-09-21) | opened by the main session, 2026-12-01 | 2026-12-01 |
+| E7 | Site-restricted web search (gazette.gc.ca, ised-isde.canada.ca, canada.ca), Radiocommunication Act orders 2026 | search-engine check by the main session, 2026-12-01; not the Gazette's own index | 2026-12-01 |
+| E8 | ISED "Consultation Relating to the Use of Radiocommunication Devices in Auto Theft" https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/learn-more/key-documents/consultations/consultation-relating-use-radiocommunication-devices-auto-theft | **search snippet only, not opened** | 2026-12-01 |
 
-**Not opened, and why it matters.** The proxy blocks `laws-lois.justice.gc.ca`, `canadagazette.gc.ca`, `ised-isde.canada.ca` and `canada.ca` (curl returned 403 or no connection), and the WebFetch permission request went unanswered. So these were **not** read, and everything that depends on them is marked ASSUMPTION or UNCONFIRMED:
+**Not opened by anyone, as of 2026-12-01.** The proxy blocks me from `laws-lois.justice.gc.ca`, `canadagazette.gc.ca`, `ised-isde.canada.ca` and `canada.ca` (403 or no connection), so I did not re-fetch. Items E1 to E8 below were opened by the main session through WebFetch on 2026-12-01 and reported to me; I cite them as "opened by the main session, 2026-12-01" and have not seen the pages myself. Still unread by anyone:
 
-1. Canada Gazette Parts I and II (any order under s.5.01).
-2. Every ISED page: the 2024 consultation, ISED statements on Flipper-type devices, RSP-100, RSS-Gen, RSS-210, the Licence-exempt Radio Apparatus Standards List, the Certification and Engineering Bureau Q&A.
-3. The Justice Laws "previous versions" comparison for 2026-11-01.
+1. The Canada Gazette's own Part I and Part II index (V1b).
+2. The ISED consultation page itself and any "what we heard" report; RSP-100, RSS-Gen, RSS-210, the Licence-exempt Radio Apparatus Standards List; the Certification and Engineering Bureau Q&A (V4, V5).
+3. Any ISED page written after 2026-09-21 on this subject.
 
-The consolidated XML is a convenience copy; the official text is the Statutes of Canada and the Justice Laws Website. A lawyer should work from the official version.
+The consolidated XML is a convenience copy and lags the official site (section 3); the official text is the Statutes of Canada and the Justice Laws Website. A lawyer should work from the official version.
 
 ## 2. (a) Radiocommunication Act s.4(5) and s.5.01, and any order
 
@@ -45,26 +71,33 @@ The consolidated XML is a convenience copy; the official text is the Statutes of
 - Without an order, s.4(5) has no content. With one, it reaches `manufacture, import, distribute, lease, offer for sale, sell or possess`, and covers components and classes of devices.
 - Penalty for contravening s.4(5): an administrative monetary penalty up to $25,000 for an individual ($50,000 for a subsequent contravention) under s.15.1 (as amended by C69 s.382). Separately, s.10(1)(a) makes contravening s.4 a summary-conviction offence (individual: fine up to $5,000, up to one year, or both). Which route applies is a point for the lawyer.
 
-**Has the Minister made an order? UNCONFIRMED. None found.**
+**Has the Minister made an order? None found as of 2026-12-01 (V1 substantially closed). Absence is not proven; residual check V1b is open.**
 
 | Check | Result (2026-12-01) | Weight |
 |---|---|---|
-| All `eng/regulations/*.xml` in Justice Canada's consolidation searched for "subsection 5.01", "subsection 4(5)" and titles with radio, jammer, spectrum | No instrument under s.5.01. Only instruments found under the Act are the jammer exemption orders under s.4(4) (SOR/2019-269, SOR/2024-7, SOR/2024-94, SOR/2025-63) and older s.4(1)/9(1)(b) security exemption orders (SOR/2002-223 to SOR/2015-36) | Weak: ministerial orders may not be in this consolidation |
-| Web search (2026-12-01) "order under subsection 5.01(1)", "Flipper ... ministerial order specified devices", "2026-11-01" | No result naming an order. Results were the Act, the jammer exemption orders, an ISED page "Jammers are Prohibited in Canada: That's the Law", and the ISED consultation page (below) | Weak: titles only, pages not opened |
-| Canada Gazette Part II | **Not searched** | Gap |
-| ISED spectrum site | **Not searched** | Gap |
+| Justice Canada consolidation: all `eng/regulations/*.xml` searched for "subsection 5.01", "subsection 4(4)", "subsection 4(5)" and titles with radio, jammer, spectrum (my own, first pass) | No instrument under s.5.01. Only instruments found under the Act are the jammer exemption orders (SOR/2019-269, SOR/2024-7, SOR/2024-94, SOR/2025-63; these exempt from s.4(4) and are made under s.14(1), which I misdescribed in the first pass as under s.4(4)) and older s.4(1)/9(1)(b) security exemption orders (SOR/2002-223 to SOR/2015-36) | Weak: the mirror lags the official site (section 3) and ministerial orders may not be in it |
+| ISED forward regulatory plan, spectrum and telecommunications sector, modified 2026-03-31 (E5, opened by the main session 2026-12-01) | Three planned initiatives: amendments to the Radiocommunication Regulations (clarity and accuracy), a jammer exemption order for certain law enforcement agencies, and a jammer exemption order for suppliers (both under s.14(1)). None concerns s.5.01, s.4(5), auto-theft devices or Flipper-type devices | Moderate: a plan of intended instruments; it does not prove none was made outside the plan |
+| National action plan on combatting auto theft, ISED commitment, modified 2026-09-21 (E6, opened by the main session 2026-12-01) | Amendments to the Act completed June 2024. April 2026: ISED "continues to examine options to introduce new measures" and uses existing powers meanwhile. No order described as made or in force; s.5.01 and s.4(5) never mentioned | **Strongest item.** It is the department that would make the order, describing its own status as of April 2026 on a page last modified 2026-09-21, about ten weeks before this memo. Still an inference from silence |
+| Site-restricted web search of gazette.gc.ca, ised-isde.canada.ca and canada.ca for Radiocommunication Act orders in 2026 (E7, main session 2026-12-01) | Returned the Part I pre-publication of the Jammer Exemption Order (Certain Law Enforcement Agencies), 2026-10-10, and a Part I notice SMSE-012-26 (2026-11-07). No order under s.5.01 | Weak to moderate: search-engine check, not the Gazette's own index. The jammer item shows the search does surface 2026 Gazette orders |
+| Web search, first pass (me) | No result naming an order | Weak: titles only |
+| Canada Gazette Part II index, searched directly | **Not done** | Residual gap (V1b) |
+| ISED spectrum site orders list, read directly | **Not done** | Residual gap (V1b) |
+
+**Judgment.** Four routes agree that no order was made by April 2026 (ISED's own status) and none shows on pages modified up to 2026-09-21 or in the Gazette search (E7): the statute (no content without an order), the department's own plan, the forward plan, and the Gazette search. The gap is the ten weeks after 2026-09-21 and the lack of a direct index check. This is enough to clear F01 with the conditions in section 0; it is not enough to treat the position as permanent. s.5.02 incorporation (above) is why the Gazette check alone could never be conclusive and why the ISED site and V6 matter.
 
 **If an order is found,** record: its title and registration number, the specified apparatus or class (by name, frequency or function), the "purpose" it names, its exemption terms and conditions, any incorporated list (5.02), and its date in force. Then re-run section 5 against it and send it to the lawyer.
 
 ## 3. (b) What changed on 2026-11-01
 
-**Not reproduced. UNCONFIRMED.** REV-001 F01 reports the Justice Laws section 4 page as "current to 2026-11-12, last amended 2026-11-01". Evidence against a change to the Act's text:
+**Resolved 2026-12-01 (check V2).** REV-001 F01 reports the Justice Laws page as "current to 2026-11-12, last amended 2026-11-01". The main session opened the Justice Laws pages (E1 to E3) and the change is **not** to s.4, s.5.01 or the penalties.
 
-- RA XML: Act-level `lastAmendedDate` 2024-06-20; s.4, s.5.01 and s.5.02 `lastAmendedDate` 2024-06-20; s.4(5) and s.5.01 wording matches the C69 s.380 and 381 enacted text.
-- `eng/acts/R-2.xml` is unchanged in all 29 repository updates from 2026-02-03 to 2026-11-16 (history fetched to depth 30). The 2026-11-16 update post-dates 2026-11-01.
-- A search-result title for the Justice Laws PDF reads "Current to October 19, 2026 Last amended on June 20, 2024" (WEB; page not opened).
+- The amendments table lists two entries: 1992, c. 47, s. 84 (Sch., s. 14), dated 2026-11-01, and 2024, c. 17, dated 2024-06-20 (E1). Point-in-time versions are 2024-06-20 to 2026-10-31 and 2026-11-01 to 2026-11-12 (E2).
+- Full text: section 12 now reads "[Repealed, 1992, c. 47, s. 84 (Sch., s. 14)]". History notes: s.4 last amended 2024, c. 17, s. 380; s.5.01 by s. 381; s.10 in 2014 (E3).
+- My own copy of the Act (Justice Canada's XML, consolidated 2025-07-24) lists "1992, c. 47, s. 84 (Sch., s. 14)" under "Amendments not in force" with the text "Section 12 is repealed", and s.12 there is headed "Ticket offences". So the 2026-11-01 event is that deferred repeal coming into force. It matches E4 and was checked in a file I opened.
+- Effect on this project: **none identified.** Section 12 let the Governor in Council designate offences for ticketing (ticket summonses). It is not part of s.4(5), s.5.01, s.10 or s.15.1. ASSUMPTION: no effect on how the s.10 offences or the s.15.1 penalties are enforced; lawyer point 1 covers it if it matters.
+- The text of s.4(4), s.4(5), s.5.01 and s.10 that I analysed is the text still in force. The 2024-06-20 version was in force until 2026-10-31 (E2), and the only later amendment is the s.12 repeal (E1).
 
-**Reading (ASSUMPTION):** either the displayed date means something other than a change to this Act's text, or a change took effect between the 2026-11-16 mirror update and the page Matthew's reviewer saw, or it was a transcription slip. Nothing opened shows an amendment to s.4, s.5.01 or the penalties after 2024-06-20. The Criminal Code snapshot does match REV-001 (last amended 2026-07-18). **Check V2 in section 6 closes this.** Until then treat s.4(4), 4(5) and 5.01 as possibly changed.
+**Correction to my first-pass reasoning.** I had found `eng/acts/R-2.xml` unchanged across 29 mirror updates up to 2026-11-16 and read that as no change. The mirror is a lagging copy: its Act-level consolidation date is 2025-07-24 and it still shows s.12 in force. So the mirror cannot show 2026-11-01 changes, and my regulation-search result in section 2 (mirror only) is weaker than I rated it. The official Justice Laws pages (E1 to E3) govern. The "Current to October 19, 2026 / Last amended June 20, 2024" PDF title I saw in search results was an older snapshot, before 2026-11-01.
 
 ## 4. (c) Criminal Code s.333.2
 
@@ -104,7 +137,7 @@ REV-001 F01 omits "repairs" and "exports from Canada" from the list; both are in
 
 ## 5. (d) ISED's position since February 2024
 
-**Only secondary and indirect evidence was available. ISED's current position is UNCONFIRMED.**
+**Update 2026-12-01: the most recent government status found is E6 (April 2026): ISED is still examining options and relies on existing powers. No statement naming Flipper-type devices was found. This is indirect evidence, so treat the position as "no order, no new ban, still under review", not as a guarantee.**
 
 | Date | Item | Source | Status |
 |---|---|---|---|
@@ -112,47 +145,50 @@ REV-001 F01 omits "repairs" and "exports from Canada" from the list; both are in
 | 2024-02-29 | Report that legitimate users could seek exemptions ("licensed, not banned") | The Logic, https://thelogic.co/briefing/flipper-zeros-to-be-licensed-not-banned-says-francois-philippe-champagne/ (REV-001 D2b, confirmed there) | Not re-opened |
 | 2024-03 | Narrowed to illegitimate use | requirements.md §8.9 note | Not re-opened |
 | 2024-06-20 | Parliament enacted a power to specify devices **by order, with an exemption power** (RA s.4(5), 5.01) in place of a statutory ban, and criminalised possession or supply of theft devices (CC s.333.2, in force 2024-07-20) | RA, CC, C69 (opened) | Confirmed. This matches the narrowing: targeted by order and exemption, not a flat ban |
-| 2024 (date not read) | ISED "Consultation Relating to the Use of Radiocommunication Devices in Auto Theft" | https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/node/2103 (WEB title only) | **Not opened.** Its scope, closing date and any "what we heard" report are unknown |
-| 2024 onward | Related pointers returned by search: ISED Question Period Note ISI-2024-QP-00053 "Prevention of auto theft" (https://search.open.canada.ca/qpnotes/record/ic%2CISI-2024-QP-00053); Senate committee follow-up brief SM-C-69 (https://sencanada.ca/Content/Sen/Committee/441/NFFN/briefs/SM-C-69_Follow-up_ISED_b.pdf); ISED forward regulatory plan, spectrum and telecommunications (https://ised-isde.canada.ca/site/acts-regulations/en/forward-regulatory-plan/spectrum-and-telecommunications-sector) | WEB titles only | **Not opened** |
-| after the consultation | Any order, guidance or announcement | none found | **Gap** (section 6, V1 and V3) |
+| 2024 (date not read) | ISED "Consultation Relating to the Use of Radiocommunication Devices in Auto Theft" | https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/learn-more/key-documents/consultations/consultation-relating-use-radiocommunication-devices-auto-theft (E8) | **Page not opened.** A search snippet says it targets code or crypto grabbers, keyless relay attack units, keyless repeaters and programmable non-OEM keys. Closing date and any "what we heard" report unknown. Per E6, comments were accepted until 2024-08-12 |
+| 2024-06 to 2026-09-21 | National action plan on combatting auto theft, ISED commitment (E6, opened by the main session, 2026-12-01, page modified 2026-09-21). Amendments to the Act completed June 2024. Consultation comments accepted until 2024-08-12; November 2024 input under review; May 2025 still examining comments and evaluating approaches; **April 2026: ISED "continues to examine options to introduce new measures"** and meanwhile uses existing powers (seizing uncertified equipment, asking retailers to pull certain devices, penalties for prohibited devices) | https://www.publicsafety.gc.ca/cnt/cntrng-crm/autothft-cntrvhcls/ctn-pln-en.aspx | **Opened (by the main session).** Latest government position found. The page never mentions s.5.01 or s.4(5) and describes no order as made or in force |
+| 2024 onward | Pointers returned by search, not opened: ISED Question Period Note ISI-2024-QP-00053 (https://search.open.canada.ca/qpnotes/record/ic%2CISI-2024-QP-00053); Senate committee follow-up brief SM-C-69 (https://sencanada.ca/Content/Sen/Committee/441/NFFN/briefs/SM-C-69_Follow-up_ISED_b.pdf). The ISED forward regulatory plan was opened by the main session (E5): no s.5.01, s.4(5), auto-theft or Flipper-type item | as listed | Pointers: **not opened**. E5: opened |
+| after the consultation | Any order, guidance or announcement specific to Flipper-type devices | none found (E5, E6, E7) | **Residual gap:** nothing checked after 2026-09-21 (V1b). ISED's stated approach to date is existing powers, not a new order or a product-category ban |
 
-## 6. Open checks that decide F01
+## 6. Open checks that decide F01 and F02
 
-Someone with browser access to Canadian government sites does these (the lead, or Matthew). None needs a lawyer. Record each result in this file.
+Someone with browser access to Canadian government sites does these (the lead, or Matthew). None needs a lawyer. Record each result in this file. V1 to V3 were opened by the main session on 2026-12-01 and are folded in below.
 
-| # | Check | Where | Releases |
+| # | Check | Status 2026-12-01 | Result and what remains |
 |---|---|---|---|
-| V1 | Any order under RA s.5.01(1) or (2): search Canada Gazette Part II and Part I from 2024-06-20 to date for "5.01", "Radiocommunication Act" and "specify"; check ISED spectrum management site for orders and incorporated device lists | https://gazette.gc.ca/ and https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en | RF purchases (hold rows 3 to 5, 9) |
-| V2 | Compare Radiocommunication Act current text with the 2024-06-20 version; identify the 2026-11-01 change | https://laws-lois.justice.gc.ca/eng/acts/R-2/section-4.html and https://laws-lois.justice.gc.ca/eng/acts/r-2/section-4-20240620.html (previous version) | section 3 |
-| V3 | Open the ISED consultation page and any "what we heard" or follow-up; any ISED statement on Flipper-type devices | URL in section 5 | section 5 |
-| V4 | Open RSP-100 and RSS-Gen sections on R&D, experimentation and demonstration exemptions, and the developmental licence process (form, fee, whether it is needed in licence-exempt bands). Open ISED certification Q&A Q57, Q6, Q13 that REV-001 quotes | https://ised-isde.canada.ca/site/certification-engineering-bureau/en/common-questions-and-answers | F02 route 3 |
-| V5 | Open the Licence-exempt Radio Apparatus Standards List (RR s.15) and RSS-210 and RSS-Gen limits for 125 kHz, 13.56 MHz and Sub-GHz | ISED Spectrum Management site | TX limits table (WP-014 part 2) |
-| V6 | Write to ISED (Spectrum Management or the Certification and Engineering Bureau) asking: does the R&D exemption cover a personal prototype; is a developmental licence needed for ISM-band tests; has an order been made under s.5.01 | ISED | F02 route 3, F01 |
+| V1 | Any order under RA s.5.01(1) or (2) | **Substantially closed. Residual check V1b open** | No order found. ISED's forward regulatory plan (E5, modified 2026-03-31) lists three initiatives, none under s.5.01. The national action plan page (E6, modified 2026-09-21) says ISED is still examining options as of April 2026 and uses existing powers; it names no s.5.01 order. A site-restricted web search (E7) returned no order. **Remains (V1b):** search the Gazette's own Part II and Part I index for "5.01", "Radiocommunication Act" and "specify" from 2024-06-20 to date, and read ISED's spectrum site orders list, for anything after 2026-09-21 (E7 was a search-engine check, not the index). Repeat on the day any purchase is approved. https://gazette.gc.ca/ and https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en |
+| V2 | Identify the 2026-11-01 change to the Radiocommunication Act | **Closed** | The change is the coming into force of 1992, c. 47, s. 84 (Sch., s. 14): section 12 (ticket offences) repealed (E1, E3; E4 snippet; and my own Justice Canada XML copy lists exactly this item under "Amendments not in force" with the text "Section 12 is repealed"). Section 4 last amended 2024, c. 17, s. 380; s.5.01 by s. 381; s.10 in 2014 (E3). The amendments table shows no other change since 2024-06-20 (E1). Section 3 |
+| V3 | ISED consultation, "what we heard", and any ISED statement on Flipper-type devices | **Closed as far as sources allow; limits recorded** | The latest government status is E6 (April 2026). ISED consulted on code or crypto grabbers, keyless relay attack units, keyless repeaters and programmable non-OEM keys (E8, search snippet only). No ISED statement naming Flipper-type devices was found, and no "what we heard" report. The consultation page itself was not opened by anyone. Section 5 |
+| V4 | Open RSP-100 and RSS-Gen sections on R&D, experimentation and demonstration exemptions, and the developmental licence process (form, fee, whether it is needed in licence-exempt bands). Open ISED certification Q&A Q57, Q6, Q13 that REV-001 quotes | **Open** | Gates F02 route R3. https://ised-isde.canada.ca/site/certification-engineering-bureau/en/common-questions-and-answers |
+| V5 | Open the Licence-exempt Radio Apparatus Standards List (RR s.15) and RSS-210 and RSS-Gen limits for 125 kHz, 13.56 MHz and Sub-GHz | **Open** | Gates the TX limits table (WP-014 part 2) and rows 9 and 10 |
+| V6 | Write to ISED (Spectrum Management or the Certification and Engineering Bureau) asking: does the R&D exemption cover a personal prototype; is a developmental licence needed for ISM-band tests; has an order been made under s.5.01 | **Open** | Gates F02 route R3. The third question also gives a written answer on V1 |
 
-**Fallback if V1 cannot be done before baseline:** follow REV-001's own fallback. Baseline REQ-404 as an explicit legal hold on all Proto-A RF purchases and transmit features.
+**Fallback.** If V1b finds an order, or cannot be done before the purchase approval, revert to REV-001's own fallback: baseline REQ-404 as an explicit legal hold on all RF purchases and transmit features.
 
 ## 7. Activity table (Canada, personal prototype, lawful use on things Matthew owns or is authorised to test)
 
 Status values: allowed, allowed with conditions, hold, not allowed. "Hold" means do not do it until the named check is closed. ASSUMPTION marks where the basis rests on an unopened ISED document.
 
+**Changes in the 2026-12-01 update:** row 3 moves from Hold to Allowed with conditions. Row 9 stays on Hold but its gate changes from V1 to row 7 and V5. Rows 2, 4, 5 and 16 keep their status; their basis now says "no order found". Rows 7, 10, 16, 17 and 18 are unchanged in status.
+
 | # | Activity | Status | Basis and conditions |
 |---|---|---|---|
 | 1 | Buy non-radio parts: IR LEDs and receivers, iButton contact, MCU, display, battery, GPIO | **Allowed** | IR is outside "radiocommunication", which is limited to waves "lower than 3 000 GHz" (RA s.2). iButton is contact-only. Battery rules are separate (power-engineer) |
-| 2 | Buy receive-only RF parts (an RTL-SDR-type receiver) | **Allowed with conditions** | s.4(5) could reach "component[s]" if specified (V1). Possession of radio apparatus needs authorisation unless exempt (RA s.4(1), RR s.15). ASSUMPTION: receive-only devices meet ISED's receiver rules (RSS-Gen, V5) |
-| 3 | Buy Sub-GHz, NFC 13.56 MHz or 125 kHz transceiver ICs, modules or dev kits | **Hold** until V1 | s.4(5) covers "import ... possess" and components; no order found; V1 and V3 open. Expected outcome: allowed with conditions. Prefer parts with ISED or FCC certification |
+| 2 | Buy receive-only RF parts (an RTL-SDR-type receiver) | **Allowed with conditions** | s.4(5) could reach "component[s]" if specified (no order found, section 2). Possession of radio apparatus needs authorisation unless exempt (RA s.4(1), RR s.15). ASSUMPTION: receive-only devices meet ISED's receiver rules (RSS-Gen, V5) |
+| 3 | Buy Sub-GHz, NFC 13.56 MHz or 125 kHz transceiver ICs, modules or dev kits | **Allowed with conditions** (was Hold until V1) | s.4(5) covers "import ... possess" and components, but without an order it has no content; none found (section 2). Conditions: (1) check V1b logged on the day of the purchase approval; (2) prefer ISED or FCC certified modules and parts stocked in Canada, which limits the "import" question (lawyer point 2); (3) Matthew approves each purchase; (4) buying does **not** release over-the-air use (rows 7, 9, 10). If an order appears, this row returns to Hold
 | 4 | Build, assemble and own the prototype | **Allowed with conditions** | No provision found that bars it; RA s.4(2) and (3) restrict "manufacture" of apparatus needing certification or meeting standards, and whether a one-off personal build counts is a lawyer point. Conditions: no OTA transmission from uncertified radios (row 7), rules D1 to D7, RF purchases per row 3 |
-| 5 | Possess the finished prototype | **Allowed with conditions** | RA s.4(1) (licence or exemption), s.4(4) jammer definition (section 4), s.4(5) (V1), CC s.333.2(1) (purpose) |
+| 5 | Possess the finished prototype | **Allowed with conditions** | RA s.4(1) (licence or exemption), s.4(4) jammer definition (section 4), s.4(5) (no order found, re-check V1b), CC s.333.2(1) (purpose) |
 | 6 | Transmit conducted: radio output wired into a load or attenuator in a shielded enclosure | **Allowed with conditions** | "Radiocommunication" means propagation "in space without artificial guide" (RA s.2). A wired path into a load is not that on the text. ASSUMPTION: leakage is negligible. Measure it. Minimum power, time-limited |
 | 7 | Transmit over the air from an **uncertified** radio on any band | **Hold** | RA s.4(1) bars operating radio apparatus without authorisation unless exempt. No legal basis recorded yet (route in section 8). Until then, row 6 only |
 | 8 | Transmit over the air from a **certified module** inside its grant (Wi-Fi, Bluetooth, cellular) | **Allowed with conditions** | RA s.4(2), RR s.21 (TAC for Category I). ASSUMPTION on grant terms (RSS-Gen modular rules, V5). Must not change RF settings or identifiers (REQ-406) |
-| 9 | Sub-GHz over-the-air TX (315, 433, 868, 915 MHz bands per REQ-050) | **Hold** | Rows 3 and 7. 868 MHz is a European band; ASSUMPTION it is not licence-exempt in Canada (V5), so RX-only for the Canada region until shown otherwise |
+| 9 | Sub-GHz over-the-air TX (315, 433, 868, 915 MHz bands per REQ-050) | **Hold** (reason changed: was V1, now row 7 and V5) | V1 no longer gates this row. It stays on hold because the radios are uncertified (row 7, F02: V4, V6) unless a certified module is used within its grant (row 8), and because 868 MHz is a European band; ASSUMPTION it is not licence-exempt in Canada (V5), so RX-only for the Canada region until shown otherwise |
 | 10 | NFC 13.56 MHz and 125 kHz: reading, writing, emulating own tags | **Hold** for uncertified hardware; **allowed with conditions** for certified reader modules within grant | A reader emits an RF field, so it is **not** receive-only. Own or authorised tags only. No payment-card cloning, emulation or relay (charter; CC s.342.01) |
 | 11 | Transmit any rolling-code, hopping-code, encrypted or vehicle-key protocol | **Not allowed** | Charter bar and REQ-402; CC s.333.2; s.4(5) risk. Rule D1 |
 | 12 | Jam, send continuous or swept carriers over the air, or flood | **Not allowed** | RA s.4(4); s.9(1)(b) (interfering with radiocommunication "without lawful excuse"); charter |
 | 13 | IR transmit and iButton emulate on equipment owned or authorised | **Allowed** | Not radiocommunication (RA s.2). CC s.342.1 and 430 apply only to misuse |
 | 14 | Receive and record signals (any band), decode, save | **Allowed with conditions** | RA s.9(2): no one may "intercept and make use of, or intercept and divulge, any radiocommunication" unless permitted by the originator or intended recipient; s.9(3) excludes broadcasting; RR s.54 lists prescribed exceptions. CC s.184, 191, 342.1(1)(b). Conditions: record only own equipment, broadcast or public-by-design signals, or with consent. Never use or share third-party private traffic. Raw capture (REQ-050) and packet capture (REQ-113, 114) stay local and off by default |
 | 15 | Publish non-RF material (docs, CAD, PCB, UI code) | **Allowed with conditions** | Licence register and trademark rules (REQ-411 to 413) |
-| 16 | Publish RF firmware and schematics, including capture and replay code | **Hold** until rules D1 to D7 are built into the firmware and a lawyer has reviewed the first release | CC s.333.2(2) "distributes or makes available"; source code arguably not a "device" (s.342.2(4)(b) contrast); s.4(5) V1. Add the lawful-use notice and the GPL-3.0 position (REQ-411, F22) |
+| 16 | Publish RF firmware and schematics, including capture and replay code | **Hold** until rules D1 to D7 are built into the firmware and a lawyer has reviewed the first release | CC s.333.2(2) "distributes or makes available"; source code arguably not a "device" (s.342.2(4)(b) contrast); s.4(5) (no order found, V1b). Add the lawful-use notice and the GPL-3.0 position (REQ-411, F22) |
 | 17 | Give, lend or lease a unit to anyone else | **Not allowed** | RA s.4(2), (3) and (5) list "distribute, lease"; CC s.333.2(2). Until certification and legal advice |
 | 18 | Sell or offer for sale | **Not allowed** | Same, plus certification, labelling, RF exposure (REQ-407), trademark (REQ-413). Lawyer required |
 
@@ -181,7 +217,7 @@ Status values: allowed, allowed with conditions, hold, not allowed. "Hold" means
 These are proposals for the chief-architect. I have not edited `docs/requirements.md`.
 
 **REQ-404 (rewrite, closes F01).**
-> No Sub-GHz, NFC 13.56 MHz or 125 kHz radio hardware shall be bought, and no transmit feature on those radios shall be enabled, until (a) compliance-engineer's WP-014 memo records checks V1 to V3 as closed with no applicable order under Radiocommunication Act s.5.01 (or the order's terms recorded and a lawyer's written view obtained), and (b) Matthew has signed off. Transmission of any rolling-code, hopping-code, encrypted or vehicle-key protocol, relay, and continuous or swept carriers are barred in every build and band, not only on "vehicle or access-control bands". Verification: I, T (negative tests per REQ-402).
+> No Sub-GHz, NFC 13.56 MHz or 125 kHz radio hardware shall be bought, and no transmit feature on those radios shall be enabled, until (a) compliance-engineer's WP-014 memo records, as of the purchase date, that no order under Radiocommunication Act s.5.01 applies (check V1b logged), or, if an order exists, its terms are recorded and a lawyer's written view is obtained, and (b) Matthew has signed off. Over-the-air transmission on those radios is further gated by the new F02 requirement below. Transmission of any rolling-code, hopping-code, encrypted or vehicle-key protocol, relay, and continuous or swept carriers are barred in every build and band, not only on "vehicle or access-control bands". Verification: I, T (negative tests per REQ-402).
 
 Reason: the law targets device classes and functions, not bands. "Vehicle or access-control bands" is undefined and does not govern purchase, possession or publication.
 
@@ -192,7 +228,9 @@ Reason: the law targets device classes and functions, not bands. "Vehicle or acc
 
 **REQ-405 (amend).** The lab test mode is conducted-only, owner action plus the confirm gate, time-limited, logged (REV-001 F19), because a continuous carrier fits the RA s.4(4) jammer definition.
 
-**§8.9 note on REQ-404 (replace).** Add RA s.4(5) and s.5.01(1) and (2); CC s.333.2(1) and (2); the 2024-06-20 and 2024-07-20 in-force dates; "no order found, Gazette Part II and ISED site not yet searched"; the unreproduced 2026-11-01 date.
+**§8.9 note on REQ-404 (replace).** Add RA s.4(5) and s.5.01(1) and (2); CC s.333.2(1) and (2); the 2024-06-20 and 2024-07-20 in-force dates; "no order under s.5.01 found as of 2026-12-01 (Justice Laws, ISED action-plan page and Gazette search, section 2); Gazette Part II index not yet searched directly for orders after 2026-09-21". Replace the "last amended 2026-11-01" wording with: the 2026-11-01 change is the repeal of RA s.12 (ticket offences); s.4, s.5.01 and s.10 unchanged since 2024-06-20 (section 3).
+
+**Align D2 with ISED's stated targets (proposal to security-engineer).** ISED's consultation lists code or crypto grabbers, keyless relay attack units, keyless repeaters and programmable non-OEM keys (E8, search snippet only). Rules D1 to D3 already exclude the first three. Add to D2: no feature that stores a key-fob signal and re-emits it for a vehicle, and no key-programming, so the device is not a "programmable non-OEM key". D4 replay must not be offered for any vehicle-entry band profile.
 
 **TX limits approach.**
 1. **Default deny.** Firmware transmits only on channels listed in the TX limits table. No user-tunable transmit frequency. Receive tuning is free, subject to row 14.
@@ -206,7 +244,7 @@ Reason: the law targets device classes and functions, not bands. "Vehicle or acc
 
 Use a Canadian lawyer with telecommunications or criminal-law experience. Ask in writing.
 
-1. **s.5.01 order and exemption.** Whether any order exists; whether Matthew's device or parts fall in it; how to apply for an exemption under s.5.01(2).
+1. **s.5.01 order and exemption.** Whether any order exists; whether Matthew's device or parts fall in it; how to apply for an exemption under s.5.01(2). Ask also whether an order or incorporated device list (s.5.02) could exist that is not in the Gazette, since the V1 evidence is indirect (section 2).
 2. **"Manufacture" and "import" for a personal build.** Whether building one prototype, or ordering parts from abroad, engages RA s.4(2), (3) or (5).
 3. **Jammer definition (s.4(4)).** Whether an uncertified prototype that can emit a carrier is a "jammer", and whether a developmental licence is the right cover.
 4. **CC s.333.2 and open publication.** Whether "makes available" reaches publishing source code and designs; whether "knowing that the device has been used" attaches to the class of device; what notices, scope limits and removals reduce risk; whether code is an "electronic device".
@@ -216,9 +254,14 @@ Use a Canadian lawyer with telecommunications or criminal-law experience. Ask in
 
 ## 11. Compliance sign-off (input to the Phase 1 gate and REV-002)
 
-| Finding | Status | Condition to close |
-|---|---|---|
-| F01 (blocker) | **Not cleared.** Statute analysis done; no order found; three sources unopened | V1, V2, V3 closed; REQ-404 rewritten; or REQ-404 baselined as an explicit legal hold on all RF purchases and transmit features |
-| F02 (major) | **Route defined.** R1 usable now; R2 preferred; R3 and R4 on hold | New REQ added; V4 and V6 answered before any OTA test from an uncertified radio |
+Updated 2026-12-01 after checks V1 to V3 were folded in (evidence opened by the main session, section 1). This is the compliance-engineer's recommendation to Matthew. It is not legal advice and Matthew decides.
 
-Findings in this file are drawn from statute text read in Justice Canada's consolidation, plus unopened web-search pointers. They are not legal advice and do not authorise any purchase or transmission.
+| Finding | Status | Basis | Conditions and what stays open |
+|---|---|---|---|
+| F01 (blocker) | **Cleared with conditions** (was: not cleared) | No order under RA s.5.01 found by four routes (section 2). The 2026-11-01 change is the repeal of s.12, not s.4 or s.5.01 (section 3). The latest government status (April 2026) says ISED is still examining options (section 5). | C1 to C6 in section 0. Residual check **V1b** (Gazette's own index and ISED site for orders after 2026-09-21) is logged on the day of any purchase approval. Re-open F01 at once if an order appears |
+| F02 (major) | **Route defined; unchanged.** R1 usable now; R2 preferred; R3 and R4 on hold | Not touched by V1 to V3 | New REQ added; V4 and V6 answered before any OTA test from an uncertified radio |
+| Lawyer points (section 10) | **Unchanged, all seven stand** | V1 to V3 do not answer them | Lawyer before publishing RF firmware, giving or selling a unit |
+
+**Still open after this update:** V1b (residual Gazette and ISED check); V4 (RSP-100, RSS-Gen R&D exemption and developmental licence); V5 (Licence-exempt standards list, RSS-210, RSS-Gen limits, needed for the TX limits table); V6 (written question to ISED). Nothing here releases over-the-air transmission from uncertified radios, publication of RF firmware, or any transfer or sale.
+
+Findings in this file are drawn from statute text read in Justice Canada's consolidation, government pages opened by the main session on 2026-12-01 (reported to me, not opened by me), and unopened web-search pointers. They are not legal advice and do not authorise any purchase or transmission. Nothing is bought without Matthew's approval.
