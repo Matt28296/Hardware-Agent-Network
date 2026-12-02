@@ -19,7 +19,7 @@ Recommended options are marked (chosen). Costs are [A] estimates from requiremen
 | Option | Pros | Cons | Cost and risk |
 |---|---|---|---|
 | Q1 (a) Three tiers on one core platform (chosen) | Gives the price points Matthew asked for ("different models for different price points always"); T2 is the natural home of the talking Navi; one firmware, chip format and Navi format (REQ-002) | Three products to keep in step; T1's Navi is scripted only, with no voice or text conversation | Most total effort, spread over time; the shared core limits it |
-| Q1 (b) Two tiers, T1 and T3 | Less to build | Leaves a gap between about CAD 200 and CAD 700 positioning; the talking Navi only in the costliest tier | Lower effort; misses the price-point goal |
+| Q1 (b) Two tiers, T1 and T3 | Less to build | Leaves a gap between about CAD 300 and CAD 650 positioning (requirements §7.1 price bands; corrected 2026-12-02, see the end of this ADR); the talking Navi only in the costliest tier | Lower effort; misses the price-point goal |
 | Q1 (c) One device with everything | One product | No price points; the hardest board comes first | Highest first-board risk |
 | Q2 (a) T1 core board first, Navi on a tethered dev kit (chosen) | No DDR, high-speed links or large-battery power path on the first board; T1's UI, tools, chips and firmware carry forward; the Navi is in the loop from EVT through the tether | High-speed layout, Linux-domain power and heat in a printed case are proved later, at T2 and T3 EVT | Cheapest respins (about CAD 300–800 for T1) |
 | Q2 (b) T2 first | A talking Navi in one device sooner | The first board needs a SoM carrier, Linux power rails and Wi-Fi | More cost and risk for a first-time builder |
@@ -88,3 +88,7 @@ Changing any decision here after baseline needs a new ADR that supersedes this o
 - `docs/compliance/WP-014-legal-status-canada.md`: F01 conditions C1 to C6; REQ-417 basis
 - `bom/t1-should-cost.md` (WP-015): display and chip-slot costing, sourcing risks
 - `docs/purchasing/PR-001-starter-tools.md`: tool list and prices behind the Proto-A range
+
+## Corrections
+
+- 2026-12-02 (WP-018, REV-002 F52(b)): Q1 (b)'s price gap read "between about CAD 200 and CAD 700"; requirements §7.1's price bands (T1 CAD 200–300, T3 CAD 650–900) put it between about CAD 300 and CAD 650. Text only; no decision changed.
