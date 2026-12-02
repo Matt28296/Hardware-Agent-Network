@@ -1,6 +1,6 @@
 # T1 system block diagram (WP-019)
 
-- Owner: electrical-lead. Date: 2026-12-02 (revised after power-engineer's WP-005 and rf-engineer's WP-008 landed). Phase 2 (Architecture). Status: **proposed, for the architecture gate.**
+- Owner: electrical-lead. Date: 2026-12-02 (revised after power-engineer's WP-005 and rf-engineer's WP-008 landed; REV-003 R3-F03 and R3-F12 changes added). Phase 2 (Architecture). Status: **proposed, for the architecture gate.**
 - Companions: `docs/hardware/part-selection-t1.md` (parts, ADR proposals), `docs/interfaces/t1-buses.md` (buses, addresses, pin budget), `docs/hardware/power-architecture.md` and `power-budget.md` (power-engineer), `docs/hardware/rf-plan.md` (rf-engineer).
 - Scope: T1 only (D-02). No schematic yet (Phase 4). **Block level only: no RF matching, antenna or front-end topology appears here (REQ-422, open decision O-7).** Power blocks show interfaces and rail names; power-engineer owns the circuits. Rail names follow power-architecture.md (`3V3_MAIN`, `SYS`, `BAT`, `VBUS_SAFE`, `5V0`).
 - Anything not read from a source this task is marked ASSUMPTION.
@@ -63,9 +63,10 @@ flowchart LR
     NFC["NFC front end ST25R3916B-AQET"]
     LF["125 kHz front end EM4095"]
     IRB["IR LED and 38 kHz receiver"]
-    OWB["iButton contact"]
+    OWB["iButton interface: ESD, N-FET, divider,<br/>switched pull-up; DATA centre + GND rim contacts"]
     SLOT["Chip slot: NFC coil, ferrite,<br/>5 reserved contacts"]
-    HDR["GPIO header, 13 user I/O<br/>series R and ESD"]
+    HDR["GPIO header, 13 user I/O<br/>ESD, 330 ohm series"]
+    ISO["Isolation switches 2x SN74CB3Q3245<br/>VCC 3V3_MAIN, OE default high (open)<br/>13 header + 3 slot channels"]
     SDS["microSD socket and ESD"]
     DBG["SWD, UART, BOOT0, reset"]
   end
@@ -99,10 +100,13 @@ flowchart LR
   MCU <-->|"SPI2 shared, CS_NFC, IRQ"| NFC
   MCU <-->|"SHD, MOD, DEMOD_OUT, RDY_CLK, emulation FET"| LF
   MCU -->|"TIM 38 kHz TX, TIM capture RX"| IRB
-  MCU <-->|"1-Wire"| OWB
+  MCU <-->|"OW_DRV, OW_SENSE, OW_PU_N"| OWB
   MCU <-->|"SDMMC1, 4-bit"| SDS
-  MCU <-->|"I2C4 private slot bus, DETECT"| SLOT
-  MCU <-->|"USART1, I2C3, SPI3, ADC, GPIO"| HDR
+  MCU <-->|"I2C4 private slot bus, DETECT"| ISO
+  ISO <-->|"slot SDA, SCL, DET"| SLOT
+  MCU -->|"HDR_BUS_OE"| ISO
+  MCU <-->|"USART1, I2C3, SPI3, ADC, GPIO"| ISO
+  ISO <--> HDR
   BTN -->|"EXTI wake"| MCU
   CONF -->|"EXTI wake"| MCU
   MCU -->|"PWM, GPIO"| UIO
@@ -131,6 +135,7 @@ Reading the diagram:
 - **REQ-419 boundary.** Sub-GHz, NFC, 125 kHz, IR and iButton connect to the MCU only. The confirm button has one connection, to an MCU input. The dev-kit tether arrives over USB CDC and asks for tool actions only through the REQ-081 API; the MCU applies limits and the confirm gate. USB D+ and D- go to the MCU only (proposal: the charger's D+/D- detection is not connected; see part-selection DECISIONS NEEDED 4).
 - **Hardware backstop on power.** Radio rails are switched and default off, so a reset or brown-out cannot leave a transmitter powered (REQ-320). This backs MCU firmware limits; it does not replace them.
 - **TX indicator (REQ-256).** Candidate tie: an OR gate on real-time transmit-enable signals plus a software flag. Which radio outputs can feed it is **ASSUMPTION**: CC1101 GDO signal list (datasheet Sec 26) and ST25R3916B field-on signal were not read. rf-engineer and firmware-engineer confirm.
+- **Unpowered header (REV-003 R3-F03).** Header and slot signal lines reach the MCU only through two SN74CB3Q3245 bus switches powered from 3V3_MAIN with OE pulled up to 3V3_MAIN. With VDD at 0 (ship mode, flat or disconnected cell, first power-up) the switches are open (Ioff, max 1 uA at 5.5 V, datasheet Sec 4.5 p5), so 5 V on a header pin never reaches an MCU pin whose limit is 4.0 V (DS13086 Table 30). Reasoning, options and cost: `docs/hardware/part-selection-t1.md` section 8.3 to 8.4.
 - **No level shifters.** All digital I/O is 3.3 V: display IOVCC 1.65-3.3 V (Orient datasheet), CC1101 supply 1.8-3.6 V (abs max 3.9 V), ST25R3916B I/O 1.65-5.5 V (ST product page). 5 V exists only on VBUS, 5V0, 5V_LF and 5V_HDR. Header pins are 3.3 V logic with 5 V-tolerant inputs.
 - **Thermistor (REQ-315).** Per power-architecture section 13, the MCU reads the charger's TS percentage over I2C1; there is no second tap on the NTC.
 
@@ -162,7 +167,7 @@ flowchart LR
 ```
 
 - The slot bus (I2C4) and the power bus (I2C1) are different MCU peripherals on different pins and nets. They meet only inside the MCU. A chip, or a short at the contacts, can reach only I2C4 pins behind series resistors and ESD parts, not the charger or gauge registers (F49). Tests and rules: `docs/interfaces/t1-buses.md` section 6.
-- Contacts carry no power until SLOT_EN is set; the pull-ups are on VSLOT, so with the switch off the bus is unpowered.
+- Contacts carry no power until SLOT_EN is set; the pull-ups are on VSLOT, so with the switch off the bus is unpowered. SDA, SCL and DET reach the MCU through three channels of the isolation switches (R3-F03), after the ESD array and series resistors.
 - DETECT is a plain input with EXTI wake, so insertion can wake the device (REQ-213). rf-plan section 7 proposes a mechanical slot switch for the same purpose; DETECT is the contact for later active chips. Both can feed one EXTI line if mechanical-engineer fits the switch.
 - The 13.56 MHz coil, a 125 kHz wound coil and the ferrite stack are rf-engineer's design (rf-plan sections 4 and 5); the board only provides the flex connector and 2-pad VNA access.
 
@@ -189,4 +194,4 @@ flowchart LR
 
 ## 6. Open points
 
-See part-selection-t1.md, DECISIONS NEEDED. The ones that change this diagram: REQ-071 versus REQ-085 on the header, VBUS ESD versus eFuse clamp, D+/D- sharing with the charger, and the 5V0 boost sizing when the EM4095 is added.
+See part-selection-t1.md, DECISIONS NEEDED. The ones that change this diagram: REQ-071 versus REQ-085 on the header and the device-off tolerance (O-9, part-selection 8.4), VBUS ESD versus eFuse clamp, D+/D- sharing with the charger, and the 5V0 boost sizing when the EM4095 is added.
