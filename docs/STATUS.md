@@ -9,16 +9,16 @@
 - Project brief drafted with reference devices, early risks and open questions.
 - Static and load checks passed on Claude Code 2.1.333: all 20 agents load, tool lists and permission rules apply.
 - Requirements interview completed: `docs/requirements-interview.md`.
+- Published: https://github.com/Matt28296/Hardware-Agent-Network (public).
 
 ## In progress
 
 - Codename: Matthew is choosing from 10 options.
+- Live smoke test (`docs/SMOKE_TEST.md`).
 
 ## Waiting on Matthew
 
 - Codename choice.
-- An empty public GitHub repo `Matt28296/Hardware-Agent-Network`, so the team can be pushed.
-- Live smoke test (`docs/SMOKE_TEST.md`): run it locally, or connect the computer through the Claude desktop app.
 
 ## Blockers
 
