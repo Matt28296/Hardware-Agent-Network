@@ -1,6 +1,6 @@
 # Status
 
-- **Phase:** 1 (Requirements), in progress
+- **Phase:** 1 (Requirements), in progress: requirements draft v0.1 written, not yet baselined
 - **Updated:** 2026-12-01
 
 ## Done
@@ -13,14 +13,16 @@
 - Codename chosen: **Hardline**.
 - Trademark screen (`docs/compliance/codename-hardline.md`): LOW risk as a codename, HIGH risk as a product brand (live US mark HARDLINE, Reg. 6249645, covers handheld devices and chatbot software). Hardline stays a codename only; the README says so.
 - First live agent run: compliance-engineer completed WP-001 by the charter (one owned file, cited sources, hand-off block).
+- Requirements draft v0.1 (WP-002): `docs/requirements.md`. Three tiers on one core platform (T1 Tools, T2 Partner, T3 Full), 184 requirements with per-tier priority and verification method, cost ranges in CAD per tier and per phase, and 7 baseline questions. Recommended first build: T1, built as the core board. Not baselined.
 
 ## In progress
 
 - Live smoke test (`docs/SMOKE_TEST.md`): the specialist tier is verified; the full architect → specialist → worker chain still needs a run in Matthew's Claude Code.
+- design-review-board review of the requirements draft (REV-001, WP-013): not started. Agents could not be spawned in the WP-002 session, so the main session runs it.
 
 ## Waiting on Matthew
 
-- Nothing right now.
+- Baseline decisions Q1 to Q7 in `docs/requirements.md` §10. Recommendations: three tiers; T1 core board first, with the Navi on a tethered dev kit; a Proto-A envelope of CAD 2,500 (range 1,400–3,500); Canada only for prototypes; colour display and scripted Navi on T1; chip slot plus tap; T3 parity with 4K video, touchpad and headset jack as Should.
 
 ## Blockers
 
@@ -28,7 +30,7 @@
 
 ## Next
 
-1. chief-architect drafts `docs/requirements.md` from the interview, including the price-point model tiers and cost ranges per tier and phase.
-2. design-review-board reviews the draft; Matthew baselines it.
-3. program-manager prepares a starter tool purchase request (Matthew has no gear yet).
+1. design-review-board reviews the requirements draft (REV-001).
+2. Matthew answers Q1 to Q7; chief-architect folds in the review and Matthew baselines `docs/requirements.md` as v1.0.
+3. Brief WP-003 to WP-012 (`docs/requirements.md` §11). First: compliance-engineer confirms Canada's current rules on Flipper-type devices (REQ-404), and program-manager prepares the starter tool purchase request (WP-004; Matthew has no gear yet).
 4. Before any public launch or sale: pick a real brand name with professional trademark clearance, and re-run the CIPO, USPTO and EUIPO checks from a browser.
