@@ -2,7 +2,7 @@
 
 - Owner: program-manager
 - Currency: CAD, sales tax excluded everywhere (AS-04); US$ at 1.4265 where converted
-- Last updated: 2026-12-02 (WP-004; REV-003 fix round: PR-002 line A1 to a U5 kit (R3-F10), measurement route Tier 0 and Tier 1 priced (R3-F05), T1 BOM re-read at CAD 244.65 per unit)
+- Last updated: 2026-12-02 (WP-004; REV-003 fix round: PR-002 line A1 to a U5 kit (R3-F10), measurement route Tier 0 and Tier 1 priced (R3-F05), T1 BOM re-read at CAD 244.65 per unit; REV-003a fix round: A1 is now the NUCLEO-U575ZI-Q at CAD 39.56, every Proto-A plan restated, R3a-F08)
 - Matthew has set one envelope: **Proto-A CAD 2,500** (D-03). Any purchase that would take Proto-A above it returns to him as a purchase decision. No other phase has a budget; figures for later phases are decision support only.
 
 ## Summary
@@ -12,7 +12,7 @@
 | Approved | 0.00 |
 | Spent | 0.00 |
 | Committed (ordered, not yet paid or delivered) | 0.00 |
-| Pending approval, VERIFIED lines only: PR-001 (906.67, includes the VNA) + PR-002 Parts A to C (311.65) + PR-002 Part D (238.56, the LCR meter). The VNA is counted once | 1,456.88 |
+| Pending approval, VERIFIED lines only: PR-001 (906.67, includes the VNA) + PR-002 Parts A to C (217.30) + PR-002 Part D (238.56, the LCR meter). The VNA is counted once (was 1,456.88 before A1 fell by 94.35) | 1,362.53 |
 | Proto-A envelope (D-03) | 2,500.00 |
 | T1 unit BOM, 5-unit build (`bom/t1-should-cost.md`, 52 lines, read again 2026-12-02 at the end of this round; decision support, not a commitment) | **244.65 per unit; 539.89 one-off** (was 218.19 and 487.32 in the first pass today) |
 
@@ -31,7 +31,7 @@ Pending counts only lines with a price read from a page. The rest are ESTIMATE r
 | [PR-001](purchasing/PR-001-starter-tools.md) Essential | Starter tools | PENDING | 101.74 | 397 to 607 | 0 | 0 |
 | PR-001 Recommended | EVT and SMD tools | PENDING | 411.13 | 1,631 to 2,501 | 0 | 0 |
 | PR-001 Advanced | RF and power validation | PENDING | 393.80 | 2,065 to 2,195 | 0 | 0 |
-| [PR-002](purchasing/PR-002-proto-a-dev-kits.md) Part A | Non-RF dev kits; A1 is now the B-U585I-IOT02A at 133.91 (was Nucleo-WB55RG 97.52) | PENDING | 200.99 | 284.99 to 375.99 | 0 | 0 |
+| [PR-002](purchasing/PR-002-proto-a-dev-kits.md) Part A | Non-RF dev kits; A1 is now the NUCLEO-U575ZI-Q at 39.56 (was B-U585I-IOT02A 133.91, now A1-alt; first Nucleo-WB55RG 97.52) | PENDING | 106.64 | 190.64 to 281.64 | 0 | 0 |
 | PR-002 Part B | RF dev kits (V1b, O-1, O-5) | PENDING, held | 110.66 | 130.66 to 170.66 | 0 | 0 |
 | PR-002 Part C | Tethered Navi dev kit | PLACEHOLDER (WP-007) | 0 | 250 to 500 | 0 | 0 |
 | PR-002 Part D | Tier 0 measurement route: LCR meter, certified reader, coupons, dummy loads, entry oscilloscope | PENDING, held (A0, reader FCC ID and IC, V1b) | 238.56 | 653.56 to 1,188.56 | 0 | 0 |
@@ -41,22 +41,22 @@ PR-001 note: the Advanced verified figure excludes the oscilloscope (CAD 1,421.2
 
 ## Proto-A against the CAD 2,500 envelope
 
-Restated 2026-12-02 for line A1 (+36.39) and the measurement route (REV-003 R3-F05). Workings and line sources are in PR-002 (fit table).
+Restated 2026-12-02 for the measurement route (REV-003 R3-F05) and again after the REV-003a fix round for line A1 (NUCLEO-U575ZI-Q 39.56, -94.35 against the B-U585I-IOT02A; R3a-F08). Workings and line sources are in PR-002 (fit table).
 
 | Plan | Goods (CAD) | With 15 to 25% shipping and duties | Fits? |
 |---|---|---|---|
-| A: PR-001 Essential + bench supply + Logic 8-class analyser + VNA + SDR + PR-002 A, B, C | 2,155.80 to 3,076.80 | 2,479.17 to 3,846.00 | Only at the very bottom (CAD 21 spare; was 63) |
-| A with the measurement route (Plan A + Part D + Part E box and spectrum analyser) | 3,089.36 to 4,765.36 | 3,552.76 to 5,956.70 | No: CAD 1,053 to 3,457 over |
-| B: Essential + low-cost analyser (15 to 40) + PR-002 A, B, C; bench supply, VNA, SDR to EVT. **No VNA, no certified reader, no scope before the freeze** | 1,077.65 to 1,693.65 | 1,239.30 to 2,117.06 | Yes, 383 to 1,261 spare; but leaves R3-F05 open |
-| **B-T0: Plan B + Part D (Tier 0 route)** | 1,731.21 to 2,882.21 | 1,990.89 to 3,602.76 | **Low end yes (509 spare); high end no (1,103 over).** Part D is bought in steps; return to Matthew above CAD 2,250 |
-| B-T0-T1: B-T0 + Part E (VNA moves into Proto-A, box, spectrum analyser) | 2,405.01 to 3,776.01 | 2,765.76 to 4,720.01 | **No**, CAD 266 over at the bottom: Matthew's decision against D-03 |
-| B1: Essential + PR-002 Part A only (approve now) | 681.99 to 982.99 | 784.29 to 1,228.74 | Yes |
+| A: PR-001 Essential + bench supply + Logic 8-class analyser + VNA + SDR + PR-002 A, B, C | 2,061.45 to 2,982.45 | 2,370.67 to 3,728.06 | Only at the very bottom (CAD 129 spare; was 21); high end CAD 1,228 over |
+| A with the measurement route (Plan A + Part D + Part E box and spectrum analyser) | 2,995.01 to 4,671.01 | 3,444.26 to 5,838.76 | No: CAD 944 to 3,339 over |
+| B: Essential + low-cost analyser (15 to 40) + PR-002 A, B, C; bench supply, VNA, SDR to EVT. **No VNA, no certified reader, no scope before the freeze** | 983.30 to 1,599.30 | 1,130.80 to 1,999.13 | Yes, 501 to 1,369 spare; but leaves R3-F05 open |
+| **B-T0: Plan B + Part D (Tier 0 route)** | 1,636.86 to 2,787.86 | 1,882.39 to 3,484.83 | **Low end yes (618 spare); high end no (985 over).** Part D is bought in steps; return to Matthew above CAD 2,250 |
+| B-T0-T1: B-T0 + Part E (VNA moves into Proto-A, box, spectrum analyser) | 2,310.66 to 3,681.66 | 2,657.26 to 4,602.08 | **No**, CAD 157 over at the bottom: Matthew's decision against D-03 |
+| B1: Essential + PR-002 Part A only (approve now) | 587.64 to 888.64 | 675.79 to 1,110.80 | Yes |
 
 **Recommendation (program-manager):** B-T0, in steps: Part A now; Part D after A0, the reader's FCC ID and IC number and V1b; Part B after V1b, O-1 and O-5; Part C after WP-007; Part E only after Matthew accepts ruling A, and then as a decision against the envelope (it does not fit). The freeze does not need Tier 1 (rf-plan 12.4 defaults Zone A to 15 mm). Trigger to return to Matthew: cumulative approved plus forecast above CAD 2,250 (R-05).
 
 Cost levers inside Part D, in order of what to drop first: LCR meter (238.56, rf-plan), then the entry oscilloscope down to the low end, then the dummy-load boards. The reader and coupons stay: they are the X-12 screening.
 
-Verified share of B-T0 goods: 651.95 of 1,731 to 2,882 (23 to 38%). Of Part D only the LCR meter (CAD 238.56) is a price from a page; the reader is a CAD estimate from EUR and USD prices, and the coupons, dummy loads and oscilloscope are ESTIMATE ranges with no page opened. Treat the forecast as a range, not a quote.
+Verified share of B-T0 goods: 557.60 of 1,637 to 2,788 (20 to 34%). Of Part D only the LCR meter (CAD 238.56) is a price from a page; the reader is a CAD estimate from EUR and USD prices, and the coupons, dummy loads and oscilloscope are ESTIMATE ranges with no page opened. Treat the forecast as a range, not a quote.
 
 What PR-001 left out (rf-plan 12.1) and no earlier plan costed: LCR meter, certified reader, coupons, dummy loads, entry oscilloscope, shielded box. Goods 733.56 to 1,388.56. The oscilloscope is the surprise: the only scope in PR-001 is line 18 at CAD 1,421.21 (unverified, outside every Proto-A plan).
 
@@ -99,10 +99,10 @@ Program-manager's bottom-up forecast on **Plan B-T0** (Proto-A from PR-001 and P
 
 | Phase | Forecast (CAD) | Basis |
 |---|---|---|
-| Proto-A | 1,991 to 3,603 | B-T0 above (was Plan B 1,197 to 2,072 before A1 and the measurement route) |
+| Proto-A | 1,882 to 3,485 | B-T0 above (was 1,991 to 3,603 with the B-U585I-IOT02A; Plan B 1,197 to 2,072 before A1 and the measurement route) |
 | EVT (T1) | 3,778 to 6,410 | restated 2,897 to 5,415 plus 740 to 841 deferred (3,637 to 6,256), plus the BOM excess over section 9.2's line: 123 goods, 141 to 154 with shipping (my arithmetic) |
 | DVT (T1) | 1,210 to 3,450 | restated |
-| **Through T1 DVT** | **about 7,000 to 13,500** (6,979 to 13,463) | up from about 6,000 to 11,800: the measurement route (Part D, 750 to 1,490 landed) and the BOM rise. About two thirds of Proto-A value is still ESTIMATE |
+| **Through T1 DVT** | **about 6,900 to 13,300** (6,870 to 13,345; was 6,979 to 13,463 before A1 changed) | up from about 6,000 to 11,800: the measurement route (Part D, 750 to 1,490 landed) and the BOM rise. About two thirds of Proto-A value is still ESTIMATE |
 
 If Matthew approves Part E in Proto-A: Proto-A rises by 775 to 1,117 landed (Part E goods 673.80 to 893.80); EVT falls by 453 to 492 (the VNA with shipping). ASSUMPTION: the EVT tool range of 1,432 to 2,452 already holds the spectrum analyser and a box, so only the VNA moves. Net program change about +283 to +664 (my arithmetic), which is mostly the box and the timing of the spectrum analyser.
 
@@ -111,11 +111,11 @@ If Matthew approves Part E in Proto-A: Proto-A rises by 775 to 1,117 landed (Par
 | Revision | BOM | PCB/PCBA | Shipping and duties (ESTIMATE) | Tools | Total (CAD) |
 |---|---|---|---|---|---|
 | Tools (PR-001) | n/a | n/a | 15 to 25% | Essential 397 to 607 goods; Recommended 1,631 to 2,501; Advanced 2,065 to 2,195 | see phases |
-| Proto-A (dev kits, PR-002; Plan B-T0) | 416 to 547 goods for A and B (A1 now 133.91); Navi kit 250 to 500 placeholder; Part D 653.56 to 1,188.56 | n/a | 260 to 721 (15 to 25%) | Plan B tools 412 to 647 goods | **1,991 to 3,603** (Plan B without Part D: 1,239 to 2,117) |
+| Proto-A (dev kits, PR-002; Plan B-T0) | 321 to 452 goods for A and B (A1 now 39.56); Navi kit 250 to 500 placeholder; Part D 653.56 to 1,188.56 | n/a | 246 to 697 (15 to 25%) | Plan B tools 412 to 647 goods | **1,882 to 3,485** (Plan B without Part D: 1,131 to 1,999) |
 | EVT (T1, 5 units) | 182.94 per unit parts x 5 = 915 (was 813) | 61.71 per unit x 5 = 309 (was 278) | about 137 to 229 for boards (15 to 25% of parts) | EVT tools 1,432 to 2,452 goods plus deferred 643 to 673; shipping 15 to 25% | 3,778 to 6,410 with enclosure and respin reserve (300 to 800); the unit BOM now exceeds section 9.2's 800 to 1,100 line by 123 (1,223 for 5 units) |
 | DVT (T1, 5 to 10 units) | 5 x 160 to 10 x 220 | included in unit BOM | 100 to 300 | pre-compliance kit 200 to 600 | 1,210 to 3,450 |
 
 Cell A5 rule (REV-001 F34): dev-kit cells are bought only with a datasheet and a UN 38.3 summary [A].
 Chip-tag price (REQ-208, target at most CAD 2 at 10 or more [A]): ESTIMATE CAD 1 to 2.10 each from PR-002 line A8; unverified. WP-024.
 
-PR-002 line A1 changed 2026-12-02 from the Nucleo-WB55RG (97.52) to the B-U585I-IOT02A (133.91, 441 in stock at Digi-Key.ca, read 2026-12-02): +36.39 on Part A. The radio-free NUCLEO-U575ZI-Q (39.56, 59 in stock) is listed as an alternative and is not counted. firmware-engineer confirms the pick.
+PR-002 line A1 history, 2026-12-02: Nucleo-WB55RG (97.52) to the B-U585I-IOT02A (133.91, +36.39) in the REV-003 fix round; then to the radio-free **NUCLEO-U575ZI-Q (39.56, 59 in stock at Digi-Key.ca, read 2026-12-02; TrustZone per ST's STM32U575ZI page)** in the REV-003a fix round on the architect's decision (R3a-F08): -94.35 on Part A, -108.50 to -117.93 on the Proto-A forecast (B-T0). The spike in firmware architecture 4.3 needs none of the U585's extra crypto; key work that needs the hardware unique key waits for the EVT board. The B-U585I-IOT02A (133.91) is A1-alt and is not counted; if it is ever chosen, R-37's erase-under-reset step applies and Part A rises by 94.35.

@@ -3,9 +3,10 @@
 - Owner: program-manager (WP-004). Date: 2026-12-02. Baseline: requirements v1.0 (D-09), T1 first (D-02).
 - All dates are **ESTIMATE** unless marked fixed. Confidence falls after the EVT gate: treat 2027-06 onward as order-of-magnitude only.
 - Money lives in `budget.md`; risks in `risks.md`; purchases in `purchasing/`. Nothing is ordered or bought without Matthew's approval.
-- Next free work-package number: **WP-042**. WP-027 (ui-engineer, screen list) and WP-028 (REV-003) are in use; FU-01 to FU-13 hold WP-029 to WP-041 (section 2). This register is the only place numbers are issued (requirements §11.1 handed over to it).
+- Next free work-package number: **WP-044**. WP-027 (ui-engineer, screen list) is in use; WP-028 (REV-003) is closed; FU-01 to FU-13 hold WP-029 to WP-041; WP-042 is REV-003a and WP-043 is REV-003b (section 2). This register is the only place numbers are issued (requirements §11.1 handed over to it).
 - Updated 2026-12-02 (FU-07) after WP-018 (architecture, commit 10e1983). Statuses below follow `docs/STATUS.md` and architecture §12.1.
 - **Updated 2026-12-02 (REV-003 fix round, R3-F05 and R3-F10):** FU-03 (WP-031) is sequenced behind the FU-08 (WP-036) rulings in three parts; Tier 0 is the measurement route that can start now; the route is restored in Proto-A before the EVT schematic freeze (the freeze date does not move); PR-002 line A1 is a U5 kit. See section 3a. T1 BOM figure used: CAD 244.65 per unit at 5 (`bom/t1-should-cost.md`, re-read at the end of this round).
+- **Updated 2026-12-02 (REV-003a fix round, R3a-F05 and R3a-F08):** the G2 table, the critical path and the decision list follow architecture §9 and §12.1; WP-028 is closed (REV-003: FAIL, commit b5bb6f3); REV-003a is WP-042 (FAIL, 1 Major, commit 048e657) and REV-003b is WP-043 (next); interlock names follow X-44 (`IL_SHIELD`, `shielded-ok`). PR-002 line A1 is the NUCLEO-U575ZI-Q at CAD 39.56 (architect's decision): Plan B-T0 is now CAD 1,882 to 3,485 landed (was 1,991 to 3,603); see `budget.md`.
 
 ## 1. Phases and gates
 
@@ -24,22 +25,30 @@ T2 and T3 follow T1: T2 EVT runs alongside T1 DVT (requirements §7.5); not sche
 
 ### Gate criteria and what Matthew decides
 
-**G2 Architecture** (needs: WP-005, 007, 008, 009, 010, 011, 018, 019, 020, 021, 022, 023 delivered, all now done; WP-012 skeleton; WP-014 part 2; REV-003 = WP-028). Status against architecture §12.1, 2026-12-02:
+**G2 Architecture** (needs: WP-005, 007, 008, 009, 010, 011, 018, 019, 020, 021, 022, 023 delivered, all now done; WP-012 skeleton; WP-014 part 2; REV-003 = WP-028, done, FAIL; REV-003a = WP-042, done, FAIL with 1 Major (R3a-F01); REV-003b = WP-043, next, checks only the R3a-F01 files). Status against architecture §12.1, 2026-12-02:
 
 | Entry criterion | Status |
 |---|---|
 | ADRs for AA-1 to AA-5 and the module regulatory domain; compute-interface form chosen | Met: ADR-0012, 0015, 0016, 0017 (Proposed until Matthew signs) |
-| T1 block diagram and parts with a second source or a recorded reason (R-01 to R-04) | Met with residuals: display at one distributor (R-03), cell thin (R-04), EM4095 unchecked (R-29); MCU stock thin (R-26) |
-| T1 BOM verified-value coverage 80% or more | **Not met: 35.9%** (BOM file, REV-003 electrical round; was 28.5%; WP-025). Unit BOM is CAD 244.65 at 5, CAD 24.65 over the CAD 220 range top |
-| REV-002 actions F36 to F46 applied | Met in requirements 1.0.1 (WP-023); REV-003 confirms |
+| T1 block diagram and parts with a second source or a recorded reason (R-01 to R-04) | Met with residuals: display at one distributor (R-03); cell data settled from four sources but not confirmed by Varta in writing (R-04); MCU stock thin (R-26); EM4095 now evidenced (R3-F20, R-29 re-rated) |
+| T1 BOM verified-value coverage 80% or more | **Not met: 35.9%** (CAD 87.74 of 244.65; WP-025). Unit BOM is CAD 244.65 at 5, CAD 24.65 over the CAD 220 range top. Recommended as a condition before the EVT purchase request (architecture §9 item 2) |
+| REV-002 actions F36 to F46 applied | Met except F46 (REV-003 found it only partly applied): STATUS.md and Matthew's O-2 and D-09 answers, at sign-off (R3-F15) |
 | STATUS.md updated | Lead session |
-| Check V1b logged again (C6) | **Not met:** needs a browser on the Canada Gazette and ISED sites (lead session or Matthew; FU-08) |
-| `docs/risks.md` reviewed | Done 2026-12-02 (FU-07): 5 closed, 11 added, 3 red. REV-003 confirms |
-| WP-014 part 2 (TX table, V4 to V6, leakage level, shielded-box view) | **Not met:** only the interim VNA ruling is delivered (WP-014 section 13, 2026-12-02; Matthew has not accepted it). A0 acknowledgement, ruling B, TX table, V4, V6 and the leakage level are open (FU-08) |
-| WP-012 skeleton | Delivered from a 1.0.1 draft; **regenerate from 1.0.2** (FU-06) |
-| Matthew's sign-off and decisions | **Pending:** architecture §9 items 1 and 7 are needed at G2; items 2 to 6 and 8 have defaults |
+| Check V1b logged again (C6) | **Done for G2, with named residuals** (WP-014 section 12, second entry, commit 9c82f85): no s.5.01 order found; ISED keeps no orders list that could be found; the 2026-12-02 Gazette issue was not yet listed. Matthew accepts the residuals (§9 item 9); a full re-run on every RF purchase day |
+| `docs/risks.md` reviewed | Done at commit 5002d8e (FU-07); the REV-003 round's changes (architecture §10) and the R3a-F01 row are applied in the REV-003a fix round (R3a-F06) |
+| WP-014 part 2 (TX table, V4 to V6, leakage level, shielded-box view) | **Not met:** only the interim VNA ruling is delivered (WP-014 section 13; Matthew has not accepted it). A0, ruling B, TX table, V4, V6 and the leakage level are open (FU-08). Recommended as a condition (§9 item 2) once its trigger is reworded under R3a-F02: Parts D and E keep their own gates (A0, the reader's FCC ID and IC number, V1b, and O-14 for E) and must not wait for all of part 2 |
+| WP-012 skeleton | Regenerated from 1.0.2 at commit 5002d8e (232 requirements, 78 Table 8.4a cases); FU-06 updates it for 1.0.3 (R3a-F07: due before the first Proto-A power bring-up) |
+| Matthew's sign-off and decisions | **Pending.** FAIL until R3a-F01 is fixed and checked in REV-003b; Matthew's G2 list is in the next bullet |
 
-- Matthew at G2: sign-off; O-1 (accept C1 to C6), O-2 (38 Musts with REQ-321), O-3, O-6 (GPL-3.0; ADR-0018 recommends writing fresh), O-7 (RF repo); ADR-0003 to ADR-0018; residual risks RU-1 to RU-10; approve or defer PR-001 and PR-002 (needed before Proto-A can start, so ask earlier: see section 5).
+- **Matthew at G2** (architecture §9 items 1, 2, 8, 9 and 14, plus O-2 and D-09):
+  - Item 1: sign ADR-0003 to ADR-0018; ADR-0006 is signed after REV-003b (WP-043).
+  - Item 2: make the two unmet entry criteria into conditions. The BOM 80% becomes a condition before the EVT purchase request. WP-014 part 2 becomes a condition only after its trigger is reworded under R3a-F02 (architect).
+  - Item 8: accept readings C-01 and C-02.
+  - Item 9: accept check V1b's residuals.
+  - Item 14: accept residual risks RU-1 to RU-10.
+  - Answer O-2 (38 Musts with REQ-321) and confirm D-09.
+- **Not part of G2, before EVT schematic freeze (defaults until then):** O-9a, O-9b (on the costs restated after R3a-F01), O-12, O-13 (on a corrected cell price, R3a-F09), X-06 (item 16).
+- **Time-critical, not part of G2:** approve PR-002 Parts A and D by about 2026-12-16 (last workable date for Part D 2027-01-08); send the ISED letter (O-5); O-14 before Part E; O-7 and O-8 before the first schematic commit (item 15). O-1 comes before the first RF purchase (PR-002 Part B) and O-6 (item 11) before MCU firmware work.
 
 **G3 Proto-A exit**
 - Each subsystem in PR-002 has a dated bring-up note saying which REQ it supports and the result. Lithium rules followed (REQ-409); no over-the-air use of uncertified radios (REQ-417).
@@ -65,7 +74,7 @@ Status as of 2026-12-02. "Gate" is the gate the work must be done for.
 | WP-001 | compliance-engineer | Codename screen | Done 2026-12-01 | none |
 | WP-002 | chief-architect | Requirements draft v0.1 | Done 2026-12-01 | none |
 | WP-003 | program-manager | Starter-tool purchase request PR-001 | Delivered; PENDING Matthew; 1 of 9 buyable lines verified (101.74) | Proto-A start |
-| WP-004 | program-manager | Plan, risks, budget, PR-002, PR-001 verification and phasing | In progress: plan, risks, budget and PR-002 delivered 2026-12-02; updated after WP-018 (FU-07). Done 2026-12-02 (REV-003 round): PR-002 line A1 to a U5 kit; Parts D and E added. Open: re-verify PR-001 lines (WP-024), tag price REQ-208, price Part D and E ESTIMATE lines | Proto-A start |
+| WP-004 | program-manager | Plan, risks, budget, PR-002, PR-001 verification and phasing | In progress: plan, risks, budget and PR-002 delivered 2026-12-02; updated after WP-018 (FU-07). Done 2026-12-02 (REV-003 round): PR-002 line A1 to a U5 kit; Parts D and E added. Done 2026-12-02 (REV-003a round): A1 is the NUCLEO-U575ZI-Q (R3a-F08); plan, risks and budget aligned with architecture §9, §10 and §12.1. Open: re-verify PR-001 lines (WP-024), tag price REQ-208, price Part D and E ESTIMATE lines | Proto-A start |
 | WP-005 | power-engineer | Power budget, protection limits, cell candidates | Delivered 2026-12-02 (`docs/STATUS.md`) | G2 |
 | WP-006 | edge-ai-engineer | Navi benchmark on a Linux dev kit | Open. Needs the Navi dev kit (PR-002 Part C), which cannot be bought before WP-007 reported and Matthew approves. **Gate moved from G2 to G3** (T1 does not run the Navi model; architecture §10; R-20 closed) | G3 |
 | WP-007 | embedded-linux-engineer | Linux platform survey, tethered Navi dev kit | Delivered 2026-12-02 (`docs/STATUS.md`) | G2 |
@@ -86,7 +95,9 @@ Status as of 2026-12-02. "Gate" is the gate the work must be done for.
 | WP-022 | edge-ai-engineer | Navi behaviour spec and evals | Delivered 2026-12-02 (`docs/STATUS.md`) | G2 |
 | WP-023 | chief-architect | Requirements v1.0.1 with REV-002 actions F36 to F46 | Delivered 2026-12-02 (`docs/STATUS.md`) | G2 |
 | WP-027 | ui-engineer | T1 screen list, navigation and UI architecture (`docs/ui/`) | Delivered 2026-12-02 (number was in use before this register listed it) | G2 |
-| WP-028 | design-review-board | REV-003: architecture gate review | **Running** (started after WP-018). Inputs: architecture §12.2. Cannot pass its entry criteria until the "Not met" rows in G2 above close | G2 |
+| WP-028 | design-review-board | REV-003: architecture gate review | **Done 2026-12-02: FAIL** (6 Majors, all closed in the fix round), commit b5bb6f3; report `docs/reviews/REV-003-architecture.md` | G2 |
+| WP-042 | design-review-board | REV-003a: delta review of the REV-003 fixes (b5bb6f3 to 08d85bc) | **Done 2026-12-02: FAIL** (0 Blocker, 1 Major R3a-F01, 8 Minor, 7 Note), commit 048e657; report `docs/reviews/REV-003a-architecture-delta.md`. Fix round: R3a-F01 electrical-lead and power-engineer (FU-01, FU-02); R3a-F05, F06, F08 program-manager (this update) | G2 |
+| WP-043 | design-review-board | REV-003b: checks only the files named in R3a-F01 (ADR-0006, part-selection §8.4, architecture §3.2, §3.3, X-46, §9 item 4, O-9b, BOM lines 45 and 39, power budget and script) | **Next**; starts when the R3a-F01 fix is delivered. Expected PASS WITH ACTIONS | G2 |
 
 ### New packages proposed by program-manager (the architect assigns; numbers issued here)
 
@@ -104,11 +115,11 @@ FU numbers are from `docs/architecture.md` §11; scope is shortened here and the
 |---|---|---|---|---|---|---|
 | WP-029 | FU-01 | power-engineer | Re-run `tools/power_budget.py` (U585, Orient backlight, chip-detect current, animation duty); hardware charge window (ADR-0013); 3-pin keyed battery connector; VBUS ESD with electrical-lead (X-19, R-31); REQ-321 limits; Varta drawing and PCM data via datasheet-researcher | freeze | G3 | Not started |
 | WP-030 | FU-02 | electrical-lead | `docs/interfaces/compute-interface.md` (ADR-0016); transmit-enable OR gate and interlock sense lines with rf-engineer; Confirm-line pull and filter (G-5); slot contacts; WP-025 to 80% verified; BOM updated with ADR parts (R-32) | freeze (interface spec by G4) | G3 | Not started |
-| WP-031 | FU-03 | rf-engineer | Interlock mechanism (ADR-0014); transmit-enable signals; coupled-coil measurement with metal behind the ferrite (X-12, R-30); Zone A depth; TPU band. **Split into three parts, each behind a FU-08 (WP-036) ruling (section 3a):** part 1 Tier 0 (LCR, conducted checks, passive coupon under the certified reader) after A0 and PR-002 Part D; part 2 Tier 1 (VNA inside the shielded box, VN-1 to VN-8) after ruling A accepted and Part E; part 3 Tier 2 (tag reads in the box) after ruling B and the BOX interlock state. The interlock and transmit-enable work has no ruling dependency | board-area study (part 1 only) | G3 | Not started; **does not start any VNA or reader work before its ruling** |
+| WP-031 | FU-03 | rf-engineer | Interlock mechanism (ADR-0014); transmit-enable signals; coupled-coil measurement with metal behind the ferrite (X-12, R-30); Zone A depth; TPU band. **Split into three parts, each behind a FU-08 (WP-036) ruling (section 3a):** part 1 Tier 0 (LCR, conducted checks, passive coupon under the certified reader) after A0 and PR-002 Part D; part 2 Tier 1 (VNA inside the shielded box, VN-1 to VN-8) after ruling A accepted and Part E; part 3 Tier 2 (tag reads in the box) after ruling B and the `IL_SHIELD` state (X-44). The interlock and transmit-enable work has no ruling dependency | board-area study (part 1 only) | G3 | Not started; **does not start any VNA or reader work before its ruling** |
 | WP-032 | FU-04 | pcb-layout-engineer (with rf-engineer, mechanical-engineer) | Placement feasibility on 45 x 105 mm with X-12's fallback order (R-27). **Highest schedule risk of the set: red, and it decides whether a second board or a wider body is needed** | freeze | G3 | Not started |
 | WP-033 | FU-05 | firmware-engineer | Table 8.4a numbering and link class to 1.0.2; REQ-321 arbiter; interlock-gated rows; event and reason-code header; AN2606 and flash page size; U5 spike plan (R-36) | Phase 3 spike | G3 | Not started |
 | WP-034 | FU-06 | test-engineer | Regenerate verification matrix and Table 8.4a cases from 1.0.2; bring-up plan on the U5 kit; peak-current and interlock tests | matrix: G2; bring-up: EVT gate (REQ-558) | G2 (matrix), G4 | Not started |
-| WP-035 | FU-07 | program-manager | This update: number FU-01 to FU-13; apply §10 to `docs/risks.md`; BOM into `budget.md`; WP-006 to G3; PR-002 line A1 to a U5 kit | Proto-A start | G2 | Done 2026-12-02 (A1 changed in the REV-003 fix round) |
+| WP-035 | FU-07 | program-manager | This update: number FU-01 to FU-13; apply §10 to `docs/risks.md`; BOM into `budget.md`; WP-006 to G3; PR-002 line A1 to a U5 kit | Proto-A start | G2 | Done 2026-12-02 (A1 changed in the REV-003 fix round; §10 applied and A1 moved to the NUCLEO-U575ZI-Q in the REV-003a fix round) |
 | WP-036 | FU-08 | compliance-engineer | Licence-register rows (Monocypher 4.0.2; X-25 candidates); WP-014 part 2; V1b at G2 with lead session or Matthew (browser access); view on the interlock as REQ-420's enforcement. **Rulings that gate FU-03 (R3-F05): A0 (LCR meter and passive coupon outside REQ-417), A (VNA into antenna or coil inside the shielded box; interim ruling in WP-014 section 13, conditions VN-1 to VN-8, awaiting Matthew's acceptance) and B (tag reads in the box)** | G2 | G2 | In progress: V1b done at G2, interim ruling A delivered 2026-12-02; A0, B and the rest not delivered |
 | WP-037 | FU-09 | security-engineer | Threat model re-run against ADR-0003, 0008, 0009, 0014; key hierarchy; AES chip design; `tool.direct` rule; Monocypher review; X-39 | EVT gate | G4 | Not started |
 | WP-038 | FU-10 | mechanical-engineer (with industrial-designer) | microSD and speaker positions; LED colour note; detent; slot contact block; display retention coupon; changes after FU-04 | EVT enclosure prints | G4 | Not started |
@@ -135,8 +146,8 @@ flowchart LR
   D --> G2{{G2 Architecture}}
   X1[WP-025 BOM verified 80%] --> G2
   X2[V1b logged and WP-014 part 2] --> G2
-  X3[FU-06 matrix regenerated] --> G2
-  X4[WP-028 REV-003] --> G2
+  X3[Matrix from 1.0.2, done 5002d8e] --> G2
+  X4[WP-028 REV-003 FAIL, WP-042 REV-003a FAIL] --> X6[R3a-F01 fix] --> X7[WP-043 REV-003b] --> G2
   X5[Matthew sign-off and decisions] --> G2
   G2 --> E[EVT schematic and layout]
   E --> F[Review, order JLCPCB PCBA and long-lead parts]
@@ -161,7 +172,7 @@ Sequence (all dates ESTIMATE):
 flowchart LR
   F8["FU-08 (WP-036)"] --> A0["A0 written: LCR and passive coupon outside REQ-417"]
   F8 --> RA["Ruling A: VNA inside shielded box (interim, WP-014 s.13); Matthew accepts; VN-1 to VN-8"]
-  F8 --> RB["Ruling B: tag reads inside box; BOX interlock state (FU-05)"]
+  F8 --> RB["Ruling B: tag reads inside box; IL_SHIELD state (FU-05)"]
   A0 --> PD["Matthew approves PR-002 Part D; reader FCC ID and IC confirmed; V1b"]
   PD --> T0["FU-03 part 1, Tier 0: LCR, conducted, passive pickup test"]
   T0 --> FU4["FU-04 freeze decision, data by 2027-02-12"]
@@ -180,24 +191,24 @@ flowchart LR
 | FU-03 part 1: passive pickup test and LCR values | Tier 0 gates | about 2027-02-01 to 2027-02-10 | |
 | Result into FU-04 | | about 2027-02-12 (G3) | Worst case applies |
 | FU-03 part 2 (Tier 1) | Matthew accepts ruling A (WP-014 13.5); VN-1; Part E approved (it does not fit the CAD 2,500 envelope on any plan: see `budget.md`); enclosure size from rf-engineer (VN-8) | ruling: no date (interim now; ISED's reply time unknown); then 1 to 2 weeks to buy a VNA and build the box | Tier 1 data arrive on EVT hardware (about 2027-04-09 on), after the freeze. S11 stays unmeasured and the tuning footprints stay on the board (rf-plan 12.4 fallback) |
-| FU-03 part 3 (Tier 2) | Ruling B; BOX interlock state defined (R3-F13, FU-03 and FU-05); a `box-only` TX-table row | no date | The board's own tap and range numbers (REQ-058, 201) wait for Tier 2 or V4 and V6 (R-13) |
+| FU-03 part 3 (Tier 2) | Ruling B; `IL_SHIELD` state defined (R3-F13, X-44; FU-03 and FU-05); a `shielded-ok` TX-table row | no date | The board's own tap and range numbers (REQ-058, 201) wait for Tier 2 or V4 and V6 (R-13) |
 
 **Decision rule at the freeze (rf-plan 12.4; architect decides):** Tier 0 pickup within 3 dB [A] of the ferrite-only stack lets FU-04 plan fallback 1 (parts and copper over the coil zone), to be confirmed on EVT at Tier 1 or 2. Worse than 3 dB, or no Tier 0 data: copper-free Zone B (the current baseline) and the architect picks fallback 2 (second board) or 3 (wider body, which goes to Matthew). Zone A stays at 15 mm until Tier 1 S11 exists.
 
-**Money:** Part D is CAD 653.56 to 1,188.56 goods (Plan B-T0 forecast 1,991 to 3,603 landed, high end over the envelope); Part E adds 673.80 to 893.80 (B-T0-T1 2,766 to 4,720, over the envelope). Matthew's decision, against D-03. Details in `budget.md` and PR-002.
+**Money:** Part D is CAD 653.56 to 1,188.56 goods (Plan B-T0 forecast 1,882 to 3,485 landed after A1 fell to CAD 39.56, high end CAD 985 over the envelope); Part E adds 673.80 to 893.80 (B-T0-T1 2,657 to 4,602, over the envelope). Matthew's decision, against D-03. Details in `budget.md` and PR-002.
 
 ### Critical path to G2 (as of 2026-12-02; ESTIMATE)
 
 G2 review is about 2026-12-23, 21 days away. R-24 (holiday delays) starts 2026-12-18, so the sign-off pack should be ready about 2026-12-16 to leave Matthew a decision window. Architecture work is done (WP-018); what is left is evidence and approvals. Unmet entry criteria, in order of risk to the date:
 
-1. **BOM verified coverage 35.9% (was 28.5%), target 80% (WP-025, FU-02).** Longest item and the one most likely to miss the date. If JLCPCB quotes were read for PCB and PCBA (CAD 55.57 per unit), flex (10.00) and the MCU qty-1 price (16.00), verified value would have risen to about 66% (my arithmetic on the earlier figures; PCB and PCBA is now CAD 61.71 per unit and the BOM has 52 lines, so re-run it); the last 14 points need passive, power, crystal, switch and mechanical lines as well. The architect must also decide whether blocked LCSC pages may be opened. **Decision needed: hold the 80% criterion to G2, or move it to the EVT purchase request (G3) and accept REV-003 with the gap recorded.**
-2. **WP-014 part 2 and check V1b (FU-08).** V1b needs a browser on the Canada Gazette and ISED sites, which the compliance agent lacks; it falls to the lead session or Matthew. Must also be logged on the day of any RF purchase.
-3. **WP-012 matrix regenerated from 1.0.2 (FU-06).** Bounded work; no external dependency.
-4. **REV-003 (WP-028)** runs once items 1 to 3 are in or their gaps are written down; the board does not review its own work.
-5. **Matthew:** architecture sign-off (ADR-0003 to ADR-0018, with REV-003's actions) and acceptance of residual risks RU-1 to RU-10 are needed at G2; O-1, O-2, O-6 and O-7 as in the G2 list. Defaults apply to the other §9 items.
+1. **R3a-F01 (new, Major): the isolation-switch supply breaks P1 standby** (11.6 days typical, 6.0 days maximum, against REQ-305's 14). electrical-lead and power-engineer pick a fix route (switch the supply off in standby, or a low-current part) and re-run P1 and P2; chief-architect restates O-9b, ADR-0006, X-46, §3.2 and §3.3; REV-003b (WP-043) checks those files. G2 cannot pass, and ADR-0006 and O-9b cannot go to Matthew, until then. Schedule effect: about one working round (ESTIMATE); the pack date of about 2026-12-16 holds if the fix lands by about 2026-12-09.
+2. **BOM verified coverage 35.9%, target 80% (WP-025, FU-02).** Longest item. Recommended as a condition before the EVT purchase request (§9 item 2), so it need not hold G2 if Matthew agrees. The cell line is a placeholder below a price on record (R3a-F09), so the true unit BOM is higher.
+3. **WP-014 part 2 (FU-08).** V1b is done for G2 with residuals (Matthew accepts, item 9). The rest (A0, ruling B, TX table, V4, V6, leakage level) is a condition, once the architect rewords its trigger (R3a-F02) so that Parts D and E keep their own gates.
+4. **Matthew's G2 list** (item 1 above), then REV-003b. The verification matrix is regenerated from 1.0.2 (5002d8e); its 1.0.3 update is due before the first Proto-A power bring-up (R3a-F07), not at G2.
+5. **Defaults apply to the other §9 items.**
 6. **Not on the G2 path but shapes G3:** FU-04 (board area, R-27) and FU-03 (coil with metal behind it, R-30) are red or amber and must finish before freeze. FU-04's placement study may start now. **FU-03 part 1 (Tier 0) starts when A0 is acknowledged and Part D is approved, not at G2 and not before; FU-03 parts 2 and 3 start only behind their rulings (section 3a).** The earlier plan (FU-03 may start before G2) conflicted with REQ-417 and is withdrawn.
 
-Done for G2: risks reviewed (this update); STATUS.md is the lead session's.
+Done for G2: risks reviewed and architecture §10 applied (REV-003a fix round); STATUS.md is the lead session's.
 
 Critical path for T1 (ESTIMATE durations):
 
@@ -220,7 +231,7 @@ Proto-A is not on the schedule's critical path to G2 if started by about 2026-12
 | Matthew decides PR-002 Part D (Tier 0 route); last workable date 2027-01-08 | 2026-12-16 | A0; WP-024 prices |
 | FU-03 part 1 (Tier 0) result to FU-04 | about 2027-02-12 | Part D delivered; coupons fabricated |
 | Matthew accepts ruling A and decides PR-002 Part E (Tier 1) | no date; before any VNA use | FU-08; VN-1 to VN-8 |
-| G2 Architecture review | about 2026-12-23 | WP-018 delivered; REV-003 (WP-028); unmet criteria in section 3 (BOM 80%, V1b, WP-014 part 2, FU-06) |
+| G2 Architecture review | about 2026-12-23 | WP-018 delivered; R3a-F01 fixed and checked in REV-003b (WP-043); BOM 80% and WP-014 part 2 as conditions if Matthew agrees (§9 item 2) |
 | Navi dev kit (Part C) price fixed | after WP-007 | WP-007 report |
 | EVT schematic freeze | about 2027-02-26 | G2, parts decision |
 | G3 Proto-A exit | about 2027-02-12 | bring-up |
@@ -242,9 +253,9 @@ Bench power supply KA3005PE+ was out of stock at Digi-Key on 2026-12-01 with 1 u
 | Accept the interim ruling A (WP-014 section 13) and decide PR-002 Part E | before any VNA use on a coil or antenna | VNA into an antenna is barred by REQ-417 until then; Part E does not fit CAD 2,500 |
 | O-1 accept C1 to C6 | first RF purchase (PR-002 Part B) | REQ-404 |
 | O-5 send the ISED enquiry | first RF purchase | starts the legal clock |
-| O-7 RF code stays private until lawyer review | first RF commit | public repo |
+| O-7 and O-8, and X-33's reading of REQ-422 (§9 item 15): RF code and the T1 board file stay private until lawyer review | before the first schematic commit | public repo |
 | O-6 GPL-3.0 reuse | before MCU firmware work | ADR |
 | Architecture sign-off (G2) | about 2026-12-23 | gate |
-| ADR-0003 to ADR-0018 and residual risks RU-1 to RU-10 (architecture §9 items 1 and 7) | G2 (about 2026-12-23; pack ready about 2026-12-16) | ADRs stay Proposed and no EVT schematic work starts |
-| Hold or move the 80% BOM-verified criterion (section 3) | before REV-003 | Decides whether G2 can pass on the date |
+| Architecture §9 items 1, 2, 8, 9 and 14, plus O-2 and D-09: ADR-0003 to ADR-0018 (ADR-0006 after REV-003b), the two conditions, readings C-01 and C-02, V1b's residuals, RU-1 to RU-10 | G2 (about 2026-12-23; pack ready about 2026-12-16) | ADRs stay Proposed and no EVT schematic work starts |
+| Make the 80% BOM-verified criterion and WP-014 part 2 conditions (§9 item 2; trigger reworded under R3a-F02) | before G2 | Decides whether G2 can pass on the date |
 | O-6 write fresh (ADR-0018), O-9, O-11 and other §9 items | dates in architecture §9 | defaults apply meanwhile |
