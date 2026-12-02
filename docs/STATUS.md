@@ -39,6 +39,8 @@
   - WP-020 (firmware-engineer): `docs/firmware/` architecture (TrustZone split, one policy path for Table 8.4a, MCU-drawn confirm prompt, default-deny TX table, update and recovery design), chip format v1, and `firmware/mcu/lib/chipfmt` with host tests that pass (4,492 checks under sanitizers and fuzzing, re-run by the lead session). Recommends writing the firmware fresh rather than reusing Flipper code (O-6).
   - WP-027 (ui-engineer): `docs/ui/` LVGL 9 plus a small secure renderer for the confirm layer; the panel limits full-screen redraw to about 12 fps, so the companion area is 120 × 120 at 20 fps.
   - WP-023 (chief-architect): requirements 1.0.1, REV-002's actions applied (231 requirements; new open decision O-8 on the charter's repo layout for private RF work).
+  - WP-009 (industrial-designer): `design/t1/` form concepts A (portrait, recommended), B (ambidextrous, 4 mm longer) and C (landscape, rejected), controls and ergonomics, UX flows for every chip kind and the confirm gate, and the screen visual spec.
+  - WP-010 (mechanical-engineer): `mechanical/t1/` parametric build123d enclosure, 13 printed parts, each valid, watertight and support-free; STEP, STL and 3MF exports; body 50 × 110 × 23.15 mm and about 109 g, inside REQ-351. Board outline 45 × 105 mm (DXF). Open: the board area may not close, GPIO socket versus display height, microSD versus switch overlap, slot detent and contacts not yet designed, cell thickness unread.
 - Two server restarts stopped agents partway; each was resumed from its transcript.
 
 - **Phase 1 gate, 2026-12-02.** REV-002 (design-review-board, `docs/reviews/REV-002-requirements-delta.md`): PASS WITH ACTIONS, 0 Blocker, 0 Major, 11 Minor (F36–F46), 6 Notes (F47–F52); all 35 REV-001 findings closed or assigned. Matthew's advance sign-off was conditional on REV-002 passing; with no Blocker or Major open, the lead session treated the condition as met and baselined v1.0. Matthew can say otherwise. O-2 stands at its default. Actions F36–F46 go into v1.0.1 (WP-023). Notable notes: F47, uncertified NFC, 125 kHz and Sub-GHz front-ends can't be used over the air on EVT boards until checks V4 and V6 close, which makes the ISED enquiry (O-5) time-critical; F48, the STM32WB55's built-in Bluetooth radio would be an uncertified transmitter on the T1 board; F52, O-7's default conflicts with the charter's repo layout for RF schematics and firmware.
@@ -51,8 +53,8 @@
 
 ## In progress
 
-- WP-009 T1 industrial design, controls and UX flows (industrial-designer) and WP-010 T1 enclosure CAD and board outline (mechanical-engineer), resumed after the second restart.
-- Next: WP-018 architecture document and ADRs (chief-architect), then REV-003, the architecture-gate review (design-review-board). The architecture gate needs Matthew's sign-off.
+- WP-018 architecture document, ADRs and cross-domain decisions (chief-architect).
+- Next: REV-003, the architecture-gate review (design-review-board). The architecture gate needs Matthew's sign-off.
 - Live smoke test (`docs/SMOKE_TEST.md`): the full architect → specialist → worker chain still needs a run in Matthew's Claude Code (in this cloud session specialists cannot spawn workers).
 
 ## Waiting on Matthew
@@ -62,6 +64,7 @@
 - The tethered Navi dev kit (Radxa ROCK 4D 8 GB) for PR-002.
 - Tool scope from WP-011 (tool-specs §10, D-A to D-D): replay and emulation narrower than the Flipper's; stored-value cards treated like payment cards; no IR sweep.
 - From WP-021: run the trademark checks in a browser (names screen §7) before the brand step.
+- From WP-009: form concept A, B or C (A recommended), whether left-handed use matters, the chip size (41 × 28 mm proposed), a light ring around Confirm, and battery warning levels.
 - From WP-022: the companion's name and look, the cloud AI provider, and rating 30 sample transcripts to calibrate its personality.
 - Seven open decisions with safe defaults (requirements §10.2); none blocks v1.0:
   - O-1 accept "F01 cleared with conditions" (default: every RF purchase stays on hold);
