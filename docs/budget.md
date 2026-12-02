@@ -2,7 +2,7 @@
 
 - Owner: program-manager
 - Currency: CAD, sales tax excluded everywhere (AS-04); US$ at 1.4265 where converted
-- Last updated: 2026-12-02 (WP-004; T1 BOM change after WP-018, FU-07)
+- Last updated: 2026-12-02 (WP-004; REV-003 fix round: PR-002 line A1 to a U5 kit (R3-F10), measurement route Tier 0 and Tier 1 priced (R3-F05), T1 BOM re-read at CAD 244.65 per unit)
 - Matthew has set one envelope: **Proto-A CAD 2,500** (D-03). Any purchase that would take Proto-A above it returns to him as a purchase decision. No other phase has a budget; figures for later phases are decision support only.
 
 ## Summary
@@ -12,11 +12,11 @@
 | Approved | 0.00 |
 | Spent | 0.00 |
 | Committed (ordered, not yet paid or delivered) | 0.00 |
-| Pending approval, VERIFIED lines only: PR-001 (906.67) + PR-002 (275.26) | 1,181.93 |
+| Pending approval, VERIFIED lines only: PR-001 (906.67, includes the VNA) + PR-002 Parts A to C (311.65) + PR-002 Part D (238.56, the LCR meter). The VNA is counted once | 1,456.88 |
 | Proto-A envelope (D-03) | 2,500.00 |
-| T1 unit BOM, 5-unit build (`bom/t1-should-cost.md`, 44 lines; decision support, not a commitment) | 218.19 per unit; 487.32 one-off |
+| T1 unit BOM, 5-unit build (`bom/t1-should-cost.md`, 52 lines, read again 2026-12-02 at the end of this round; decision support, not a commitment) | **244.65 per unit; 539.89 one-off** (was 218.19 and 487.32 in the first pass today) |
 
-Pending counts only lines with a price read from a page. The rest are ESTIMATE ranges below, not quotes. Prices in PR-002 expire 2027-01-01; PR-001's were read 2026-12-01 (expire 2026-12-31).
+Pending counts only lines with a price read from a page. The rest are ESTIMATE ranges below, not quotes. Prices in PR-002 expire 2027-01-01 (A1 and the LCR meter were read 2026-12-02); PR-001's were read 2026-12-01 (expire 2026-12-31).
 
 ## Cost basis (one basis for every line, REV-002 F45)
 
@@ -31,45 +31,56 @@ Pending counts only lines with a price read from a page. The rest are ESTIMATE r
 | [PR-001](purchasing/PR-001-starter-tools.md) Essential | Starter tools | PENDING | 101.74 | 397 to 607 | 0 | 0 |
 | PR-001 Recommended | EVT and SMD tools | PENDING | 411.13 | 1,631 to 2,501 | 0 | 0 |
 | PR-001 Advanced | RF and power validation | PENDING | 393.80 | 2,065 to 2,195 | 0 | 0 |
-| [PR-002](purchasing/PR-002-proto-a-dev-kits.md) Part A | Non-RF dev kits | PENDING | 164.60 | 248.60 to 339.60 | 0 | 0 |
+| [PR-002](purchasing/PR-002-proto-a-dev-kits.md) Part A | Non-RF dev kits; A1 is now the B-U585I-IOT02A at 133.91 (was Nucleo-WB55RG 97.52) | PENDING | 200.99 | 284.99 to 375.99 | 0 | 0 |
 | PR-002 Part B | RF dev kits (V1b, O-1, O-5) | PENDING, held | 110.66 | 130.66 to 170.66 | 0 | 0 |
 | PR-002 Part C | Tethered Navi dev kit | PLACEHOLDER (WP-007) | 0 | 250 to 500 | 0 | 0 |
+| PR-002 Part D | Tier 0 measurement route: LCR meter, certified reader, coupons, dummy loads, entry oscilloscope | PENDING, held (A0, reader FCC ID and IC, V1b) | 238.56 | 653.56 to 1,188.56 | 0 | 0 |
+| PR-002 Part E | Tier 1: VNA (also PR-001 line 19), shielded box, spectrum analyser | PENDING, not approvable until ruling A is accepted | 393.80 (VNA, counted once with PR-001) | 673.80 to 893.80 | 0 | 0 |
 
 PR-001 note: the Advanced verified figure excludes the oscilloscope (CAD 1,421.21 on Newegg.ca, currency and seller unconfirmed). Matthew's Essential tools have only 1 of 9 lines verified (WP-024 refreshes them).
 
 ## Proto-A against the CAD 2,500 envelope
 
+Restated 2026-12-02 for line A1 (+36.39) and the measurement route (REV-003 R3-F05). Workings and line sources are in PR-002 (fit table).
+
 | Plan | Goods (CAD) | With 15 to 25% shipping and duties | Fits? |
 |---|---|---|---|
-| A: PR-001 Essential + bench supply + Logic 8-class analyser + VNA + SDR + PR-002 A, B, C | 2,119 to 3,040 | **2,437 to 3,801** | Only at the very bottom (63 spare) |
-| B: Essential + low-cost analyser (15 to 40) + PR-002 A, B, C; bench supply, VNA, SDR to EVT | 1,041 to 1,657 | **1,197 to 2,072** | Yes, 428 to 1,303 spare |
-| B1: Essential + PR-002 Part A only (approve now) | 646 to 947 | 742 to 1,183 | Yes |
+| A: PR-001 Essential + bench supply + Logic 8-class analyser + VNA + SDR + PR-002 A, B, C | 2,155.80 to 3,076.80 | 2,479.17 to 3,846.00 | Only at the very bottom (CAD 21 spare; was 63) |
+| A with the measurement route (Plan A + Part D + Part E box and spectrum analyser) | 3,089.36 to 4,765.36 | 3,552.76 to 5,956.70 | No: CAD 1,053 to 3,457 over |
+| B: Essential + low-cost analyser (15 to 40) + PR-002 A, B, C; bench supply, VNA, SDR to EVT. **No VNA, no certified reader, no scope before the freeze** | 1,077.65 to 1,693.65 | 1,239.30 to 2,117.06 | Yes, 383 to 1,261 spare; but leaves R3-F05 open |
+| **B-T0: Plan B + Part D (Tier 0 route)** | 1,731.21 to 2,882.21 | 1,990.89 to 3,602.76 | **Low end yes (509 spare); high end no (1,103 over).** Part D is bought in steps; return to Matthew above CAD 2,250 |
+| B-T0-T1: B-T0 + Part E (VNA moves into Proto-A, box, spectrum analyser) | 2,405.01 to 3,776.01 | 2,765.76 to 4,720.01 | **No**, CAD 266 over at the bottom: Matthew's decision against D-03 |
+| B1: Essential + PR-002 Part A only (approve now) | 681.99 to 982.99 | 784.29 to 1,228.74 | Yes |
 
-Recommendation: Plan B, approved in steps (Part A now, Part B after V1b, O-1 and O-5, Part C after WP-007). Trigger to return to Matthew: cumulative approved plus forecast above CAD 2,250 (R-05).
+**Recommendation (program-manager):** B-T0, in steps: Part A now; Part D after A0, the reader's FCC ID and IC number and V1b; Part B after V1b, O-1 and O-5; Part C after WP-007; Part E only after Matthew accepts ruling A, and then as a decision against the envelope (it does not fit). The freeze does not need Tier 1 (rf-plan 12.4 defaults Zone A to 15 mm). Trigger to return to Matthew: cumulative approved plus forecast above CAD 2,250 (R-05).
 
-Verified share of Plan B goods: 377.00 of 1,041 to 1,657 (23 to 36%). Treat the forecast as a range, not a quote.
+Cost levers inside Part D, in order of what to drop first: LCR meter (238.56, rf-plan), then the entry oscilloscope down to the low end, then the dummy-load boards. The reader and coupons stay: they are the X-12 screening.
 
-## T1 BOM roll-up (WP-015 as updated by WP-019, 2026-12-02; candidate parts, not final)
+Verified share of B-T0 goods: 651.95 of 1,731 to 2,882 (23 to 38%). Of Part D only the LCR meter (CAD 238.56) is a price from a page; the reader is a CAD estimate from EUR and USD prices, and the coupons, dummy loads and oscilloscope are ESTIMATE ranges with no page opened. Treat the forecast as a range, not a quote.
 
-Source: `bom/t1-should-cost.md` and `bom/t1-should-cost.csv` (44 lines; CSV sums checked by the architect in architecture §12.3).
+What PR-001 left out (rf-plan 12.1) and no earlier plan costed: LCR meter, certified reader, coupons, dummy loads, entry oscilloscope, shielded box. Goods 733.56 to 1,388.56. The oscilloscope is the surprise: the only scope in PR-001 is line 18 at CAD 1,421.21 (unverified, outside every Proto-A plan).
+
+## T1 BOM roll-up (electrical-lead's REV-003 round, 2026-12-02; candidate parts, not final)
+
+Source: `bom/t1-should-cost.md` and `bom/t1-should-cost.csv` (52 lines; read again at the end of this round, file times 03:55 on 2026-12-02; **per-unit figure used: CAD 244.65 at 5 units, CAD 539.89 one-off**). power-engineer or electrical-lead may still change the files; re-read before any gate pack.
 
 | Group | One-off build (1 unit; full minimum runs charged) | Per unit, 5-unit build |
 |---|---|---|
-| Core (MCU, crystals, SD, debug, test points, GPIO, iButton, ESD arrays) | 29.20 | 26.80 |
-| RF (Sub-GHz, NFC, 125 kHz, IR, antenna flex, ferrite) | 75.33 | 34.93 |
-| Power (charger, gauge, regulators, eFuse, boost, USB-C, cell) | 51.24 | 49.59 |
-| UI (display, buttons, LEDs, motor, speaker, passives allowance) | 42.30 | 41.90 |
+| Core (MCU, crystals, SD, debug, test points, GPIO, iButton, ESD arrays, isolation switches, slot contacts) | 42.67 | 38.83 |
+| RF (Sub-GHz, NFC, 125 kHz, IR, antenna flex, ferrite, interlock, switched u.FL) | 79.22 | 38.82 |
+| Power (charger, gauge, regulators, eFuse, boost, USB-C, cell, comparator, VBUS TVS, RTC LDO) | 55.49 | 53.69 |
+| UI (display, buttons, LEDs, motor, speaker, passives allowance) | 42.60 | 42.20 |
 | Mechanical (filament, acrylic, inserts, screws, foam, 3 chip tags) | 11.38 | 9.40 |
-| PCB and PCBA (JLCPCB) | 277.87 | 55.57 |
-| **Total** | **487.32** | **218.19** |
+| PCB and PCBA (JLCPCB) | 308.53 | 61.71 |
+| **Total** | **539.89** | **244.65** |
 
-Change from the first roll-up (WP-015: 461.15 one-off, 195.07 per unit): **+26.17 one-off, +23.12 per unit.** Drivers: MCU STM32WB55 to STM32U585 +3.95, display to the Orient panel +6.16, ESD arrays +4.40, load switches +1.80, eFuse +1.90, boost +1.40, NFC +0.75, 125 kHz EM4095 +1.10, reverse FET +0.45, gating switches +0.90, crystal -0.60 (per the BOM file).
+Change from the first roll-up today (WP-019: 487.32 one-off, 218.19 per unit): **+52.57 one-off, +26.46 per unit.** Per the BOM file: MCU repriced to the Digi-Key.ca table +6.83, assembly +6.14 (23 extended part types), isolation switches +2.70, ferrite +1.39, and new ADR lines (charge-window comparator, switched u.FL, slot contact block, VBUS TVS, interlock sense, fifth load switch, iButton interface, RTC LDO, OR gate). Only CAD 9.53 of the 26.46 comes from prices read or recomputed from sources.
 
-- Inside the T1 unit BOM range of 160 to 220 [A] (requirements section 9.1) but **CAD 1.81 below the top**. REQ-010's ADR trigger is CAD 264 (unit BOM excludes shipping). Shipping and duties on parts at the 15 to 25% basis: the BOM file states about CAD 245 to 265; my arithmetic on parts only (162.62 per unit) gives about 243 to 259. Either way the figures with shipping are not the REQ-010 test, but they are what a unit costs Matthew.
-- Not yet costed: additions from the architecture (transmit-enable OR gate and interlock sense lines, hardware charge-window comparator, VBUS ESD clamp, 3-pin battery connector, slot contacts). Any net addition above CAD 1.81 takes the nominal figure over 220 (R-32).
-- 5-unit EVT build, parts and boards: 5 x 218.19 = **CAD 1,091** (was 975), against requirements section 9.2's 800 to 1,100 line: CAD 9 under the top. Shipping and duties on the 5 x 162.62 = 813 of parts: about 122 to 203 (was 105 to 175).
-- Verified share of value fell to **28.5%** (WP-015: 42.9%; target 80%). The MCU (16.00) moved from a verified EUR price to an ESTIMATE and about CAD 11.7 of new power lines have no price. ESTIMATE and ASSUMPTION lines are CAD 155.98 of 218.19. Sensitivity: CAD 171 to 296 if those lines land 30% lower or 50% higher; the top figure crosses CAD 264. WP-025 closes the gap.
-- Cost risks: STM32U585 stock is thin (R-26); the cell and the display are single source (R-04, R-03); the NFC IC is no longer a cost risk (AQET Active, CAD 10.04 verified, R-02 closed). Register: R-32.
+- **Above the T1 range:** CAD 244.65 is **CAD 24.65 over** the CAD 220 top of requirements section 9.1 (it was 1.81 under). REQ-010's ADR trigger is CAD 264, so 19.35 remain. The BOM file says the architect must record that the range is exceeded. Shipping and duties on parts at the 15 to 25% basis: parts are 244.65 - 61.71 = 182.94 per unit, so about CAD 27 to 46 per unit, CAD 272 to 290 landed (my arithmetic).
+- The BOM change note says it now costs the ADR additions that were missing before (interlock sense, comparator, VBUS TVS, slot contacts, battery connector); I did not re-check each against the CSV. Tools and the Navi dev kit are separate.
+- 5-unit EVT build, parts and boards: 5 x 244.65 = **CAD 1,223** (was 1,091), against requirements section 9.2's 800 to 1,100 line: **CAD 123 over the top**. Shipping and duties on the 5 x 182.94 = 915 of parts: about 137 to 229.
+- Verified share of value: 35.9% (BOM file; was 28.5%; target 80%). ESTIMATE and ASSUMPTION lines are CAD 156.91 of 244.65. Sensitivity in the BOM file: CAD 197.60 to 323.10 if those lines land 30% lower or 50% higher; the top figure crosses CAD 264. WP-025 closes the gap.
+- Cost risks: STM32U585 stock is thin and its qty-1 price is now CAD 22.83 at a distributor with zero stock (R-26); the cell and the display are single source (R-04, R-03); the NFC IC is no longer a cost risk. Register: R-32 (re-rated this round).
 
 ## Phase totals, requirements section 9.2 restated on one shipping basis (F45)
 
@@ -84,25 +95,27 @@ Top-down figures from requirements v1.0, with shipping added to the EVT tools (1
 | T2 EVT (alongside T1 DVT) | 1,700 to 3,700 | | 1,700 to 3,700 |
 | **Through T2 EVT** | | | **about 8,200 to 16,900** |
 
-Program-manager's bottom-up forecast with Plan B (Proto-A from PR-001 and PR-002; the deferred bench supply, VNA and SDR added to EVT: goods 643 to 673, with shipping 740 to 841):
+Program-manager's bottom-up forecast on **Plan B-T0** (Proto-A from PR-001 and PR-002 Parts A to D; the bench supply, VNA and SDR stay deferred to EVT, goods 643.15 to 673.15, with shipping 740 to 841; Part E is a separate decision below):
 
 | Phase | Forecast (CAD) | Basis |
 |---|---|---|
-| Proto-A | 1,197 to 2,072 | Plan B above |
-| EVT (T1) | 3,637 to 6,256 | restated 2,897 to 5,415 plus 740 to 841 deferred |
+| Proto-A | 1,991 to 3,603 | B-T0 above (was Plan B 1,197 to 2,072 before A1 and the measurement route) |
+| EVT (T1) | 3,778 to 6,410 | restated 2,897 to 5,415 plus 740 to 841 deferred (3,637 to 6,256), plus the BOM excess over section 9.2's line: 123 goods, 141 to 154 with shipping (my arithmetic) |
 | DVT (T1) | 1,210 to 3,450 | restated |
-| **Through T1 DVT** | **about 6,000 to 11,800** | below the top-down figure because Proto-A bottom-up is lower than the 2,404 to 4,288 top-down; about two thirds of Proto-A value is still ESTIMATE |
+| **Through T1 DVT** | **about 7,000 to 13,500** (6,979 to 13,463) | up from about 6,000 to 11,800: the measurement route (Part D, 750 to 1,490 landed) and the BOM rise. About two thirds of Proto-A value is still ESTIMATE |
+
+If Matthew approves Part E in Proto-A: Proto-A rises by 775 to 1,117 landed (Part E goods 673.80 to 893.80); EVT falls by 453 to 492 (the VNA with shipping). ASSUMPTION: the EVT tool range of 1,432 to 2,452 already holds the spectrum analyser and a box, so only the VNA moves. Net program change about +283 to +664 (my arithmetic), which is mostly the box and the timing of the spectrum analyser.
 
 ## Cost roll-up per board revision
 
 | Revision | BOM | PCB/PCBA | Shipping and duties (ESTIMATE) | Tools | Total (CAD) |
 |---|---|---|---|---|---|
 | Tools (PR-001) | n/a | n/a | 15 to 25% | Essential 397 to 607 goods; Recommended 1,631 to 2,501; Advanced 2,065 to 2,195 | see phases |
-| Proto-A (dev kits, PR-002) | 379 to 510 goods for A and B; Navi kit 250 to 500 placeholder | n/a | 94 to 253 | Plan B tools 412 to 647 goods | **1,197 to 2,072** |
-| EVT (T1, 5 units) | 162.62 per unit parts x 5 = 813 (was 698) | 55.57 per unit x 5 = 278 | about 122 to 203 for boards (15 to 25% of parts) | EVT tools 1,432 to 2,452 goods plus deferred 643 to 673; shipping 15 to 25% | 3,637 to 6,256 with enclosure and respin reserve (300 to 800); the top-down range is unchanged because the BOM rise is CAD 116 and 1,091 stays inside section 9.2 |
+| Proto-A (dev kits, PR-002; Plan B-T0) | 416 to 547 goods for A and B (A1 now 133.91); Navi kit 250 to 500 placeholder; Part D 653.56 to 1,188.56 | n/a | 260 to 721 (15 to 25%) | Plan B tools 412 to 647 goods | **1,991 to 3,603** (Plan B without Part D: 1,239 to 2,117) |
+| EVT (T1, 5 units) | 182.94 per unit parts x 5 = 915 (was 813) | 61.71 per unit x 5 = 309 (was 278) | about 137 to 229 for boards (15 to 25% of parts) | EVT tools 1,432 to 2,452 goods plus deferred 643 to 673; shipping 15 to 25% | 3,778 to 6,410 with enclosure and respin reserve (300 to 800); the unit BOM now exceeds section 9.2's 800 to 1,100 line by 123 (1,223 for 5 units) |
 | DVT (T1, 5 to 10 units) | 5 x 160 to 10 x 220 | included in unit BOM | 100 to 300 | pre-compliance kit 200 to 600 | 1,210 to 3,450 |
 
 Cell A5 rule (REV-001 F34): dev-kit cells are bought only with a datasheet and a UN 38.3 summary [A].
 Chip-tag price (REQ-208, target at most CAD 2 at 10 or more [A]): ESTIMATE CAD 1 to 2.10 each from PR-002 line A8; unverified. WP-024.
 
-PR-002 line A1 is to change from the Nucleo-WB55 to a U5 kit (architecture section 11, FU-07). PR-002 is not edited in this update, so the PR-002 figures above are unchanged until it is; re-total Part A and Plan B when it is.
+PR-002 line A1 changed 2026-12-02 from the Nucleo-WB55RG (97.52) to the B-U585I-IOT02A (133.91, 441 in stock at Digi-Key.ca, read 2026-12-02): +36.39 on Part A. The radio-free NUCLEO-U575ZI-Q (39.56, 59 in stock) is listed as an alternative and is not counted. firmware-engineer confirms the pick.
