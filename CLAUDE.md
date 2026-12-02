@@ -4,7 +4,7 @@ Matthew Thompson owns this project and has the final say. Every agent follows th
 
 ## Current product
 
-A handheld that fuses three ideas: the **Flipper Zero** (offline hardware tools: Sub-GHz, NFC, RFID, IR, GPIO), the **Flipper One** (pocket Linux computer with networking and on-device AI) and the **PET** from Mega Man Battle Network (a personal terminal that houses an AI partner, the "Navi"). Codename: TBD.
+A handheld that fuses three ideas: the **Flipper Zero** (offline hardware tools: Sub-GHz, NFC, RFID, IR, GPIO), the **Flipper One** (pocket Linux computer with networking and on-device AI) and the **PET** from Mega Man Battle Network (a personal terminal that houses an AI partner, the "Navi"). Codename: **Hardline**.
 
 - Vision, references, risks and open questions: `docs/PROJECT_BRIEF.md`
 - Where things stand: `docs/STATUS.md`

@@ -2,7 +2,7 @@
 
 > Matthew: "I want this to be a fusion of a Flipper Zero, Flipper One and a Mega Man Battle Network world PET for a Net Navi."
 
-Codename: TBD. Phase: 1 (Requirements). Nothing below is a requirement until Matthew baselines `docs/requirements.md`.
+Codename: Hardline (chosen 2026-12-01; trademark screen in `docs/compliance/codename-hardline.md`). Phase: 1 (Requirements). Nothing below is a requirement until Matthew baselines `docs/requirements.md`.
 
 ## Reference devices (checked 2026-12-01)
 

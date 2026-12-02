@@ -1,6 +1,6 @@
 # Hardware Agent Network
 
-A professional hardware-development team built from Claude Code agents: one architect, an independent review board, 14 specialists and 4 workers, organised like a real hardware company. Its first project is a handheld that fuses the Flipper Zero, the Flipper One and a Mega Man Battle Network-style PET for an AI companion.
+A professional hardware-development team built from Claude Code agents: one architect, an independent review board, 14 specialists and 4 workers, organised like a real hardware company. Its first project is **Hardline**, a handheld that fuses the Flipper Zero, the Flipper One and a Mega Man Battle Network-style PET for an AI companion.
 
 ## How it works
 

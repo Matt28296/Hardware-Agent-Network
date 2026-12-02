@@ -21,7 +21,7 @@ The answers are Matthew's own. "Notes for chief-architect" lists open points, no
 | Purpose and vision | "Navigating the real life battle network world we are entering". |
 | Selling | Not decided yet: keep certification-friendly choices without committing. |
 | Repo licence | Decide later. |
-| Codename | Pending: Matthew asked for 10 options. |
+| Codename | Hardline, chosen from 10 options on 2026-12-01. |
 
 ## Notes for chief-architect
 

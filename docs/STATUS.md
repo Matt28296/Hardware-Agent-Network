@@ -10,15 +10,16 @@
 - Static and load checks passed on Claude Code 2.1.333: all 20 agents load, tool lists and permission rules apply.
 - Requirements interview completed: `docs/requirements-interview.md`.
 - Published: https://github.com/Matt28296/Hardware-Agent-Network (public).
+- Codename chosen: **Hardline**.
 
 ## In progress
 
-- Codename: Matthew is choosing from 10 options.
+- Trademark screen of "Hardline" (compliance-engineer): `docs/compliance/codename-hardline.md`.
 - Live smoke test (`docs/SMOKE_TEST.md`).
 
 ## Waiting on Matthew
 
-- Codename choice.
+- Nothing right now.
 
 ## Blockers
 
