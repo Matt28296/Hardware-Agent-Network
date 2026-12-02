@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="0" y="0" width="1180" height="760" fill="#141A20" stroke="none" stroke-width="1"/>
+<text x="20" y="28" font-size="14" fill="#EAF0F4" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">Companion look direction (original; name and final look are Matthew's decision, REQ-168). Sprites on a 96 x 96 grid, drawn here at 3x.</text>
+<polygon points="96.0,50.0 244.0,50.0 290.0,96.0 290.0,244.0 244.0,290.0 96.0,290.0 50.0,244.0 50.0,96.0" fill="#D7DEE4" stroke="#0B0E11" stroke-width="2" stroke-linejoin="miter"/>
+<polygon points="96.0,50.0 244.0,50.0 290.0,96.0 50.0,96.0" fill="#F2F6F8" stroke="#0B0E11" stroke-width="2" stroke-linejoin="miter"/>
+<polygon points="50.0,244.0 290.0,244.0 244.0,290.0 96.0,290.0" fill="#9AA8B4" stroke="#0B0E11" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="86" y="146" width="168" height="84" fill="#141A20" stroke="#0B0E11" stroke-width="2"/>
+<rect x="114" y="166" width="34" height="50" fill="#B5F03A" stroke="none" stroke-width="1"/>
+<rect x="192" y="166" width="34" height="50" fill="#B5F03A" stroke="none" stroke-width="1"/>
+<polygon points="26.0,176.0 44.0,156.0 44.0,204.0" fill="#9AA8B4" stroke="#0B0E11" stroke-width="2" stroke-linejoin="miter"/>
+<polygon points="314.0,176.0 296.0,156.0 296.0,204.0" fill="#9AA8B4" stroke="#0B0E11" stroke-width="2" stroke-linejoin="miter"/>
+<text x="170" y="324" font-size="13" fill="#EAF0F4" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">A  Facet (recommended)</text>
+<text x="170" y="342" font-size="10" fill="#A3B2BD" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">chamfered octagon head, bone body, lime eyes</text>
+<text x="170" y="356" font-size="10" fill="#A3B2BD" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">echoes the 45 degree hard line of the case</text>
+<polygon points="440.0,50.0 600.0,50.0 640.0,90.0 640.0,290.0 400.0,290.0 400.0,90.0" fill="#D7DEE4" stroke="#0B0E11" stroke-width="2" stroke-linejoin="miter"/>
+<polygon points="440.0,50.0 600.0,50.0 640.0,90.0 400.0,90.0" fill="#F2F6F8" stroke="#0B0E11" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="436" y="142" width="168" height="80" fill="#141A20" stroke="#0B0E11" stroke-width="2"/>
+<rect x="468" y="162" width="30" height="44" fill="#B5F03A" stroke="none" stroke-width="1"/>
+<rect x="542" y="162" width="30" height="44" fill="#B5F03A" stroke="none" stroke-width="1"/>
+<rect x="496" y="250" width="48" height="10" fill="#0B0E11" stroke="none" stroke-width="1"/>
+<text x="520" y="324" font-size="13" fill="#EAF0F4" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">B  Tag</text>
+<text x="520" y="342" font-size="10" fill="#A3B2BD" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">a living chip: keyed corner, slot-shaped mouth</text>
+<text x="520" y="356" font-size="10" fill="#A3B2BD" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">strong tie to the chip system, less warmth</text>
+<polygon points="770.0,110.0 810.0,50.0 850.0,90.0 890.0,90.0 930.0,50.0 970.0,110.0 980.0,210.0 940.0,280.0 800.0,280.0 760.0,210.0" fill="#D7DEE4" stroke="#0B0E11" stroke-width="2" stroke-linejoin="miter"/>
+<polygon points="810.0,50.0 850.0,90.0 770.0,110.0" fill="#9AA8B4" stroke="#0B0E11" stroke-width="2" stroke-linejoin="miter"/>
+<polygon points="930.0,50.0 890.0,90.0 970.0,110.0" fill="#9AA8B4" stroke="#0B0E11" stroke-width="2" stroke-linejoin="miter"/>
+<rect x="794" y="140" width="152" height="70" fill="#141A20" stroke="#0B0E11" stroke-width="2"/>
+<rect x="820" y="156" width="28" height="42" fill="#B5F03A" stroke="none" stroke-width="1"/>
+<rect x="892" y="156" width="28" height="42" fill="#B5F03A" stroke="none" stroke-width="1"/>
+<polygon points="856.0,230.0 884.0,230.0 870.0,246.0" fill="#0B0E11" stroke="#0B0E11" stroke-width="2" stroke-linejoin="miter"/>
+<text x="870" y="324" font-size="13" fill="#EAF0F4" text-anchor="middle" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">C  Cub</text>
+<text x="870" y="342" font-size="10" fill="#A3B2BD" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">small animal built from facets, ears show mood</text>
+<text x="870" y="356" font-size="10" fill="#A3B2BD" text-anchor="middle" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">warmest, most characterful, hardest to animate</text>
+<text x="20" y="470" font-size="12" fill="#EAF0F4" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">Eye parts for direction A (40 x 16 px each, 14 in the budget). Moods from t1-scripted-navi.md section 3.2. No amber or red anywhere in the companion.</text>
+<rect x="20" y="500" width="120" height="48" fill="#141A20" stroke="#3B4650" stroke-width="1"/>
+<rect x="42" y="508" width="26" height="32" fill="#B5F03A" stroke="none" stroke-width="1"/>
+<rect x="92" y="508" width="26" height="32" fill="#B5F03A" stroke="none" stroke-width="1"/>
+<text x="155" y="522" font-size="13" fill="#EAF0F4" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">idle</text>
+<text x="155" y="540" font-size="10" fill="#A3B2BD" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">calm default</text>
+<rect x="305" y="500" width="120" height="48" fill="#141A20" stroke="#3B4650" stroke-width="1"/>
+<rect x="325" y="504" width="30" height="40" fill="#B5F03A" stroke="none" stroke-width="1"/>
+<rect x="375" y="504" width="30" height="40" fill="#B5F03A" stroke="none" stroke-width="1"/>
+<text x="440" y="522" font-size="13" fill="#EAF0F4" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">attentive</text>
+<text x="440" y="540" font-size="10" fill="#A3B2BD" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">tall, taking notice</text>
+<rect x="590" y="500" width="120" height="48" fill="#141A20" stroke="#3B4650" stroke-width="1"/>
+<rect x="610" y="518" width="30" height="12" fill="#52D0EC" stroke="none" stroke-width="1"/>
+<rect x="660" y="518" width="30" height="12" fill="#52D0EC" stroke="none" stroke-width="1"/>
+<text x="725" y="522" font-size="13" fill="#EAF0F4" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">working</text>
+<text x="725" y="540" font-size="10" fill="#A3B2BD" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">slits, scanning</text>
+<rect x="875" y="500" width="120" height="48" fill="#141A20" stroke="#3B4650" stroke-width="1"/>
+<rect x="897" y="514" width="26" height="26" fill="#B5F03A" stroke="none" stroke-width="1"/>
+<polygon points="895.0,506.0 925.0,506.0 925.0,512.0 895.0,516.0" fill="#EAF0F4" stroke="#EAF0F4" stroke-width="1" stroke-linejoin="miter"/>
+<rect x="947" y="514" width="26" height="26" fill="#B5F03A" stroke="none" stroke-width="1"/>
+<polygon points="945.0,506.0 975.0,506.0 975.0,512.0 945.0,516.0" fill="#EAF0F4" stroke="#EAF0F4" stroke-width="1" stroke-linejoin="miter"/>
+<text x="1010" y="522" font-size="13" fill="#EAF0F4" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">alert</text>
+<text x="1010" y="540" font-size="10" fill="#A3B2BD" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">brow down, gate or warning</text>
+<rect x="20" y="620" width="120" height="48" fill="#141A20" stroke="#3B4650" stroke-width="1"/>
+<polygon points="42.0,654.0 48.0,636.0 62.0,636.0 68.0,654.0 60.0,654.0 55.0,644.0 50.0,654.0" fill="#B5F03A" stroke="#B5F03A" stroke-width="1" stroke-linejoin="miter"/>
+<polygon points="92.0,654.0 98.0,636.0 112.0,636.0 118.0,654.0 110.0,654.0 105.0,644.0 100.0,654.0" fill="#B5F03A" stroke="#B5F03A" stroke-width="1" stroke-linejoin="miter"/>
+<text x="155" y="642" font-size="13" fill="#EAF0F4" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">pleased</text>
+<text x="155" y="660" font-size="10" fill="#A3B2BD" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">happy arcs</text>
+<rect x="305" y="620" width="120" height="48" fill="#141A20" stroke="#3B4650" stroke-width="1"/>
+<rect x="327" y="644" width="26" height="16" fill="#A5B2BD" stroke="none" stroke-width="1"/>
+<rect x="377" y="644" width="26" height="16" fill="#A5B2BD" stroke="none" stroke-width="1"/>
+<text x="440" y="642" font-size="13" fill="#EAF0F4" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">concerned</text>
+<text x="440" y="660" font-size="10" fill="#A3B2BD" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">lowered, steady</text>
+<rect x="590" y="620" width="120" height="48" fill="#141A20" stroke="#3B4650" stroke-width="1"/>
+<rect x="612" y="648" width="26" height="5" fill="#7A8A96" stroke="none" stroke-width="1"/>
+<rect x="662" y="648" width="26" height="5" fill="#7A8A96" stroke="none" stroke-width="1"/>
+<text x="725" y="642" font-size="13" fill="#EAF0F4" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">sleepy</text>
+<text x="725" y="660" font-size="10" fill="#A3B2BD" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">thin lines</text>
+<rect x="875" y="620" width="120" height="48" fill="#141A20" stroke="#3B4650" stroke-width="1"/>
+<rect x="897" y="628" width="26" height="28" fill="#B39DFF" stroke="none" stroke-width="1"/>
+<rect x="947" y="634" width="26" height="28" fill="#B39DFF" stroke="none" stroke-width="1"/>
+<text x="1010" y="642" font-size="13" fill="#EAF0F4" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">curious</text>
+<text x="1010" y="660" font-size="10" fill="#A3B2BD" text-anchor="start" font-weight="normal" font-family="DejaVu Sans, Arial, sans-serif">one eye higher</text>
+<text x="20" y="700" font-size="11" fill="#EAF0F4" text-anchor="start" font-weight="bold" font-family="DejaVu Sans, Arial, sans-serif">Companion palette (16 entries, RGB565 on device): key, outline, 4 greys, graphite, visor, 3 eye colours, 4 spare. Amber and red are excluded.</text>
+<rect x="20" y="714" width="46" height="30" fill="#0B0E11" stroke="#888" stroke-width="1"/>
+<rect x="70" y="714" width="46" height="30" fill="#2B2F36" stroke="#888" stroke-width="1"/>
+<rect x="120" y="714" width="46" height="30" fill="#5A6672" stroke="#888" stroke-width="1"/>
+<rect x="170" y="714" width="46" height="30" fill="#9AA8B4" stroke="#888" stroke-width="1"/>
+<rect x="220" y="714" width="46" height="30" fill="#D7DEE4" stroke="#888" stroke-width="1"/>
+<rect x="270" y="714" width="46" height="30" fill="#F2F6F8" stroke="#888" stroke-width="1"/>
+<rect x="320" y="714" width="46" height="30" fill="#141A20" stroke="#888" stroke-width="1"/>
+<rect x="370" y="714" width="46" height="30" fill="#B5F03A" stroke="#888" stroke-width="1"/>
+<rect x="420" y="714" width="46" height="30" fill="#6F9A1E" stroke="#888" stroke-width="1"/>
+<rect x="470" y="714" width="46" height="30" fill="#52D0EC" stroke="#888" stroke-width="1"/>
+<rect x="520" y="714" width="46" height="30" fill="#B39DFF" stroke="#888" stroke-width="1"/>
+<rect x="570" y="714" width="46" height="30" fill="#A5B2BD" stroke="#888" stroke-width="1"/>
+<rect x="620" y="714" width="46" height="30" fill="#7A8A96" stroke="#888" stroke-width="1"/>
+<rect x="670" y="714" width="46" height="30" fill="#3B4650" stroke="#888" stroke-width="1"/>
+<rect x="720" y="714" width="46" height="30" fill="#EAF0F4" stroke="#888" stroke-width="1"/>
+<rect x="770" y="714" width="46" height="30" fill="#1F2830" stroke="#888" stroke-width="1"/>
+</svg>

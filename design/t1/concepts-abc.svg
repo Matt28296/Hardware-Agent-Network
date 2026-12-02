@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="1180" height="760" fill="#F6F7F9"/>
+<text x="20.0" y="28.0" font-size="14" fill="#111" text-anchor="bold" font-weight="normal" >T1 concepts (sketches, not to the same scale as the dimensioned layout). Recommended: A.</text>
+<polygon points="76.0,50.0 181.6,50.0 220.0,88.4 220.0,386.0 204.0,402.0 76.0,402.0 60.0,386.0 60.0,66.0" fill="#2B2F36" stroke="#A8DE2C" stroke-width="3" opacity="1"/>
+<polygon points="108.0,50.0 181.6,50.0 220.0,88.4 220.0,98.0 108.0,98.0" fill="#F39C12" stroke="#E67E22" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
+<rect x="88.8" y="145.7" width="102.4" height="135.7" rx="0" fill="#0E1114" stroke="#B5F03A" stroke-width="1" opacity="1"/>
+<circle cx="106.4" cy="325.2" r="35.2" fill="#1C1F25" stroke="#666" stroke-width="1"/>
+<circle cx="183.2" cy="302.8" r="10.9" fill="#1C1F25" stroke="#666" stroke-width="1"/>
+<circle cx="183.2" cy="354.0" r="26.6" fill="#A8DE2C" stroke="#6F9A1E" stroke-width="1"/>
+<text x="140.0" y="427.6" font-size="12" fill="#111" text-anchor="middle" font-weight="bold" >A  Crest (portrait, right-hand bias)</text>
+<polygon points="396.0,50.0 501.6,50.0 540.0,88.4 540.0,398.8 524.0,414.8 396.0,414.8 380.0,398.8 380.0,66.0" fill="#2B2F36" stroke="#A8DE2C" stroke-width="3" opacity="1"/>
+<polygon points="428.0,50.0 501.6,50.0 540.0,88.4 540.0,98.0 428.0,98.0" fill="#F39C12" stroke="#E67E22" stroke-width="1" opacity="0.3" stroke-dasharray="4,3"/>
+<rect x="408.8" y="145.7" width="102.4" height="135.7" rx="0" fill="#0E1114" stroke="#B5F03A" stroke-width="1" opacity="1"/>
+<circle cx="460.0" cy="325.2" r="32.0" fill="#1C1F25" stroke="#666" stroke-width="1"/>
+<circle cx="410.4" cy="382.8" r="10.9" fill="#1C1F25" stroke="#666" stroke-width="1"/>
+<circle cx="509.6" cy="382.8" r="19.8" fill="#A8DE2C" stroke="#6F9A1E" stroke-width="1"/>
+<text x="460.0" y="440.4" font-size="12" fill="#111" text-anchor="middle" font-weight="bold" >B  Twin-pad (ambidextrous)</text>
+<polygon points="676.0,50.0 973.6,50.0 1012.0,88.4 1012.0,194.0 996.0,210.0 676.0,210.0 660.0,194.0 660.0,66.0" fill="#2B2F36" stroke="#A8DE2C" stroke-width="3" opacity="1"/>
+<rect x="778.4" y="62.8" width="104.5" height="78.8" rx="0" fill="#0E1114" stroke="#B5F03A" stroke-width="1" opacity="1"/>
+<circle cx="717.6" cy="130.0" r="32.0" fill="#1C1F25" stroke="#666" stroke-width="1"/>
+<circle cx="948.0" cy="107.6" r="10.9" fill="#1C1F25" stroke="#666" stroke-width="1"/>
+<circle cx="967.2" cy="152.4" r="19.2" fill="#A8DE2C" stroke="#6F9A1E" stroke-width="1"/>
+<text x="836.0" y="261.2" font-size="12" fill="#111" text-anchor="middle" font-weight="bold" >C  Landscape grip (two-handed)</text>
+<text x="20.0" y="500.0" font-size="10" fill="#111" text-anchor="start" font-weight="bold" ></text>
+<text x="190.0" y="500.0" font-size="10" fill="#111" text-anchor="start" font-weight="bold" >A  Crest</text>
+<text x="450.0" y="500.0" font-size="10" fill="#111" text-anchor="start" font-weight="bold" >B  Twin-pad</text>
+<text x="710.0" y="500.0" font-size="10" fill="#111" text-anchor="start" font-weight="bold" >C  Landscape</text>
+<text x="20.0" y="524.0" font-size="10" fill="#111" text-anchor="start" font-weight="bold" >Body</text>
+<text x="190.0" y="524.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >110 x 50 x 24</text>
+<text x="450.0" y="524.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >114 x 50 x 24</text>
+<text x="710.0" y="524.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >110 x 50 x 24 (held sideways)</text>
+<text x="20.0" y="548.0" font-size="10" fill="#111" text-anchor="start" font-weight="bold" >One-handed use</text>
+<text x="190.0" y="548.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Yes; Confirm is a deliberate reach</text>
+<text x="450.0" y="548.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Yes; D-pad centred</text>
+<text x="710.0" y="548.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Poor: two thumbs needed</text>
+<text x="20.0" y="572.0" font-size="10" fill="#111" text-anchor="start" font-weight="bold" >Left-handed use</text>
+<text x="190.0" y="572.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Reachable, not optimised</text>
+<text x="450.0" y="572.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Same reach for both hands</text>
+<text x="710.0" y="572.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Good (two-handed)</text>
+<text x="20.0" y="596.0" font-size="10" fill="#111" text-anchor="start" font-weight="bold" >Zone A / display clearance</text>
+<text x="190.0" y="596.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Forehead 25 mm</text>
+<text x="450.0" y="596.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Forehead 25 mm</text>
+<text x="710.0" y="596.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Antenna on a short edge, easier</text>
+<text x="20.0" y="620.0" font-size="10" fill="#111" text-anchor="start" font-weight="bold" >Cost</text>
+<text x="190.0" y="620.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Baseline</text>
+<text x="450.0" y="620.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >+4 mm long; guard O 12</text>
+<text x="710.0" y="620.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Panel rotated in firmware</text>
+<text x="20.0" y="644.0" font-size="10" fill="#111" text-anchor="start" font-weight="bold" >Verdict</text>
+<text x="190.0" y="644.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Recommended</text>
+<text x="450.0" y="644.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Pick if left-handed use matters</text>
+<text x="710.0" y="644.0" font-size="10" fill="#111" text-anchor="start" font-weight="normal" >Rejected: fails one-handed use</text>
+</svg>
