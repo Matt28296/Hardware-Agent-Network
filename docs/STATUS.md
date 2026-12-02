@@ -51,7 +51,15 @@
   - BOM re-based: 52 lines, CAD 244.65 per unit for a 5-unit build (over the CAD 220 range top, under REQ-010's CAD 264 trigger; O-13) and CAD 540 one-off; 36% of the value verified.
   - Active-use battery life re-based to about 9.2 h (7.4 h at full backlight) against the 8 h target; charge about 3.1 h worst case.
   - Proto-A: Plan B plus the Tier 0 kit is CAD 1,991–3,603 landed against the CAD 2,500 envelope (PR-002 Parts A to E, PENDING).
-  - Delta review REV-003a running.
+  - REV-003a (delta review): **FAIL**, 0 Blocker, 1 Major, 8 Minor, 7 Notes. All six REV-003 Majors closed; the new Major: the isolation switches sat on the always-on rail and cut standby to 6 to 12 days.
+- **REV-003a fix round, 2026-12-02:**
+  - Isolation switches moved to a gated 3V3_ISO rail that is off in standby (ADR-0006 revision 3): standby 141.5 days worst case; +CAD 3.98 a unit and two MCU pins (105 used, 8 spare).
+  - The cell's first real price: CAD 38.79 (Farnell), up from a CAD 16.26 placeholder. BOM 53 lines, CAD 267.58 a unit for a 5-unit build and CAD 568.35 one-off; 47% of the value verified. That is CAD 3.58 over REQ-010's CAD 264 trigger, recorded in ADR-0019 (O-13). From CPC (2 in stock; shipping to Canada unconfirmed) it would be about CAD 251.
+  - The cell has a 28-week lead at Farnell (about mid-June 2027, after the planned EVT order of about 2027-03-05), so the cell source is now a schedule risk (R-04).
+  - PR-002 line A1 is the radio-free NUCLEO-U575ZI-Q (CAD 39.56, saving CAD 94.35); board facts in `docs/research/2026-12-02-nucleo-u575zi-q.md`. The board has no microSD socket, so the spike's FAT card needs a breakout.
+  - Power budget re-run with the STM32U585, the 256 mW backlight and every always-on item: P1 141.5 days and P2 9.19 h worst case; worst-case charge current 0.898 A.
+  - Plan, risks and budget aligned; forecast through T1 DVT about CAD 7,000 to 13,500.
+  - Requirements 1.0.4: open decisions O-9b and O-13 restated; no requirement text changed.
 - **Check V1b at the G2 gate (2026-12-02, main session, for compliance-engineer to log in the WP-014 memo):** no order under Radiocommunication Act s.5.01 found. The Canada Gazette Part II consolidated index to 2026-06-30 lists only Radiocommunication Act exemption orders and the section 12 commencement order (https://gazette.gc.ca/rp-pr/p2/2026/2026-06-30-c2/pdf/g2-160c2-eng.pdf, search extract). The indexes of the five Part II issues after 2026-09-21 (2026-09-23, 10-07, 10-21, 11-04 and 11-18, listed at https://gazette.gc.ca/rp-pr/p2/2026/index-eng.html) contain no instrument under the Radiocommunication Act. Not checked: ISED's own list of orders, a device list incorporated by reference (s.5.02), and the 2026-12-02 issue if published today.
 
 - **Phase 1 gate, 2026-12-02.** REV-002 (design-review-board, `docs/reviews/REV-002-requirements-delta.md`): PASS WITH ACTIONS, 0 Blocker, 0 Major, 11 Minor (F36–F46), 6 Notes (F47–F52); all 35 REV-001 findings closed or assigned. Matthew's advance sign-off was conditional on REV-002 passing; with no Blocker or Major open, the lead session treated the condition as met and baselined v1.0. Matthew can say otherwise. O-2 stands at its default. Actions F36–F46 go into v1.0.1 (WP-023). Notable notes: F47, uncertified NFC, 125 kHz and Sub-GHz front-ends can't be used over the air on EVT boards until checks V4 and V6 close, which makes the ISED enquiry (O-5) time-critical; F48, the STM32WB55's built-in Bluetooth radio would be an uncertified transmitter on the T1 board; F52, O-7's default conflicts with the charter's repo layout for RF schematics and firmware.
@@ -64,14 +72,13 @@
 
 ## In progress
 
-- REV-003a (WP-042, design-review-board): **FAIL, 0 Blocker, 1 Major, 8 Minor, 7 Notes** (commit 048e657). All six REV-003 Majors are closed. New Major R3a-F01: the two SN74CB3Q3245 isolation switches sit on the always-on rail and draw 1 mA typical, 2 mA maximum each, which no budget counted; P1 standby falls to 11.6 days (6.0 at maximum) against REQ-305's 14. Fifteen of the 16 ADRs can be signed now; ADR-0006 and O-9b wait for REV-003b.
-- Fix round for REV-003b: electrical-lead and power-engineer (R3a-F01, both routes: switches off in standby, or a low-current part; R3a-F09 cell price; R3a-F10; R3a-F15), program-manager (R3a-F05, F06, F08: plan and risks aligned; PR-002 line A1 to the radio-free NUCLEO-U575ZI-Q, CAD 39.56). The architect reworded §9 item 2 (R3a-F02) and restates O-9b, ADR-0006 and X-46 when the engineers report. REV-003b (WP-043) then checks those files only.
+- **Architecture gate (G2) ready for Matthew's sign-off.** REV-003b (WP-043, design-review-board, `docs/reviews/REV-003b-architecture-delta.md`): **PASS WITH ACTIONS**, 0 Blocker, 0 Major, 3 Minor, 3 Notes. Its three Minors are applied (ADR-0006 tests 1 to 8; the ICHG cap lowered to 896 mA in ADR-0013; the 3V3_ISO firmware, power and test work assigned to FU-01, FU-02, FU-05 and FU-06). All of ADR-0003 to ADR-0019 can be signed.
 - Live smoke test (`docs/SMOKE_TEST.md`): the full architect → specialist → worker chain still needs a run in Matthew's Claude Code (in this cloud session specialists cannot spawn workers).
 
 ## Waiting on Matthew
 
 The full list with recommendations and defaults is `docs/architecture.md` §9; requirements §10.2 holds O-1 to O-14. Needed for the G2 gate:
-- Sign the architecture: ADR-0003 to ADR-0018 except ADR-0006 can be signed now (REV-003a); ADR-0006 and O-9b after REV-003b.
+- Sign the architecture: ADR-0003 to ADR-0019 (REV-003b PASS WITH ACTIONS). ADR-0019 records the BOM over REQ-010's trigger and goes with O-13.
 - Accept two G2 entry criteria as conditions (BOM verified to 80% before the EVT purchase request; WP-014 part 2 before PR-002 Part B, FU-03 part 2 and the first conducted RF test, while Parts D and E keep their own gates: REV-003a R3a-F02).
 - Accept readings C-01 (20 fps for a 120 × 120 companion region) and C-02 (a picture within 300 ms from a dark screen).
 - Accept check V1b as complete for G2 with its residuals.
@@ -92,9 +99,10 @@ Other open items: O-1, O-3, O-4, O-6 (write firmware fresh: recommended), O-11, 
 
 ## Next
 
-1. REV-003b (WP-043): delta check of the R3a-F01 fix, the R3a-F02 wording and the program updates. Then the G2 sign-off pack goes to Matthew.
+1. Matthew signs G2 (the list under "Waiting on Matthew"). Then Phase 3 (Proto-A) starts.
 2. Matthew: the G2 decisions (architecture §9 items 1, 2, 8, 9 and 14; O-2; D-09); the ISED letter (O-5); the Proto-A plan and PR-001 and PR-002 Parts A and D by about 2026-12-16.
-3. WP-025 (FU-02): T1 BOM verified to 80% before the EVT purchase request. JLCPCB's instant quotes need a browser session.
-4. WP-036 (FU-08): WP-014 part 2 (TX limits table) and rulings A0 and B. A0 gates PR-002 Part D.
-5. After G2: the Phase 3 (Proto-A) follow-ups WP-029 to WP-041. The board-area study FU-04 (WP-032) is the highest schedule risk (R-27).
-6. Before any public launch or sale: pick a real brand name with professional trademark clearance, and re-run the CIPO, USPTO and EUIPO checks from a browser.
+3. WP-025 (FU-02): T1 BOM verified to 80% before the EVT purchase request, on one pricing basis (REV-003b R3b-F04). JLCPCB's instant quotes need a browser session. The cell is now a schedule item: Farnell quotes a 28-week lead (about mid-June 2027, after the planned EVT order of about 2027-03-05); sourcing-scout checks CPC's route to Canada and asks Varta or Novapart for a quote.
+4. PR-002 Part A before it goes to Matthew: add a microSD breakout for the NUCLEO-U575ZI-Q (it has no socket) and confirm the X-NUCLEO-NFC08A1 fit (program-manager, electrical-lead).
+5. WP-036 (FU-08): WP-014 part 2 (TX limits table) and rulings A0 and B. A0 gates PR-002 Part D.
+6. After G2: the Phase 3 (Proto-A) follow-ups WP-029 to WP-041. The board-area study FU-04 (WP-032) is the highest schedule risk (R-27).
+7. Before any public launch or sale: pick a real brand name with professional trademark clearance, and re-run the CIPO, USPTO and EUIPO checks from a browser.
