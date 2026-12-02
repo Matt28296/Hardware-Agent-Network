@@ -42,6 +42,7 @@
   - WP-009 (industrial-designer): `design/t1/` form concepts A (portrait, recommended), B (ambidextrous, 4 mm longer) and C (landscape, rejected), controls and ergonomics, UX flows for every chip kind and the confirm gate, and the screen visual spec.
   - WP-010 (mechanical-engineer): `mechanical/t1/` parametric build123d enclosure, 13 printed parts, each valid, watertight and support-free; STEP, STL and 3MF exports; body 50 × 110 × 23.15 mm and about 109 g, inside REQ-351. Board outline 45 × 105 mm (DXF). Open: the board area may not close, GPIO socket versus display height, microSD versus switch overlap, slot detent and contacts not yet designed, cell thickness unread.
 - Two server restarts stopped agents partway; each was resumed from its transcript.
+- **Check V1b at the G2 gate (2026-12-02, main session, for compliance-engineer to log in the WP-014 memo):** no order under Radiocommunication Act s.5.01 found. The Canada Gazette Part II consolidated index to 2026-06-30 lists only Radiocommunication Act exemption orders and the section 12 commencement order (https://gazette.gc.ca/rp-pr/p2/2026/2026-06-30-c2/pdf/g2-160c2-eng.pdf, search extract). The indexes of the five Part II issues after 2026-09-21 (2026-09-23, 10-07, 10-21, 11-04 and 11-18, listed at https://gazette.gc.ca/rp-pr/p2/2026/index-eng.html) contain no instrument under the Radiocommunication Act. Not checked: ISED's own list of orders, a device list incorporated by reference (s.5.02), and the 2026-12-02 issue if published today.
 
 - **Phase 1 gate, 2026-12-02.** REV-002 (design-review-board, `docs/reviews/REV-002-requirements-delta.md`): PASS WITH ACTIONS, 0 Blocker, 0 Major, 11 Minor (F36–F46), 6 Notes (F47–F52); all 35 REV-001 findings closed or assigned. Matthew's advance sign-off was conditional on REV-002 passing; with no Blocker or Major open, the lead session treated the condition as met and baselined v1.0. Matthew can say otherwise. O-2 stands at its default. Actions F36–F46 go into v1.0.1 (WP-023). Notable notes: F47, uncertified NFC, 125 kHz and Sub-GHz front-ends can't be used over the air on EVT boards until checks V4 and V6 close, which makes the ISED enquiry (O-5) time-critical; F48, the STM32WB55's built-in Bluetooth radio would be an uncertified transmitter on the T1 board; F52, O-7's default conflicts with the charter's repo layout for RF schematics and firmware.
 
@@ -53,8 +54,9 @@
 
 ## In progress
 
-- WP-018 architecture document, ADRs and cross-domain decisions (chief-architect).
-- Next: REV-003, the architecture-gate review (design-review-board). The architecture gate needs Matthew's sign-off.
+- WP-028 REV-003, the architecture-gate review (design-review-board), of `docs/architecture.md` and ADR-0003 to ADR-0018 (WP-018, delivered).
+- Risk register refresh and follow-up numbering (program-manager).
+- The architecture gate (G2) then needs Matthew's sign-off. Unmet entry criteria: BOM verified share 28.5% (target 80%; needs JLCPCB's instant quote), WP-014 part 2 (TX limits), and the verification matrix regenerated for requirements 1.0.2.
 - Live smoke test (`docs/SMOKE_TEST.md`): the full architect → specialist → worker chain still needs a run in Matthew's Claude Code (in this cloud session specialists cannot spawn workers).
 
 ## Waiting on Matthew
