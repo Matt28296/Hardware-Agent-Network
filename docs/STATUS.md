@@ -34,7 +34,12 @@
   - WP-021 (compliance-engineer): names screen (Navi, NetNavi, Battle Chip and PET are HIGH risk as product names; "chip" and "link chip" LOW; official registers unreachable) and the licence register (GPL-3.0 firmware would conflict with firmware region locks if a unit were ever given or sold; a lawyer's question).
   - WP-022 (edge-ai-engineer): `docs/navi/` behaviour spec, eval-suite design and the T1 scripted companion's state machine.
   - Concept renders relabelled: product-facing labels say "chip" (REQ-421).
-- A server restart stopped WP-019, WP-005, WP-020 and WP-023 partway; all four were resumed from their transcripts.
+  - WP-019 (electrical-lead): `docs/hardware/block-diagram.md`, `docs/hardware/part-selection-t1.md` (proposed ADR-T1-01 to 05), `docs/interfaces/t1-buses.md`. The T1 MCU becomes the radio-free STM32U585ZIT6, which removes the uncertified Bluetooth radio (F48) and the STM32WB55 stock problem; the NFC chip is the ST25R3916B in the active AQET package; the display basis is the Orient AFR240320A0-2.0INTM. BOM: 44 lines, CAD 218.19 per unit for a 5-unit build (CAD 1.81 under the CAD 220 top) and CAD 487 one-off, 29% of the value verified.
+  - WP-005 (power-engineer): `docs/hardware/power-architecture.md` and `power-budget.md`, checked by `tools/power_budget.py`. Recommended cell: Varta LPP 523450 S PCM W (1,320–1,400 mAh, 10 k NTC, IEC 62133 and UN 38.3 in its datasheet), which needs a 54 × 36.5 × 8.5 mm bay. Battery life about 230 days in standby and 14.3 h in active use against 8 h; charge 2.0–2.4 h. The 125 kHz front end needs a 5 V rail; one radio transmits at a time (an RF arbiter) to stay under the cell's 2 A protection limit.
+  - WP-020 (firmware-engineer): `docs/firmware/` architecture (TrustZone split, one policy path for Table 8.4a, MCU-drawn confirm prompt, default-deny TX table, update and recovery design), chip format v1, and `firmware/mcu/lib/chipfmt` with host tests that pass (4,492 checks under sanitizers and fuzzing, re-run by the lead session). Recommends writing the firmware fresh rather than reusing Flipper code (O-6).
+  - WP-027 (ui-engineer): `docs/ui/` LVGL 9 plus a small secure renderer for the confirm layer; the panel limits full-screen redraw to about 12 fps, so the companion area is 120 × 120 at 20 fps.
+  - WP-023 (chief-architect): requirements 1.0.1, REV-002's actions applied (231 requirements; new open decision O-8 on the charter's repo layout for private RF work).
+- Two server restarts stopped agents partway; each was resumed from its transcript.
 
 - **Phase 1 gate, 2026-12-02.** REV-002 (design-review-board, `docs/reviews/REV-002-requirements-delta.md`): PASS WITH ACTIONS, 0 Blocker, 0 Major, 11 Minor (F36–F46), 6 Notes (F47–F52); all 35 REV-001 findings closed or assigned. Matthew's advance sign-off was conditional on REV-002 passing; with no Blocker or Major open, the lead session treated the condition as met and baselined v1.0. Matthew can say otherwise. O-2 stands at its default. Actions F36–F46 go into v1.0.1 (WP-023). Notable notes: F47, uncertified NFC, 125 kHz and Sub-GHz front-ends can't be used over the air on EVT boards until checks V4 and V6 close, which makes the ISED enquiry (O-5) time-critical; F48, the STM32WB55's built-in Bluetooth radio would be an uncertified transmitter on the T1 board; F52, O-7's default conflicts with the charter's repo layout for RF schematics and firmware.
 
@@ -46,8 +51,8 @@
 
 ## In progress
 
-- Resumed after the restart: WP-019 T1 block diagram, part selection and bus map (electrical-lead); WP-005 T1 power architecture and budget (power-engineer); WP-020 MCU firmware architecture, chip format v1 and the chip-format library (firmware-engineer); WP-023 requirements v1.0.1 (chief-architect).
-- Next: WP-009 industrial design and WP-010 mechanical (they need WP-019's and WP-005's display, cell and slot choices); then WP-018 architecture document with the ADRs, and REV-003 at the architecture gate, which needs Matthew's sign-off.
+- WP-009 T1 industrial design, controls and UX flows (industrial-designer) and WP-010 T1 enclosure CAD and board outline (mechanical-engineer), resumed after the second restart.
+- Next: WP-018 architecture document and ADRs (chief-architect), then REV-003, the architecture-gate review (design-review-board). The architecture gate needs Matthew's sign-off.
 - Live smoke test (`docs/SMOKE_TEST.md`): the full architect → specialist → worker chain still needs a run in Matthew's Claude Code (in this cloud session specialists cannot spawn workers).
 
 ## Waiting on Matthew
