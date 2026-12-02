@@ -25,6 +25,17 @@
 
 - **Baseline decisions, 2026-12-02.** Matthew accepted every recommended option for Q1 to Q8 ("Please proceed"): three tiers on one core platform; T1 core board first, with the Navi on a tethered dev kit; a Proto-A envelope of CAD 2,500 (REV-001 F13 puts Proto-A at about 2,400–4,300 with PR-001's tools, so the program-manager reconciles and any overrun comes back to him; every purchase still needs his approval); Canada only for prototypes; colour display with an animated, scripted Navi on T1; chip slot plus tap; T3 with 1080p60 video as Must and 4K60, touchpad and headset jack as Should; NFC-only chips first, with contacts reserved in the slot. He also asked for the agents to carry the design through hardware and firmware, and gave his Phase 1 sign-off in advance, conditional on REV-002 passing.
 
+- **Phase 2 deliverables, 2026-12-02:**
+  - WP-004 (program-manager): `docs/plan.md` (phases, gates, work-package register; numbers issue from WP-024), `docs/risks.md` (25 risks, 5 red: STM32WB55 and ST25R3916B stock, the cell, no over-the-air NFC tests before V4 and V6, and more than one new risk carried into EVT), budget update, and `docs/purchasing/PR-002-proto-a-dev-kits.md` (PENDING). Proto-A with PR-001 and PR-002 as written is CAD 2,437–3,801, over the 2,500 envelope; Plan B (bench supply, VNA and SDR deferred to EVT) is CAD 1,197–2,072 and fits. About two thirds of Plan B's value is ESTIMATE.
+  - WP-007 (embedded-linux-engineer): `docs/linux/platform-survey.md`. Tethered Navi dev kit: Radxa ROCK 4D 8 GB (EUR 74.50 at one shop, out of stock; re-check before approval). The T3 price-anchor module does not bring out T3's I/O on its own (F31). Root can change the Wi-Fi region on stock Linux and no fix is proven (F50), so REQ-419(c) needs rewording or a radio co-processor (WP-018).
+  - WP-008 (rf-engineer): `docs/hardware/rf-plan.md`, architecture only. 868 MHz receive-only; one CC1101 may not cover all three bands well; the 32nd harmonic of 13.56 MHz lands at 433.92 MHz; a printed 125 kHz coil has low Q, so a wound coil and a ferrite of at least 34 × 34 mm are proposed; a conducted-test setup with a proposed leakage threshold. TI and ST datasheet pages were blocked, so several values are ASSUMPTION.
+  - WP-011 (security-engineer): `docs/security/` tool specs, fixed-code classification (allow-list empty until evidence packs are signed), threat model, negative tests NT-001 to NT-154.
+  - WP-012 (test-engineer): verification matrix for all 229 requirements, 60 Table 8.4a cases, Proto-A bring-up plan, `test/tools/` scripts.
+  - WP-021 (compliance-engineer): names screen (Navi, NetNavi, Battle Chip and PET are HIGH risk as product names; "chip" and "link chip" LOW; official registers unreachable) and the licence register (GPL-3.0 firmware would conflict with firmware region locks if a unit were ever given or sold; a lawyer's question).
+  - WP-022 (edge-ai-engineer): `docs/navi/` behaviour spec, eval-suite design and the T1 scripted companion's state machine.
+  - Concept renders relabelled: product-facing labels say "chip" (REQ-421).
+- A server restart stopped WP-019, WP-005, WP-020 and WP-023 partway; all four were resumed from their transcripts.
+
 - **Phase 1 gate, 2026-12-02.** REV-002 (design-review-board, `docs/reviews/REV-002-requirements-delta.md`): PASS WITH ACTIONS, 0 Blocker, 0 Major, 11 Minor (F36–F46), 6 Notes (F47–F52); all 35 REV-001 findings closed or assigned. Matthew's advance sign-off was conditional on REV-002 passing; with no Blocker or Major open, the lead session treated the condition as met and baselined v1.0. Matthew can say otherwise. O-2 stands at its default. Actions F36–F46 go into v1.0.1 (WP-023). Notable notes: F47, uncertified NFC, 125 kHz and Sub-GHz front-ends can't be used over the air on EVT boards until checks V4 and V6 close, which makes the ISED enquiry (O-5) time-critical; F48, the STM32WB55's built-in Bluetooth radio would be an uncertified transmitter on the T1 board; F52, O-7's default conflicts with the charter's repo layout for RF schematics and firmware.
 
 - Requirements v1.0-rc1 (WP-016, chief-architect): 229 requirements (191 kept, 38 new); Matthew's Q1–Q8 answers folded in and recorded in `docs/decisions/ADR-0002-baseline-decisions.md`; all 35 REV-001 findings closed or assigned to a work package; WP-014's legal changes adopted (REQ-404 rewrite; REQ-417: no over-the-air transmission from uncertified radios, chip reading included, until a legal basis is recorded; REQ-418 receive features; REQ-420 conducted-only lab test mode). Work packages renumbered: WP-017 REV-002, WP-018 architecture, WP-019 T1 block diagram and parts, WP-020 MCU firmware architecture, WP-021 name and licence screen, WP-022 Navi behaviour spec. Proto-A through T1 DVT is now estimated at CAD 6,300–12,400.
@@ -35,13 +46,18 @@
 
 ## In progress
 
-- Phase 2 wave 1 (started 2026-12-02): WP-019 T1 block diagram, part selection and bus map (electrical-lead); WP-005 T1 power architecture and budget (power-engineer); WP-008 T1 RF plan, architecture only (rf-engineer); WP-020 MCU firmware architecture, chip format v1 and a host-tested chip-format library (firmware-engineer); WP-004 plan, risk register, budget and PR-002 Proto-A dev kits (program-manager); WP-007 Linux platform survey and the tethered Navi dev kit (embedded-linux-engineer); WP-023 requirements v1.0.1 with REV-002's actions (chief-architect).
-- Wave 2 next: WP-009 industrial design, WP-010 mechanical, WP-011 security, WP-012 test, WP-021 names and licence screen, WP-022 Navi behaviour spec; then WP-018 architecture document and the architecture-gate review.
-- Live smoke test (`docs/SMOKE_TEST.md`): the specialist tier is verified; the full architect → specialist → worker chain still needs a run in Matthew's Claude Code.
+- Resumed after the restart: WP-019 T1 block diagram, part selection and bus map (electrical-lead); WP-005 T1 power architecture and budget (power-engineer); WP-020 MCU firmware architecture, chip format v1 and the chip-format library (firmware-engineer); WP-023 requirements v1.0.1 (chief-architect).
+- Next: WP-009 industrial design and WP-010 mechanical (they need WP-019's and WP-005's display, cell and slot choices); then WP-018 architecture document with the ADRs, and REV-003 at the architecture gate, which needs Matthew's sign-off.
+- Live smoke test (`docs/SMOKE_TEST.md`): the full architect → specialist → worker chain still needs a run in Matthew's Claude Code (in this cloud session specialists cannot spawn workers).
 
 ## Waiting on Matthew
 
 - Confirm that REV-002's PASS WITH ACTIONS meets the condition on your advance sign-off (the lead session took it as met).
+- Proto-A budget: Plan A (CAD 2,437–3,801, over the 2,500 envelope) or Plan B (CAD 1,197–2,072, defers the bench supply, VNA and SDR to EVT); then approve PR-001 and PR-002 Part A. PR-002 Part B (radio dev kits) also needs O-1 and check V1b.
+- The tethered Navi dev kit (Radxa ROCK 4D 8 GB) for PR-002.
+- Tool scope from WP-011 (tool-specs §10, D-A to D-D): replay and emulation narrower than the Flipper's; stored-value cards treated like payment cards; no IR sweep.
+- From WP-021: run the trademark checks in a browser (names screen §7) before the brand step.
+- From WP-022: the companion's name and look, the cloud AI provider, and rating 30 sample transcripts to calibrate its personality.
 - Seven open decisions with safe defaults (requirements §10.2); none blocks v1.0:
   - O-1 accept "F01 cleared with conditions" (default: every RF purchase stays on hold);
   - O-2 accept the 37 team-derived Musts (default: they stay);
