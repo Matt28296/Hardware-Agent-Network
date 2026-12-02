@@ -36,7 +36,7 @@ flowchart LR
     DEVKIT["Navi dev kit tether<br/>REQ-514, outside the boundary"]
     SDC["microSD card"]
     ACC["GPIO accessories"]
-    CHIPT["Battle chip, NFC tag"]
+    CHIPT["Chip, NFC tag"]
     TAGS["NFC and 125 kHz tags, iButton keys"]
     IRT["IR remotes and targets"]
     RFAIR["Sub-GHz signals"]

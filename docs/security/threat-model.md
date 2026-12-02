@@ -25,7 +25,7 @@ flowchart LR
         TAG[Tags, cards, fobs, iButtons]
         AIR[Radio air: Sub-GHz, NFC field, 125 kHz]
         IRX[IR receiver]
-        CHIP[Battle chips: NFC tags]
+        CHIP[Chips: NFC tags]
         MSD[microSD files, update files]
         USBH[USB host computer]
         USBD[USB devices plugged into T2/T3]
