@@ -209,12 +209,12 @@ const views = {
     renderer.render(scene, camera);
     const ex = cornersOf([holder]).map((v) => proj(v));
     const sx0 = Math.min(...ex.map((p) => p.x)), sx1 = Math.max(...ex.map((p) => p.x));
-    const keys = ['guard', 'lens', 'dpad', 'confirm', 'backBtn', 'frontShell', 'irWindow', 'power', 'inserts', 'display', 'pcb', 'ports', 'battery', 'flex', 'band', 'backShell', 'screws'];
+    const keys = ['guard', 'lens', 'dpad', 'confirm', 'backBtn', 'frontShell', 'irWindow', 'power', 'inserts', 'display', 'pcb', 'ports', 'battery', 'foam', 'ferrite', 'flex', 'band', 'backShell', 'screws'];
     const items = keys.map((k) => { const p = partByKey(D, k); return { pt: proj(worldOf(D, p, p.explode)), title: p.label, sub: p.sub }; });
     items.push({ pt: proj(D.group.localToWorld(chipPose(T1, 0).add(chipOff).add(new THREE.Vector3(8, 0, 1.3)))), title: 'Battle chip', sub: 'NFC tag in a printed shell' });
     const mid = (sx0 + sx1) / 2;
-    columnLabels(items.filter((i) => i.pt.x < mid), 'L', sx0 - 90, 70, H - 60);
-    columnLabels(items.filter((i) => i.pt.x >= mid), 'R', sx1 + 90, 70, H - 60);
+    columnLabels(items.filter((i) => i.pt.x < mid), 'L', sx0 - 90, 70, H - 60, 62);
+    columnLabels(items.filter((i) => i.pt.x >= mid), 'R', sx1 + 90, 70, H - 60, 62);
   },
 
   parts() {
@@ -253,20 +253,22 @@ const views = {
     place(P('guard'), 14.5, 24, 'Guard', 'TPU', { maxW: 120 });
     ['tool', 'profile', 'ability'].forEach((k, i) => place(buildChip(M, k), 55 + i * 44, 14, ['Tool chip', 'Profile chip', 'Ability chip'][i], '', { maxW: 140 }));
     // row 3
-    place(P('backBtn'), -132.5, 92, 'Back', '', { maxW: 120 });
-    place(P('confirm'), -81.8, 90, 'Confirm', '', { maxW: 120 });
-    place(P('power'), -30.1, 93, 'Power', '', { maxW: 120 });
-    place(P('irWindow'), 20.9, 93, 'IR window', '', { maxW: 140 });
+    place(P('backBtn'), -152, 92, 'Back', '', { maxW: 100 });
+    place(P('confirm'), -124, 90, 'Confirm', '', { maxW: 100 });
+    place(P('power'), -96, 93, 'Power', '', { maxW: 100 });
+    place(P('irWindow'), -66, 93, 'IR window', '', { maxW: 120 });
     const ins = new THREE.Group();
     [[-3.2, -3.2], [3.2, -3.2], [-3.2, 3.2], [3.2, 3.2]].forEach(([x, z]) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, 4, 12), M.brass); m.position.set(x, 2, z); m.castShadow = true; ins.add(m); });
-    place(ins, 71.4, 90, 'Inserts ×4', 'M2 brass', { rx: 0, maxW: 140 });
+    place(ins, -34, 90, 'Inserts ×4', 'M2 brass', { rx: 0, maxW: 120 });
     const scw = new THREE.Group();
     for (let i = 0; i < 4; i++) {
       const h = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 1.3, 32), M.screw); h.rotation.z = Math.PI / 2; h.position.set(-10, 1.9, i * 5.4); h.castShadow = true;
       const sh = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 20, 20), M.screw); sh.rotation.z = Math.PI / 2; sh.position.set(0.65, 1.9, i * 5.4); sh.castShadow = true;
       scw.add(h, sh);
     }
-    place(scw, 127.4, 88, 'Screws ×4', 'M2 × 20', { rx: 0, maxW: 140 });
+    place(scw, 4, 88, 'Screws ×4', 'M2 × 20', { rx: 0, maxW: 120 });
+    place(P('foam'), 62, 86, 'Foam pad', 'under the battery', { rz: Math.PI / 2, maxW: 150 });
+    place(P('ferrite'), 122, 86, 'Ferrite sheet', 'over the chip pocket', { maxW: 150 });
     renderer.render(scene, camera);
     for (const it of placed) {
       const p = proj(new THREE.Vector3((it.bb.min.x + it.bb.max.x) / 2, 0, it.bb.max.z));
@@ -274,6 +276,38 @@ const views = {
       if (it.sub) wrap(it.sub, it.maxW, `450 19px ${FONT}`).forEach((l, i) => text(l, p.x, p.y + 57 + i * 22, { align: 'center', size: 19, weight: 450, color: '#3f4650' }));
     }
     text('Every part of one T1 on a 10 mm grid', 40, H - 28, { size: 21, weight: 600, color: '#2c323a' });
+  },
+
+  tiersBack() {
+    ground(0.2);
+    key.position.set(-120, 460, 320);
+    const specs = [[T2, -62, 'T2 Partner'], [T3, 70, 'T3 Full']];
+    const devs = specs.map(([S, x]) => {
+      const D = buildDevice(S, M);
+      D.group.rotation.y = Math.PI - 0.62; D.group.position.set(x, 0, 0); scene.add(D.group); stand(D.group); return D;
+    });
+    camera = fit(devs.map((d) => d.group), new THREE.Vector3(-0.05, 0.3, 1), 22, 0.5, 0.8, [0, 0.04]);
+    renderer.render(scene, camera);
+    const L = [], R = [];
+    const lab = (D, k, title, sub, side) => { const p = partByKey(D, k); if (p) (side === 'L' ? L : R).push({ pt: proj(worldOf(D, p)), title, sub }); };
+    const [d2, d3] = devs;
+    lab(d2, 'ptt', 'Push-to-talk', 'lime, left side (REQ-252)', 'L');
+    lab(d2, 'micMute', 'Mic mute switch', 'cuts the mics (REQ-453)', 'L');
+    lab(d2, 'backShell', 'NFC tap zone', 'and four M2 screws', 'L');
+    lab(d3, 'heatsink', 'Passive heatsink', 'aluminium, no fan (REQ-358)', 'R');
+    const m2 = d3.group.localToWorld(new THREE.Vector3(T3.m2.x, T3.m2.y, -T3.T / 2));
+    R.push({ pt: proj(m2), title: 'M.2 service cover', sub: 'one screw (REQ-355)' });
+    const sim = d3.group.localToWorld(new THREE.Vector3(-T3.W / 2, T3.sim.y, T3.sim.z));
+    R.push({ pt: proj(sim), title: 'Nano-SIM tray', sub: 'left side (REQ-110)' });
+    lab(d3, 'ptt', 'Push-to-talk', 'and mic mute below it', 'R');
+    const b2 = boxOf([d2.group]), b3 = boxOf([d3.group]);
+    const xs = [b2, b3].map((b) => proj(new THREE.Vector3((b.min.x + b.max.x) / 2, 0, b.max.z)));
+    const ex = cornersOf(devs.map((d) => d.group)).map((v) => proj(v));
+    const sx0 = Math.min(...ex.map((p) => p.x)), sx1 = Math.max(...ex.map((p) => p.x));
+    columnLabels(L, 'L', sx0 - 70, 90, H - 120, 66);
+    columnLabels(R, 'R', sx1 + 70, 90, H - 120, 66);
+    text('T2 Partner', xs[0].x, xs[0].y + 50, { align: 'center', size: 30, weight: 700 });
+    text('T3 Full', xs[1].x, xs[1].y + 50, { align: 'center', size: 30, weight: 700 });
   },
 
   views6() {
@@ -368,8 +402,8 @@ const STEPS = {
   2: { show: BASE, move: { display: [0, 0, -18], dpad: [0, 0, -12], backBtn: [0, 0, -12], confirm: [0, 0, -12] }, cap: ['Drop in the button caps and display;', 'lens and guard fit from the front'] },
   3: { show: [...BASE, 'display', 'dpad', 'backBtn', 'confirm'], move: { pcb: [0, 0, -20], ports: [0, 0, -20] }, cap: ['Lay the main PCB on the bosses', 'and plug in the display ribbon'] },
   4: { show: [...BASE, 'display', 'dpad', 'backBtn', 'confirm', 'pcb', 'ports'], move: { battery: [0, 0, -20] }, cap: ['Plug in the battery', 'and seat it in its bay'] },
-  5: { show: [...BASE, 'display', 'dpad', 'backBtn', 'confirm', 'pcb', 'ports', 'battery'], move: { band: [0, 0, -12], backShell: [0, 0, -30], flex: [0, 0, -30] }, cap: ['Fit the bumper band, then close the', 'back shell with its antenna flex'] },
-  6: { show: [...BASE, 'display', 'dpad', 'backBtn', 'confirm', 'pcb', 'ports', 'battery', 'band', 'backShell', 'flex'], move: { screws: [0, 0, -22] }, chip: true, cap: ['Drive four M2 screws, then', 'slide a battle chip into the slot'] },
+  5: { show: [...BASE, 'display', 'dpad', 'backBtn', 'confirm', 'pcb', 'ports', 'battery'], move: { band: [0, 0, -12], backShell: [0, 0, -30], flex: [0, 0, -30], ferrite: [0, 0, -30], foam: [0, 0, -30] }, cap: ['Fit the bumper band, then close the', 'back shell with flex, ferrite and foam pad'] },
+  6: { show: [...BASE, 'display', 'dpad', 'backBtn', 'confirm', 'pcb', 'ports', 'battery', 'band', 'backShell', 'flex', 'ferrite', 'foam'], move: { screws: [0, 0, -22] }, chip: true, cap: ['Drive four M2 screws, then', 'slide a battle chip into the slot'] },
 };
 function stepView(n) {
   const st = STEPS[n];
@@ -403,6 +437,30 @@ function stepView(n) {
   st.cap.forEach((l, i) => text(l, 96, 46 + i * 34, { size: 29, weight: i === 0 ? 650 : 500, color: i === 0 ? INK : '#3b424b' }));
 }
 
+// ------------------------------------------------------------ metrics: closed-mesh volumes per part (mm^3)
+views.metrics = () => {
+  const D = buildDevice(T1, M);
+  D.group.updateMatrixWorld(true);
+  const vol = (mesh) => {
+    const g = mesh.geometry, t = g.type;
+    if (t === 'PlaneGeometry' || t === 'TubeGeometry') return 0;
+    const pos = g.attributes.position, idx = g.index, m = mesh.matrixWorld;
+    const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+    let v = 0; const n = idx ? idx.count : pos.count;
+    for (let i = 0; i < n; i += 3) {
+      const i0 = idx ? idx.getX(i) : i, i1 = idx ? idx.getX(i + 1) : i + 1, i2 = idx ? idx.getX(i + 2) : i + 2;
+      a.fromBufferAttribute(pos, i0).applyMatrix4(m); b.fromBufferAttribute(pos, i1).applyMatrix4(m); c.fromBufferAttribute(pos, i2).applyMatrix4(m);
+      v += a.dot(b.clone().cross(c)) / 6;
+    }
+    return Math.abs(v);
+  };
+  const out = {};
+  for (const p of D.parts) { let v = 0; p.obj.traverse((o) => { if (o.isMesh) v += vol(o); }); out[p.key] = Math.round(v); }
+  const fs = D.parts.find((p) => p.key === 'frontShell').obj.children[0];
+  const bs = D.parts.find((p) => p.key === 'backShell').obj.children[0];
+  out.frontShellOnly = Math.round(vol(fs)); out.backShellOnly = Math.round(vol(bs));
+  window.__metrics = out;
+};
 const t0 = performance.now();
 if (VIEW.startsWith('step')) stepView(+VIEW.slice(4)); else views[VIEW]();
 window.__done = `${VIEW} ${Math.round(performance.now() - t0)} ms`;

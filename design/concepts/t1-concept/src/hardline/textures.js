@@ -200,7 +200,8 @@ export function pcbTexture(W, H, comps) {
     if (k.label) text(k.label, x + (k.lx || 0), y + (k.ly !== undefined ? k.ly : -h / 2 - 1.8), k.ls || 1.5, { color: 'rgba(240,240,240,0.92)', weight: 700 });
   }
   // test points and debug pads (design for debug)
-  const tps = [[-17, 18, 'TP1 3V3'], [-17, 12, 'TP2 VBAT'], [-17, 6, 'TP3 GND'], [17, 18, 'TP4 VSYS'], [17, 12, 'TP5 CHG']];
+  const tps = [[-17, 18, 'TP1 3V3'], [-17, 12, 'TP2 VBAT'], [-17, 6, 'TP3 GND'], [17, 18, 'TP4 VSYS'], [17, 12, 'TP5 CHG'],
+    [-18, 38, 'TP6 SDA'], [-18, 34, 'TP7 SCL'], [-18, 30, 'TP8 SCK'], [-18, 26, 'TP9 MOSI'], [17, 36, 'TP10 MISO'], [17, 32, 'TP11 TX'], [17, 28, 'TP12 RX']];
   for (const [x, y, l] of tps) {
     ctx.fillStyle = '#d4ad55'; ctx.beginPath(); ctx.arc(x, y, 0.75, 0, Math.PI * 2); ctx.fill();
     text(l, x + (x < 0 ? 2 : -2), y, 1.05, { align: x < 0 ? 'left' : 'right', color: 'rgba(240,240,240,0.85)' });

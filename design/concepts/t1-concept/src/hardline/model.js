@@ -116,6 +116,8 @@ export function makeMaterials() {
     rj45: S({ color: '#121417', roughness: 0.6 }),
     usb3: S({ color: '#2f63c7', roughness: 0.5 }),
     alu: S({ color: '#9aa1aa', metalness: 1, roughness: 0.42 }),
+    ferrite: S({ color: '#2b2c30', roughness: 0.85 }),
+    foam: S({ color: '#c3c7cd', roughness: 0.95 }),
   };
 }
 
@@ -139,8 +141,9 @@ export const T1 = {
 export const T2 = {
   key: 'T2', W: 66, H: 134, T: 28, ch: { tl: 6, tr: 15, br: 6, bl: 6 }, e: 1.4, wall: 2, fw: 1.6, bw: 1.6, band: 1.0, solid: true,
   lens: { w: 56, h: 80, cx: 0, cy: 24, ch: { tl: 3, tr: 10, br: 3, bl: 3 } },
-  win: { w: 50.5, h: 75, cx: 0, cy: 25.5 }, active: { w: 48.96, h: 73.44, cx: 0, cy: 25.5 },
-  leds: [[-21, 61], [-16.5, 61]],
+  win: { w: 50.5, h: 75, cx: 0, cy: 23 }, active: { w: 48.96, h: 73.44, cx: 0, cy: 23 },
+  leds: [[-21, 62], [-16.5, 62], [-12, 62]],
+  ptt: { y: 24, z: 7.5, len: 16 }, micMute: { y: 4, z: 7.5 },
   dpad: { x: -14, y: -36, r: 13.5 }, back: { x: 17.5, y: -22, r: 4.2 }, confirm: { x: 17.5, y: -42.5, r: 5.8, g: 9.8 },
   slots: { y: -59, xs: [-7.5, -4.5, -1.5, 1.5, 4.5, 7.5], w: 1.3, h: 5.5 },
   ir: { a: [18, 67], b: [33, 52], len: 13, z: 7.5, h: 5 },
@@ -156,7 +159,9 @@ export const T3 = {
   key: 'T3', W: 74, H: 156, T: 38, ch: { tl: 7, tr: 17, br: 7, bl: 7 }, e: 1.6, wall: 2.2, fw: 1.6, bw: 1.6, band: 1.1, solid: true,
   lens: { w: 64, h: 96, cx: 0, cy: 27, ch: { tl: 3, tr: 12, br: 3, bl: 3 } },
   win: { w: 56, h: 84, cx: 0, cy: 28 }, active: { w: 54, h: 82, cx: 0, cy: 28 },
-  leds: [[-24, 72], [-19.5, 72]],
+  leds: [[-24, 72], [-19.5, 72], [-15, 72]],
+  ptt: { y: 30, z: 9, len: 18 }, micMute: { y: 8, z: 9 }, sim: { y: -30, z: 4 }, jack: { x: 14, z: 5 },
+  m2: { x: -15, y: -40, w: 34, h: 48 }, heatsink: { x: -2, y: 32, w: 46, h: 44 },
   dpad: { x: -16, y: -45, r: 15 }, back: { x: 19.5, y: -30, r: 4.8 }, confirm: { x: 19.5, y: -52, r: 6.4, g: 10.5 },
   slots: { y: -70, xs: [-9, -6, -3, 0, 3, 6, 9], w: 1.4, h: 6 },
   ir: { a: [20, 78], b: [37, 61], len: 14, z: 9, h: 5.5 },
@@ -209,6 +214,10 @@ export function buildDevice(S, M, opts = {}) {
   fc.push(extrudeY(rrShape(3.7, 9.5, 1.85, S.usb.z, S.usb.x), -S.H / 2 - 2, -S.H / 2 + 5));
   fc.push(boxG(12.2, 10, 1.6, S.sd.x, -S.H / 2, S.sd.z));
   if (S.mics) for (const [x] of S.mics) fc.push(cylY(0.6, S.H / 2 - 4, S.H / 2 + 2, x, 4, 16));
+  if (S.ptt) fc.push(boxG(8, S.ptt.len + 0.8, 3.4, -S.W / 2, S.ptt.y, S.ptt.z));
+  if (S.micMute) fc.push(boxG(8, 9, 2.8, -S.W / 2, S.micMute.y, S.micMute.z));
+  if (S.sim) fc.push(boxG(8, 16, 2.0, -S.W / 2, S.sim.y, S.sim.z));
+  if (S.jack) fc.push(cylY(3.0, S.H / 2 - 9, S.H / 2 + 2, S.jack.x, S.jack.z, 32));
   if (S.topPorts) for (const p of S.topPorts) fc.push(boxG(p.w, 16, p.h, p.x, S.H / 2, 5));
   if (S.rj45) for (const p of S.rj45) fc.push(boxG(22, 16.4, 14, S.W / 2, p.y, 0));
   F = cut(F, fc);
@@ -223,6 +232,12 @@ export function buildDevice(S, M, opts = {}) {
   K = cut(K, [boxG(big, big, big, 0, 0, -S.band + big / 2)]);
   if (!S.solid) K = cut(K, [extrude(polyShape(offsetPoly(outline, S.wall)), zb, T2h + 1)]);
   if (!S.solid) K = join(K, S.screws.map(([x, y]) => cylZ(2.4, zb - 0.25, 3.0, x, y)));
+  if (!S.solid) K = join(K, [
+    boxG(20.6, 32, 1.0, 13.3, S.chip.y, -6.0), // shelf over the chip pocket (carries the ferrite sheet)
+    boxG(1.6, 32, 4.9, 3.2, S.chip.y, -7.95), // chip end stop
+    boxG(1.2, 34, 6.4, -18.4, 17, -7.2), boxG(1.2, 34, 6.4, 18.4, 17, -7.2), // battery side ribs
+    boxG(16, 1.2, 5.4, 0, 45.4, -7.7), // battery top rib
+  ]);
   const kc = [];
   for (const [x, y] of S.screws) { kc.push(cylZ(1.1, -T2h - 1, 3.2, x, y, 24)); kc.push(cylZ(2.1, -T2h - 1, -T2h + 1.4, x, y, 32)); }
   kc.push(boxG(8, S.chip.len, 3.2, S.W / 2, S.chip.y, S.chip.z));
@@ -230,6 +245,7 @@ export function buildDevice(S, M, opts = {}) {
   kc.push(extrude(ringShape(S.tap.x, S.tap.y, 9, 8), -T2h - 1, -T2h + 0.4));
   kc.push(extrude(ringShape(S.tap.x, S.tap.y, 5, 4), -T2h - 1, -T2h + 0.4));
   if (S.rj45) for (const p of S.rj45) kc.push(boxG(22, 16.4, 14, S.W / 2, p.y, 0));
+  if (S.m2) { const g = rrShape(S.m2.w, S.m2.h, 2, S.m2.x, S.m2.y); g.holes.push(rrShape(S.m2.w - 1.2, S.m2.h - 1.2, 1.4, S.m2.x, S.m2.y, true)); kc.push(extrude(g, -T2h - 1, -T2h + 0.5)); }
   K = cut(K, kc);
   const backGroup = new THREE.Group(); backGroup.add(mesh(K.geometry, M.shellBack));
   const lipShape = rrShape(35, 6.6, 1.4, S.chip.y, S.chip.z);
@@ -239,7 +255,19 @@ export function buildDevice(S, M, opts = {}) {
     backGroup.add(mesh(extrudeY(circleShape(S.ibutton.z, S.ibutton.x, 2.3), -S.H / 2 + 1.0, -S.H / 2 + 1.5), M.brass));
     backGroup.add(mesh(cylY(0.7, -S.H / 2 + 0.3, -S.H / 2 + 1.6, S.ibutton.x, S.ibutton.z, 16), M.brass));
   }
+  if (S.m2) {
+    const sx = S.m2.x + S.m2.w / 2 - 4, sy = S.m2.y + S.m2.h / 2 - 4;
+    backGroup.add(mesh(cylZ(1.9, -T2h - 0.05, -T2h + 1.0, sx, sy, 32), M.screw));
+    backGroup.add(mesh(cylZ(0.8, -T2h - 0.1, -T2h, sx, sy, 6), M.dark, { shadow: false }));
+  }
   addPart('backShell', 'Back shell', 'PETG or ASA; chip slot with lime lip', backGroup, [0, 0, -106], 5, [-S.W / 2 + 5, -10, zb]);
+  if (S.heatsink) {
+    const h = S.heatsink, g = new THREE.Group();
+    g.add(mesh(extrude(rrShape(h.w, h.h, 2.5, h.x, h.y), -T2h - 0.4, -T2h + 0.2, 0.15), M.alu));
+    const n = Math.floor((h.w - 6) / 4) + 1;
+    for (let i = 0; i < n; i++) g.add(mesh(boxG(1.2, h.h - 6, 1.8, h.x - (h.w - 6) / 2 + i * 4, h.y, -T2h - 1.3), M.alu));
+    addPart('heatsink', 'Passive heatsink', 'aluminium, no fan (REQ-358)', g, [0, 0, -40], 5, [h.x - h.w / 2, h.y, -T2h - 2.2]);
+  }
 
   // ---------------- bumper band
   const bandShape = polyShape(offsetPoly(outline, -0.45), [polyPath(offsetPoly(outline, 1.2))]);
@@ -299,6 +327,16 @@ export function buildDevice(S, M, opts = {}) {
   pw.add(mesh(extrudeX(rrShape(S.power.len, 3.0, 1.5, S.power.y, S.power.z), S.W / 2 - 2.2, S.W / 2 + 0.7, 0.2), M.buttonLight));
   if (!S.solid) pw.add(mesh(extrudeX(rrShape(S.power.len + 2, 4.6, 2.3, S.power.y, S.power.z), S.W / 2 - 2.6, S.W / 2 - 1.9), M.buttonLight));
   addPart('power', 'Power button', 'right side', pw, [16, 0, 80], 2, [S.W / 2 + 0.7, S.power.y, S.power.z]);
+  if (S.ptt) {
+    const g = new THREE.Group();
+    g.add(mesh(extrudeX(rrShape(S.ptt.len, 3.0, 1.5, S.ptt.y, S.ptt.z), -S.W / 2 - 0.7, -S.W / 2 + 2.2, 0.2), M.accent));
+    addPart('ptt', 'Push-to-talk', 'left side', g, [-16, 0, 80], 2, [-S.W / 2 - 0.7, S.ptt.y, S.ptt.z]);
+  }
+  if (S.micMute) {
+    const g = new THREE.Group();
+    g.add(mesh(boxG(1.6, 3.2, 1.9, -S.W / 2 + 0.6, S.micMute.y + 2, S.micMute.z), M.red));
+    addPart('micMute', 'Mic mute switch', 'cuts the microphones', g, [-16, 0, 80], 2, [-S.W / 2, S.micMute.y, S.micMute.z]);
+  }
 
   const irw = mesh(boxG(ir.len - 0.4, 1.2, ir.h - 0.2, irMid[0] - 0.5, irMid[1] - 0.5, ir.z, -Math.PI / 4), M.ir);
   addPart('irWindow', 'IR window', 'IR-clear acrylic on the corner', irw, [10, 10, 80], 2, [irMid[0], irMid[1], ir.z]);
@@ -326,6 +364,11 @@ export function buildDevice(S, M, opts = {}) {
     ports.add(mesh(boxG(0.2, 6, 2.6, S.W / 2 - 0.5, p.y, -4.6), M.dark, { shadow: false }));
     for (let i = 0; i < 8; i++) ports.add(mesh(boxG(0.1, 0.5, 1.8, S.W / 2 - 0.42, p.y - 4.2 + i * 1.2, 3.2), M.brass, { shadow: false }));
   }
+  if (S.sim) {
+    ports.add(mesh(boxG(0.4, 15.2, 1.6, -S.W / 2 + 0.25, S.sim.y, S.sim.z), M.metal));
+    ports.add(mesh(extrudeX(circleShape(S.sim.y + 9.5, S.sim.z, 0.45), -S.W / 2 - 0.1, -S.W / 2 + 3), M.dark, { shadow: false }));
+  }
+  if (S.jack) ports.add(mesh(cylY(2.6, S.H / 2 - 8.5, S.H / 2 - 0.8, S.jack.x, S.jack.z, 32), M.black));
   if (S.topPorts) for (const p of S.topPorts) {
     const s = rrShape(p.h - 0.6, p.w - 0.6, 0.6, 5, p.x); s.holes.push(rrShape(p.h - 1.4, p.w - 1.4, 0.3, 5, p.x, true));
     ports.add(mesh(extrudeY(s, S.H / 2 - 10.6, S.H / 2 - 0.6), M.metal));
@@ -375,7 +418,7 @@ export function buildDevice(S, M, opts = {}) {
   pcb.add(mesh(boxG(4, 4, 0.9, -6, -8, 2.55), M.ic));
   pcb.add(mesh(boxG(2, 2, 0.6, -6, -13, 2.7), M.ic));
   pcb.add(mesh(boxG(6, 4.5, 3.0, 14, 2, 1.5), M.white));
-  pcb.add(mesh(boxG(6, 3, 1.2, 0, -10, 2.4), M.black));
+  pcb.add(mesh(boxG(6, 3, 1.2, -1, -10, 2.4), M.black));
   addPart('pcb', 'Main PCB', '4-layer, assembled by JLCPCB', pcb, [0, 0, 0], 3, [-PW / 2 + 1, 22, 4.6]);
 
   // battery
@@ -396,8 +439,10 @@ export function buildDevice(S, M, opts = {}) {
   fx.add(mesh(extrude(rrShape(30, 30, 1.5, S.tap.x, S.tap.y), zb, zb + 0.18), M.flex));
   const cpl = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: TX.coilTexture(30, 30), roughness: 0.4, metalness: 0.2 }));
   cpl.position.set(S.tap.x, S.tap.y, zb + 0.19); fx.add(cpl);
-  fx.add(mesh(boxG(6, 0.25, 12, 0, -11.2, zb + 6.0), M.flex));
-  addPart('flex', 'NFC + 125 kHz antenna', 'flex coils; nothing metal above them', fx, [0, 0, -66], 5, [S.tap.x - 15, S.tap.y - 8, zb + 0.2]);
+  fx.add(mesh(boxG(6, 0.25, 12, -1, -11.2, zb + 6.0), M.flex));
+  addPart('flex', 'NFC + 125 kHz antenna', 'flex coils on the back-shell floor', fx, [0, 0, -66], 5, [S.tap.x - 15, S.tap.y - 8, zb + 0.2]);
+  addPart('ferrite', 'Ferrite sheet', 'shields the coils from the PCB copper', mesh(boxG(20, 30, 0.3, 13.2, S.chip.y, -5.35), M.ferrite), [0, 0, -54], 5, [3.4, S.chip.y + 12, -5.2]);
+  addPart('foam', 'Foam pad', 'holds the cell, leaves room to swell', mesh(boxG(30, 40, 1.6, 0, 21, -9.6), M.foam), [0, 0, -46], 5, [-15, 34, -8.8]);
 
   // heat-set inserts
   const ins = new THREE.Group();
