@@ -42,6 +42,16 @@
   - WP-009 (industrial-designer): `design/t1/` form concepts A (portrait, recommended), B (ambidextrous, 4 mm longer) and C (landscape, rejected), controls and ergonomics, UX flows for every chip kind and the confirm gate, and the screen visual spec.
   - WP-010 (mechanical-engineer): `mechanical/t1/` parametric build123d enclosure, 13 printed parts, each valid, watertight and support-free; STEP, STL and 3MF exports; body 50 × 110 × 23.15 mm and about 109 g, inside REQ-351. Board outline 45 × 105 mm (DXF). Open: the board area may not close, GPIO socket versus display height, microSD versus switch overlap, slot detent and contacts not yet designed, cell thickness unread.
 - Two server restarts stopped agents partway; each was resumed from its transcript.
+- **Architecture package (WP-018) and its review, 2026-12-02.** `docs/architecture.md` with ADR-0003 to ADR-0018 (Proposed). REV-003 (design-review-board, `docs/reviews/REV-003-architecture.md`): **FAIL**, 0 Blocker, 6 Major, 10 Minor, 8 Notes; no Major needed a new architecture. Fix round the same night:
+  - Cell data corrected to 1,000 mAh and 1,000 mA charge (four agreeing sources, not yet confirmed in writing by Varta); charge-current limit resistor 750 Ω (worst case 0.873 A).
+  - Discharge temperature sampled over the whole range in firmware; a 3- to 5-part hardware cut-off is added only if EVT fault-injection cases fail (X-06).
+  - The IR LED joins the one-radio-at-a-time rule; REQ-321 reworded as enforceable rules (requirements 1.0.3).
+  - Header and slot lines isolated by two bus switches while the device is off (+CAD 3.58 per unit, O-9b).
+  - A lawful measurement route for the antennas: Tier 0 (LCR meter, conducted checks, passive coupon under a certified reader) now; VNA work only inside a shielded box under WP-014's interim ruling (O-14); tag reads wait for ISED.
+  - BOM re-based: 52 lines, CAD 244.65 per unit for a 5-unit build (over the CAD 220 range top, under REQ-010's CAD 264 trigger; O-13) and CAD 540 one-off; 36% of the value verified.
+  - Active-use battery life re-based to about 9.2 h (7.4 h at full backlight) against the 8 h target; charge about 3.1 h worst case.
+  - Proto-A: Plan B plus the Tier 0 kit is CAD 1,991–3,603 landed against the CAD 2,500 envelope (PR-002 Parts A to E, PENDING).
+  - Delta review REV-003a running.
 - **Check V1b at the G2 gate (2026-12-02, main session, for compliance-engineer to log in the WP-014 memo):** no order under Radiocommunication Act s.5.01 found. The Canada Gazette Part II consolidated index to 2026-06-30 lists only Radiocommunication Act exemption orders and the section 12 commencement order (https://gazette.gc.ca/rp-pr/p2/2026/2026-06-30-c2/pdf/g2-160c2-eng.pdf, search extract). The indexes of the five Part II issues after 2026-09-21 (2026-09-23, 10-07, 10-21, 11-04 and 11-18, listed at https://gazette.gc.ca/rp-pr/p2/2026/index-eng.html) contain no instrument under the Radiocommunication Act. Not checked: ISED's own list of orders, a device list incorporated by reference (s.5.02), and the 2026-12-02 issue if published today.
 
 - **Phase 1 gate, 2026-12-02.** REV-002 (design-review-board, `docs/reviews/REV-002-requirements-delta.md`): PASS WITH ACTIONS, 0 Blocker, 0 Major, 11 Minor (F36–F46), 6 Notes (F47–F52); all 35 REV-001 findings closed or assigned. Matthew's advance sign-off was conditional on REV-002 passing; with no Blocker or Major open, the lead session treated the condition as met and baselined v1.0. Matthew can say otherwise. O-2 stands at its default. Actions F36–F46 go into v1.0.1 (WP-023). Notable notes: F47, uncertified NFC, 125 kHz and Sub-GHz front-ends can't be used over the air on EVT boards until checks V4 and V6 close, which makes the ISED enquiry (O-5) time-critical; F48, the STM32WB55's built-in Bluetooth radio would be an uncertified transmitter on the T1 board; F52, O-7's default conflicts with the charter's repo layout for RF schematics and firmware.
@@ -54,28 +64,26 @@
 
 ## In progress
 
-- WP-028 REV-003, the architecture-gate review (design-review-board), of `docs/architecture.md` and ADR-0003 to ADR-0018 (WP-018, delivered).
-- Risk register refresh and follow-up numbering (program-manager).
-- The architecture gate (G2) then needs Matthew's sign-off. Unmet entry criteria: BOM verified share 28.5% (target 80%; needs JLCPCB's instant quote), WP-014 part 2 (TX limits), and the verification matrix regenerated for requirements 1.0.2.
+- REV-003a (design-review-board): delta review of the REV-003 fixes for the G2 gate.
 - Live smoke test (`docs/SMOKE_TEST.md`): the full architect → specialist → worker chain still needs a run in Matthew's Claude Code (in this cloud session specialists cannot spawn workers).
 
 ## Waiting on Matthew
 
-- Confirm that REV-002's PASS WITH ACTIONS meets the condition on your advance sign-off (the lead session took it as met).
-- Proto-A budget: Plan A (CAD 2,437–3,801, over the 2,500 envelope) or Plan B (CAD 1,197–2,072, defers the bench supply, VNA and SDR to EVT); then approve PR-001 and PR-002 Part A. PR-002 Part B (radio dev kits) also needs O-1 and check V1b.
-- The tethered Navi dev kit (Radxa ROCK 4D 8 GB) for PR-002.
-- Tool scope from WP-011 (tool-specs §10, D-A to D-D): replay and emulation narrower than the Flipper's; stored-value cards treated like payment cards; no IR sweep.
-- From WP-021: run the trademark checks in a browser (names screen §7) before the brand step.
-- From WP-009: form concept A, B or C (A recommended), whether left-handed use matters, the chip size (41 × 28 mm proposed), a light ring around Confirm, and battery warning levels.
-- From WP-022: the companion's name and look, the cloud AI provider, and rating 30 sample transcripts to calibrate its personality.
-- Seven open decisions with safe defaults (requirements §10.2); none blocks v1.0:
-  - O-1 accept "F01 cleared with conditions" (default: every RF purchase stays on hold);
-  - O-2 accept the 37 team-derived Musts (default: they stay);
-  - O-3 extra T3 parity Shoulds (default: Should);
-  - O-4 product-facing names, at the brand step;
-  - O-5 send ISED the written enquiry now, which decides whether uncertified Proto-A radio boards may be used over the air, and when to get a lawyer's opinion;
-  - O-6 reuse Flipper Zero firmware under GPL-3.0 or write original firmware (default: no Flipper code copied);
-  - O-7 keep RF firmware and RF schematics out of the public repo until a lawyer's review (default: nothing RF is pushed).
+The full list with recommendations and defaults is `docs/architecture.md` §9; requirements §10.2 holds O-1 to O-14. Needed for the G2 gate:
+- Sign the architecture, ADR-0003 to ADR-0018 (after REV-003a).
+- Accept two G2 entry criteria as conditions (BOM verified to 80% before the EVT purchase request; WP-014 part 2 before any RF purchase or conducted RF test).
+- Accept readings C-01 (20 fps for a 120 × 120 companion region) and C-02 (a picture within 300 ms from a dark screen).
+- Accept check V1b as complete for G2 with its residuals.
+- Accept the threat model's residual risks RU-1 to RU-10.
+- Confirm D-09 (REV-002's PASS WITH ACTIONS met the advance sign-off condition) and O-2.
+
+Time-critical:
+- **O-5: send the ISED letter** (`docs/compliance/ISED-enquiry-draft.md`): it decides when the radios can be tested over the air.
+- **Proto-A purchases:** choose the plan and approve PR-001 and PR-002 Parts A and D by about 2026-12-16.
+
+Before EVT schematic work: O-7 and O-8 (private repository for RF schematics, layout and firmware), O-9a and O-9b (header drive and isolation), O-12 (cold limit), O-13 (BOM over the range), concept A, B or C.
+
+Other open items: O-1, O-3, O-4, O-6 (write firmware fresh: recommended), O-11, O-14, the lost-signing-key remedy, the Navi dev kit, WP-011's tool-scope items D-A to D-D, the companion's name and look, the cloud AI provider, and trademark checks in a browser.
 
 ## Blockers
 
